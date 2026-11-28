@@ -1,69 +1,33 @@
 {
-  "modelVersion": "legacy-locked-prediction",
+  "modelVersion": "awaiting-batch",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-11-28T18:22:38.312572+00:00",
+  "generatedAt": "2026-11-28T21:41:50.531244+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
     "requiredCycleCount": 100,
-    "packageStatus": "ready",
-    "batchId": "46173116878-1",
-    "waitingForIssue": "26136",
-    "lastScoredIssue": null,
-    "publicationCutoff": "2026-11-28T21:00:00+08:00",
+    "packageStatus": "stale",
+    "batchId": null,
+    "waitingForIssue": null,
+    "lastScoredIssue": "26136",
+    "publicationCutoff": "2026-11-30T21:00:00+08:00",
     "cutoffPolicy": "seal_before_draw_day_sales_close",
     "cutoffSource": "https://m.lottery.gov.cn/xxgk/tzggz/20221220/10027143.html",
-    "status": "awaiting_result",
-    "reason": "Waiting for the actual result before another prediction can be issued."
+    "status": "awaiting_batch",
+    "reason": "The batch does not contain the exact latest verified draw archive."
   },
   "trainedBatch": {
-    "status": "ready",
-    "reason": "The full 100-cycle batch matches the latest archive and engine.",
-    "packageId": "072d24f6d7e269d2563d9ce959f5910bfd4e97235be62da3d7d9275f548b90c0",
-    "id": "46173116878-1",
-    "cycleCount": 100,
-    "completedCycles": 100,
-    "selectedCycle": 100,
-    "selectionPolicy": "fixed_final_cycle",
-    "modelVersion": "v2.0-quantum-chronological",
-    "engineVersion": "joy-kane-quantum-sim-v2",
-    "engineDigest": "7f5b4624cfeeceba53de16a9a02f64b924807e528007faf680c66346e02f71a5",
-    "generatedAt": "2026-11-28T18:21:43.935294+00:00",
-    "archive": {
-      "sha256": "c64c318f0150193626019b5cd2be99df6d0e387d061e2f278f41913b1a4db4bc",
-      "validDrawCount": 2953,
-      "lastIssue": "26135",
-      "lastDate": "2026-11-25"
-    },
-    "agents": {
-      "joy": {
-        "name": "joy",
-        "modelVersion": "v2.0-quantum-chronological",
-        "modelFamily": "quantum-circuit-born-machine",
-        "backend": "classical_statevector",
-        "observations": 2953
-      },
-      "kane": {
-        "name": "kane",
-        "modelVersion": "v2.0-quantum-chronological",
-        "modelFamily": "split-step-quantum-walk",
-        "backend": "classical_statevector",
-        "observations": 2953
-      }
-    }
+    "status": "stale",
+    "reason": "The batch does not contain the exact latest verified draw archive.",
+    "code": "stale_archive"
   },
   "dataCoverage": {
-    "latestIssue": "26135",
-    "latestDate": "2026-11-25",
-    "validDrawCount": 2953,
-    "archiveSha256": "c64c318f0150193626019b5cd2be99df6d0e387d061e2f278f41913b1a4db4bc"
+    "latestIssue": "26136",
+    "latestDate": "2026-11-28",
+    "validDrawCount": 2954,
+    "archiveSha256": "18ef3005a5673b5716c843b8445fcc2574625de7225812b173d7a8afcaf8c91d"
   },
-  "livePredictionLock": {
-    "issue": "26136",
-    "date": "2026-11-28",
-    "predictionId": "36acf3355c920e913f1ab28c",
-    "lockedAt": "2026-11-25T23:04:36.270846+00:00"
-  },
+  "livePredictionLock": null,
   "optimizer": {
     "enabled": false,
     "status": "removed"
@@ -71,58 +35,26 @@
   "agents": {
     "joy": {
       "name": "joy",
-      "modelVersion": "joy-adaptive-hit-model-v1",
-      "modelFamily": "legacy-adaptive-hit-model",
-      "backend": "legacy_classical",
-      "weights": {
-        "back": {
-          "curve": 0.26463631248751623,
-          "frequency": 0.24314526989869292,
-          "recency": 0.2396846071246258,
-          "transition": 0.25253381048916507
-        },
-        "front": {
-          "curve": 0.24588768514596437,
-          "frequency": 0.2741772849873417,
-          "recency": 0.23787660555446627,
-          "transition": 0.24205842431222765
-        }
-      },
+      "modelVersion": null,
       "observations": null,
-      "updatedAt": "2026-11-25T23:04:36.270846+00:00",
-      "stateScope": "locked_prediction_snapshot",
+      "modelFamily": null,
+      "backend": null,
+      "stateScope": "awaiting_batch",
       "duel": {
         "wins": 0,
-        "losses": 0,
+        "losses": 1,
         "ties": 0
       }
     },
     "kane": {
       "name": "kane",
-      "modelVersion": "kane-adaptive-hit-model-v1",
-      "modelFamily": "legacy-adaptive-hit-model",
-      "backend": "legacy_classical",
-      "weights": {
-        "back": {
-          "deviation": 0.0006973271836845089,
-          "distribution": 0.0006973271836845089,
-          "frequency": 0.997210691265262,
-          "interval": 0.0006973271836845089,
-          "overdue": 0.0006973271836845089
-        },
-        "front": {
-          "deviation": 0.000447562936939488,
-          "distribution": 0.000447562936939488,
-          "frequency": 0.000447562936939488,
-          "interval": 0.9982097482522421,
-          "overdue": 0.000447562936939488
-        }
-      },
+      "modelVersion": null,
       "observations": null,
-      "updatedAt": "2026-11-25T23:04:36.270846+00:00",
-      "stateScope": "locked_prediction_snapshot",
+      "modelFamily": null,
+      "backend": null,
+      "stateScope": "awaiting_batch",
       "duel": {
-        "wins": 0,
+        "wins": 1,
         "losses": 0,
         "ties": 0
       }
