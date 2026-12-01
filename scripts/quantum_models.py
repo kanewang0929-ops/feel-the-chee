@@ -26,6 +26,8 @@ import numpy as np
 
 
 MODEL_VERSION = "v2.0-quantum-chronological"
+CHALLENGER_VERSION = "v2.1-quantum-challenger"
+SUPPORTED_VERSIONS = (MODEL_VERSION, CHALLENGER_VERSION)
 MODEL_FAMILIES = {
     "joy": "quantum-circuit-born-machine",
     "kane": "split-step-quantum-walk",
@@ -40,7 +42,9 @@ SMOOTHING = 0.02
 OBJECTIVE = "exact-unordered-ticket-negative-log-likelihood"
 
 
-def _configuration(name: str) -> dict:
+def _configuration(name: str, version: str = MODEL_VERSION) -> dict:
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError("Unknown quantum model version.")
     return {
         "schemaVersion": 1,
         "model": (
@@ -65,13 +69,13 @@ def _configuration(name: str) -> dict:
             area: {"numberCount": count, "pickCount": picks}
             for area, (count, picks) in LIMITS.items()
         },
-        "uniformSmoothing": SMOOTHING,
+        "uniformSmoothing": 0.10 if version == CHALLENGER_VERSION and name == "kane" else SMOOTHING,
         "sampler": "successive-weighted-without-replacement",
         "objective": OBJECTIVE,
         "learning": {
             "method": "bounded-SPSA",
             "updatesPerRevealedDraw": 1,
-            "learningRate": 0.04,
+            "learningRate": 0.02 if version == CHALLENGER_VERSION and name == "joy" else 0.04,
             "learningRateDecayExponent": 0.602,
             "learningRateDecayScale": 1000.0,
             "perturbation": 0.05,
@@ -98,10 +102,12 @@ def _generator(seed: int) -> np.random.Generator:
     return np.random.Generator(np.random.PCG64(seed))
 
 
-def initial_state(name: str, seed: int | str) -> dict:
+def initial_state(name: str, seed: int | str, version: str = MODEL_VERSION) -> dict:
     """Return a fresh JSON-serializable state; the two agents never share state."""
     if not isinstance(name, str) or name not in MODEL_FAMILIES:
         raise ValueError("Model name must be 'joy' or 'kane'.")
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError("Unknown quantum model version.")
     resolved_seed = _seed(MODEL_VERSION, "initialization", name, seed)
     rng = _generator(resolved_seed)
     parameters = {}
@@ -114,13 +120,13 @@ def initial_state(name: str, seed: int | str) -> dict:
         parameters[area] = values.tolist()
     state = {
         "name": name,
-        "modelVersion": MODEL_VERSION,
+        "modelVersion": version,
         "modelFamily": MODEL_FAMILIES[name],
         "backend": BACKEND,
         "observations": 0,
         "parameters": parameters,
         "seed": resolved_seed,
-        "configuration": _configuration(name),
+        "configuration": _configuration(name, version),
         "randomness": {
             "generator": "numpy.PCG64",
             "seedDerivation": "sha256-domain-separated-v1",
@@ -138,7 +144,7 @@ def validate_state(state: dict) -> None:
     name = state.get("name")
     if not isinstance(name, str) or name not in MODEL_FAMILIES:
         raise ValueError("Unknown quantum model name.")
-    if state.get("modelVersion") != MODEL_VERSION:
+    if state.get("modelVersion") not in SUPPORTED_VERSIONS:
         raise ValueError("Quantum model version mismatch.")
     if state.get("modelFamily") != MODEL_FAMILIES[name]:
         raise ValueError("Quantum model family does not match its agent.")
@@ -150,7 +156,7 @@ def validate_state(state: dict) -> None:
     seed = state.get("seed")
     if type(seed) is not int or not 0 <= seed < 2**64:
         raise ValueError("Model seed must be an unsigned 64-bit integer.")
-    if state.get("configuration") != _configuration(name):
+    if state.get("configuration") != _configuration(name, state["modelVersion"]):
         raise ValueError("Model configuration does not match the versioned contract.")
     randomness = state.get("randomness")
     if not isinstance(randomness, dict) or randomness != {
@@ -228,7 +234,7 @@ def _kane_amplitudes(parameters: np.ndarray, area: str) -> np.ndarray:
     return amplitudes
 
 
-def _distribution(name: str, area: str, parameters: np.ndarray) -> np.ndarray:
+def _distribution(name: str, area: str, parameters: np.ndarray, smoothing: float = SMOOTHING) -> np.ndarray:
     count = LIMITS[area][0]
     # Reducing arbitrary persisted finite angles prevents overflow in exp and
     # preserves both models' exact measurement-equivalent angular period.
@@ -240,7 +246,7 @@ def _distribution(name: str, area: str, parameters: np.ndarray) -> np.ndarray:
     mass = float(probabilities.sum())
     if not math.isfinite(mass) or mass <= 0.0:
         raise ValueError("Quantum model assigned no finite mass to eligible numbers.")
-    probabilities = (1.0 - SMOOTHING) * probabilities / mass + SMOOTHING / count
+    probabilities = (1.0 - smoothing) * probabilities / mass + smoothing / count
     return probabilities / probabilities.sum()
 
 
@@ -249,7 +255,7 @@ def distribution(state: dict, area: str) -> list[float]:
     validate_state(state)
     if area not in AREAS:
         raise ValueError("Area must be front or back.")
-    return _distribution(state["name"], area, np.asarray(state["parameters"][area])).tolist()
+    return _distribution(state["name"], area, np.asarray(state["parameters"][area]), state["configuration"]["uniformSmoothing"]).tolist()
 
 
 def _sample_ticket(probabilities: np.ndarray, count: int, rng: np.random.Generator) -> list[str]:
@@ -273,7 +279,7 @@ def make_prediction(name: str, state: dict, target_issue: str, target_date: str,
     if name != state["name"]:
         raise ValueError("Prediction agent does not match the provided state.")
     probabilities = {
-        area: _distribution(name, area, np.asarray(state["parameters"][area]))
+        area: _distribution(name, area, np.asarray(state["parameters"][area]), state["configuration"]["uniformSmoothing"])
         for area in AREAS
     }
     rng = _generator(_seed(MODEL_VERSION, "prediction", name, state["seed"],
@@ -282,7 +288,7 @@ def make_prediction(name: str, state: dict, target_issue: str, target_date: str,
     for area, (_number_count, pick_count) in LIMITS.items():
         ticket[area] = _sample_ticket(probabilities[area], pick_count, rng)
     prediction = {
-        "modelVersion": MODEL_VERSION,
+        "modelVersion": state["modelVersion"],
         "modelFamily": MODEL_FAMILIES[name],
         "backend": BACKEND,
         "targetIssue": str(target_issue),
@@ -386,13 +392,14 @@ def train_on_draw(state: dict, actual: dict, probabilities: dict | None = None) 
         1.0 + observations / learning["learningRateDecayScale"]
     ) ** learning["learningRateDecayExponent"]
     perturbation = learning["perturbation"]
+    smoothing = state["configuration"]["uniformSmoothing"]
     new_parameters, area_diagnostics = {}, {}
     for area in AREAS:
         parameters = np.remainder(np.asarray(state["parameters"][area], dtype=float), 2.0 * math.pi)
         rng = _generator(_seed(MODEL_VERSION, "SPSA", name, area, state["seed"], observations))
         delta = 2.0 * rng.integers(0, 2, size=parameters.size) - 1.0
-        plus = _distribution(name, area, parameters + perturbation * delta)
-        minus = _distribution(name, area, parameters - perturbation * delta)
+        plus = _distribution(name, area, parameters + perturbation * delta, smoothing)
+        minus = _distribution(name, area, parameters - perturbation * delta, smoothing)
         loss_plus = -ticket_log_probability(plus, targets[area])
         loss_minus = -ticket_log_probability(minus, targets[area])
         gradient = ((loss_plus - loss_minus) / (2.0 * perturbation)) * delta
@@ -403,7 +410,7 @@ def train_on_draw(state: dict, actual: dict, probabilities: dict | None = None) 
         updated = (parameters - rate * gradient + math.pi) % (2.0 * math.pi) - math.pi
         current = (
             probabilities[area] if probabilities is not None
-            else _distribution(name, area, parameters)
+            else _distribution(name, area, parameters, smoothing)
         )
         loss_before = -ticket_log_probability(current, targets[area])
         if not np.isfinite(updated).all() or not all(math.isfinite(value) for value in

@@ -69,7 +69,7 @@ def current_identity() -> dict:
 
 def likelihood(lock: dict, name: str, actual: dict) -> float | None:
     agent = lock["agents"][name]
-    if agent["modelVersion"] != protocol.MODEL_VERSION:
+    if agent["modelVersion"] not in models.SUPPORTED_VERSIONS:
         # Legacy weights and unknown future model families are not probabilities.
         return None
     state = agent.get("state")
@@ -109,7 +109,7 @@ def parameter_shift(previous: dict | None, current: dict, name: str) -> float | 
     if previous is None or identity(previous) != identity(current):
         return None
     a, b = (lock["agents"][name] for lock in (previous, current))
-    if a["modelVersion"] != protocol.MODEL_VERSION:
+    if a["modelVersion"] not in models.SUPPORTED_VERSIONS:
         return None
     if a.get("stateDigest") == b.get("stateDigest"):
         return 0.0
@@ -164,6 +164,9 @@ def build_report(data_dir: Path) -> dict:
             or (lock_metadata or {}).get("predictionId") != (active or {}).get("predictionId")):
         raise ValueError("The live dashboard and verified ledger are not from the same publication.")
     current = current_identity()
+    control = dashboard.get("releaseControl") or {}
+    if control.get("status") != "blocked" and set(control.get("selectedVersions", {})) == set(protocol.AGENTS):
+        current["versions"] = control["selectedVersions"]
     groups = {}
     previous = {}
     def group_for(info: dict) -> dict:

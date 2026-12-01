@@ -170,6 +170,36 @@
       renderLiveCohort(current,report.baseline);
     }).catch(function(){evaluationUnavailable("Prospective evaluation is missing, unavailable or out of sync.");});
   }
+
+  function renderReleaseControl(dashboard) {
+    var control=dashboard.releaseControl;
+    if(!control||control.schemaVersion!==1||control.automaticPromotion!==false||!control.trial||!control.selectedVersions){
+      $("releaseReviewStatus").textContent="UNAVAILABLE";
+      $("releaseReviewMeta").textContent="No verified release-control record published.";
+      return;
+    }
+    $("releaseReviewStatus").textContent=String(control.status||"unknown").replace(/_/g," ").toUpperCase();
+    $("releaseReviewMeta").textContent=String(control.reason||"")+" · Trial "+control.trial.id+" · "+(control.pendingShadowIssue?"Research forecast sealed for "+control.pendingShadowIssue:"No pending research forecast");
+    var reviews=control.reviews||{}, history=(control.historical||{}).agents||{}, hypotheses=control.trial.hypotheses||{};
+    $("releaseReviewCards").innerHTML=["joy","kane"].map(function(name){
+      var r=reviews[name]||{}, h=history[name]||{}, change=hypotheses[name]||{}, b=h.champion||{}, c=h.challenger||{};
+      return "<div class='panel'><h3>"+esc(name.toUpperCase())+"</h3>"+
+        row("Approved official version",control.selectedVersions[name]||"—")+
+        row("Predeclared candidate",String(change.parameter||"—")+" · "+String(change.baseline)+" → "+String(change.candidate))+
+        row("Matched historical hits (base / trial)",evalNumber(b.meanHits,4)+" / "+evalNumber(c.meanHits,4))+
+        row("Matched historical NLL (base / trial)",evalNumber(b.meanNll,4)+" / "+evalNumber(c.meanNll,4))+
+        row("Prospective paired draws",count(r.pairedDraws)+" / "+count(r.requiredDraws))+
+        row("Prospective mean hits (base / trial)",evalNumber(r.championMeanHits,4)+" / "+evalNumber(r.challengerMeanHits,4))+
+        row("Prospective NLL (base / trial)",evalNumber(r.championMeanNll,4)+" / "+evalNumber(r.challengerMeanNll,4))+
+        row("Fixed-horizon fair-draw tail",evalTail(r.fairTailP))+
+        row("Fixed-horizon paired log e-value",evalNumber(r.pairedLogE,4))+
+        row("Release evidence",r.eligible?"Eligible for human review; not deployed":String(r.status||"awaiting evidence").replace(/_/g," "))+
+        row("Frozen evidence digest",r.evidenceHash||"Not yet complete")+"</div>";
+    }).join("");
+    $("releaseReviewHistory").innerHTML=row("Training batch",control.historical?control.historical.batchId+" · "+count(control.historical.cycleCount)+" cycles":"Awaiting matching completed batch")+
+      row("Automatic promotion","Disabled")+row("Reviewed actions",count((control.actions||[]).length))+
+      (control.actions||[]).map(function(a){return row(String(a.agent).toUpperCase()+" · "+a.action,a.approvedAt+" · "+a.reviewRef);}).join("");
+  }
   function loadHoldout() {
     var url="https://raw.githubusercontent.com/kanewang0929-ops/feel-the-chee/simulation-data/data/chronological-holdout-report.json";
     fetchJSON(url).then(function(report){
@@ -211,8 +241,10 @@
     $("refreshData").addEventListener("click",function(){location.reload();});
   }
   initTabs();
-  Promise.all([fetchJSON(ROOT+"joy-kane-model-state.json"),fetchJSON(ROOT+"joy-kane-dashboard.json")]).then(function(rows){loadTraining(rows[0],rows[1]);loadProspective(rows[1]);}).catch(function(){
+  Promise.all([fetchJSON(ROOT+"joy-kane-model-state.json"),fetchJSON(ROOT+"joy-kane-dashboard.json")]).then(function(rows){loadTraining(rows[0],rows[1]);loadProspective(rows[1]);renderReleaseControl(rows[1]);}).catch(function(){
     evaluationUnavailable("Live publication is unavailable.");
+    $("releaseReviewStatus").textContent="UNAVAILABLE";
+    $("releaseReviewMeta").textContent="Live publication is unavailable.";
     $("trainingUpdated").textContent="Model publication unavailable. Refresh data to retry.";
     $("joyTrainingCard").textContent="Unable to verify Joy model provenance.";
     $("kaneTrainingCard").textContent="Unable to verify Kane model provenance.";

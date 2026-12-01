@@ -18,9 +18,11 @@ from zoneinfo import ZoneInfo
 if __package__:
     from . import quantum_models as models
     from . import quantum_protocol as protocol
+    from . import experiment_control as experiment
 else:
     import quantum_models as models
     import quantum_protocol as protocol
+    import experiment_control as experiment
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +97,7 @@ def _validate_lock(lock: dict) -> None:
         if not isinstance(tickets, list) or len(tickets) != 1:
             raise ValueError("Each agent must have exactly one sealed ticket.")
         protocol.validate_ticket(tickets[0])
+    experiment.validate_shadow(lock)
 
 
 def _lock_prefix(lock: dict, draws: list[dict]) -> list[dict]:
@@ -216,11 +219,11 @@ def _reconcile_lock(path: Path, disk_lock: dict | None, ledger: dict) -> None:
         _write_json(path, active)
 
 
-def _package_status(path: Path | None, draws: list[dict]) -> tuple[dict | None, dict]:
+def _package_status(path: Path | None, draws: list[dict], *, require_experiment: bool = False) -> tuple[dict | None, dict]:
     if path is None or not path.exists():
         return None, {"status": "missing", "reason": "Waiting for a completed 100-cycle model package."}
     try:
-        package = protocol.validate_package(_read_json(path), draws)
+        package = protocol.validate_package(_read_json(path), draws, require_experiment=require_experiment)
     except protocol.PackageValidationError as error:
         return None, {"status": "stale" if error.code in ("stale_archive", "engine_mismatch") else "invalid",
                       "reason": str(error), "code": error.code}
@@ -236,20 +239,37 @@ def _package_status(path: Path | None, draws: list[dict]) -> tuple[dict | None, 
     return package, metadata
 
 
-def _new_lock(package: dict, draws: list[dict], recorded_at: str) -> dict:
+def _new_lock(package: dict, draws: list[dict], recorded_at: str, control: dict | None = None) -> dict:
     issue, target_date = protocol.next_target(draws[-1])
     package_id = protocol.digest(package)
-    agents = {}
-    for name in protocol.AGENTS:
-        state = copy.deepcopy(package["agents"][name])
+    agents, alternate = {}, {}
+    selected = (control or {}).get("selectedVersions", {name: experiment.BASE for name in protocol.AGENTS})
+    shadow_package = package.get("challengerExperiment")
+    if shadow_package:
+        experiment.validate_experiment(package, draws)
+
+    def sealed(name, source, seed):
+        state = copy.deepcopy(source)
         before = protocol.digest(state)
-        seed = int(protocol.digest([package_id, name, issue, target_date])[:16], 16)
         prediction, probabilities = models.make_prediction(name, state, issue, target_date, seed)
         if protocol.digest(state) != before:
             raise ValueError("Live inference unexpectedly changed a model's trained state.")
-        agents[name] = {"modelVersion": state["modelVersion"], "modelFamily": state["modelFamily"],
-                        "prediction": prediction, "probabilities": probabilities,
-                        "state": state, "seed": seed, "stateDigest": before}
+        return {"modelVersion": state["modelVersion"], "modelFamily": state["modelFamily"],
+                "prediction": prediction, "probabilities": probabilities,
+                "state": state, "seed": seed, "stateDigest": before}
+
+    for name in protocol.AGENTS:
+        seed = int(protocol.digest([package_id, name, issue, target_date])[:16], 16)
+        base_state = package["agents"][name]
+        if shadow_package:
+            candidate_state = shadow_package["agents"][name]
+            official, other = (candidate_state, base_state) if selected[name] == experiment.CANDIDATE else (base_state, candidate_state)
+            agents[name] = sealed(name, official, seed)
+            alternate[name] = sealed(name, other, seed)
+        else:
+            if selected[name] != experiment.BASE:
+                raise ValueError("An approved challenger cannot be loaded from a base-only package.")
+            agents[name] = sealed(name, base_state, seed)
     lock = {"eventType": "prediction_locked", "modelVersion": protocol.MODEL_VERSION,
             "predictionId": protocol.digest(["joy-kane-live-v2", issue, target_date, package_id])[:24],
             "issue": issue, "date": target_date, "predictionLockedAt": recorded_at,
@@ -258,6 +278,10 @@ def _new_lock(package: dict, draws: list[dict], recorded_at: str) -> dict:
             "batchId": package["batch"]["id"], "packageId": package_id,
             "engineDigest": package["engineDigest"], "trainingBatch": copy.deepcopy(package["batch"]),
             "agents": agents, "futureLeakage": False}
+    if shadow_package:
+        lock["shadow"] = {"trial": experiment.specification(), "agents": alternate}
+        lock["releasePolicy"] = {"selectedVersions": selected, "actionHashes": (control or {}).get("actionHashes", [])}
+        lock["predictionId"] = protocol.digest([lock["predictionId"], lock["releasePolicy"]])[:24]
     _validate_lock(lock)
     return lock
 
@@ -267,7 +291,7 @@ def _winner(scores: dict) -> str:
     return "joy" if key("joy") > key("kane") else "kane" if key("kane") > key("joy") else "tie"
 
 
-def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_batch: dict, now: str) -> dict:
+def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_batch: dict, now: str, control: dict | None = None) -> dict:
     active, scored = ledger["active"], ledger["scored"]
     wins = {"joy": 0, "kane": 0, "tie": 0}
     for event in scored:
@@ -299,6 +323,12 @@ def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_bat
                             "modelFamily": None, "backend": None, "stateScope": "awaiting_batch"}
         agents[name]["duel"] = {"wins": wins[name], "losses": wins["kane" if name == "joy" else "joy"], "ties": wins["tie"]}
     version = (protocol.MODEL_VERSION if active.get("modelVersion") == protocol.MODEL_VERSION else "legacy-locked-prediction") if active else "awaiting-batch"
+    if active and active.get("shadow"):
+        versions = [active["agents"][name]["modelVersion"] for name in protocol.AGENTS]
+        if len(set(versions)) == 1:
+            version = versions[0]
+        else:
+            version = "Joy " + versions[0] + " / Kane " + versions[1]
     target_issue, target_date = (active["issue"], active["date"]) if active else protocol.next_target(draws[-1])
     next_forecast = {"targetIssue": target_issue, "targetDate": target_date,
                      "forecastScope": "upcoming_live_draw" if active else "awaiting_verified_batch",
@@ -321,6 +351,9 @@ def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_bat
               "walkForward": True, "futureLeakage": False, "predictionGate": gate,
               "trainedBatch": trained_batch, "dataCoverage": coverage, "livePredictionLock": lock_metadata,
               "optimizer": {"enabled": False, "status": "removed"}}
+    if control is not None:
+        control["pendingShadowIssue"] = active["issue"] if active and active.get("shadow") else None
+        common["releaseControl"] = control
     state = {**common, "agents": agents, "trainingPolicy": "Only the 100-cycle chronological batch updates model parameters."}
     dashboard = {**common, "method": {"training": {"kind": "batch_only", "cycleCount": 100,
                     "selectionPolicy": "fixed_final_cycle", "liveTrainingEnabled": False},
@@ -388,7 +421,9 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
                 _append_event(handle, events, {"eventType": "no_prior_prediction", "actual": actual,
                               "reason": "No prediction was sealed before this draw became available."}, recorded_at)
             ledger = _replay_ledger(events, draws)
-        package, trained_batch = _package_status(Path(batch_models) if batch_models is not None else None, draws)
+        package, trained_batch = _package_status(Path(batch_models) if batch_models is not None else None, draws,
+            require_experiment=(data / experiment.POLICY_NAME).exists())
+        control = experiment.build_control(data, ledger, package, current)
         active = ledger["active"]
         gate = {"requiredCycleCount": 100, "packageStatus": trained_batch["status"],
                 "batchId": trained_batch.get("id"), "waitingForIssue": active["issue"] if active else None,
@@ -399,6 +434,8 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
             gate.update(status="awaiting_result", reason=(
                 "The archive has advanced without the pending target result; the sealed predictions remain locked."
                 if missing_result else "Waiting for the actual result before another prediction can be issued."))
+        elif control["status"] == "blocked":
+            gate.update(status="blocked", reason="Model release policy blocked publication: " + control["reason"])
         elif package is None:
             gate.update(status="awaiting_batch", reason=trained_batch["reason"])
         else:
@@ -408,7 +445,7 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
                 gate.update(status="blocked", waitingForIssue=target_issue,
                             reason=f"The target draw's {deadline:%H:%M} Asia/Shanghai publication cutoff has passed; waiting for the actual result.")
             else:
-                lock = _new_lock(package, draws, recorded_at)
+                lock = _new_lock(package, draws, recorded_at, control)
                 # Check the clock again after inference; an evaluation that crosses
                 # the deadline must not be backdated to the start of the process.
                 sealed_at = now or _utc_now()
@@ -425,7 +462,7 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
                     ledger = _replay_ledger(events, draws)
                     _reconcile_lock(lock_path, _read_json(lock_path), ledger)
                     gate.update(status="prediction_locked", reason="The previous results are recorded and the next Joy and Kane predictions are sealed.", waitingForIssue=target_issue)
-        return _export(data, draws, ledger, gate, trained_batch, recorded_at)
+        return _export(data, draws, ledger, gate, trained_batch, recorded_at, control)
 
 
 def main() -> None:

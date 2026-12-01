@@ -27,7 +27,7 @@ def write_archive(path, rows):
     path.write_text(json.dumps({"draws": rows}), encoding="utf-8")
 
 
-def fake_completed_cycle(draws, *, cycle, batch_seed, run_data, prefix_hashes=None):
+def fake_completed_cycle(draws, *, cycle, batch_seed, run_data, prefix_hashes=None, challengers=False):
     """Structural batch tests only: real mathematical replay is tested below."""
     run_data.mkdir(parents=True, exist_ok=True)
     seed = batch.seed_for(batch_seed, cycle)
@@ -38,7 +38,7 @@ def fake_completed_cycle(draws, *, cycle, batch_seed, run_data, prefix_hashes=No
     for filename in ("joy-kane-predictions.jsonl", "joy-kane-results.jsonl", "joy-kane-audit.json",
                      "joy-kane-dashboard.json", "joy-kane-model-state.json"):
         (run_data / filename).write_text("{}\n", encoding="utf-8")
-    return {
+    summary = {
         "simulationId": cycle,
         "seed": seed,
         "drawsEvaluated": len(draws) - batch.WARMUP_DRAWS,
@@ -47,7 +47,20 @@ def fake_completed_cycle(draws, *, cycle, batch_seed, run_data, prefix_hashes=No
         "finalModelHashes": {name: protocol.digest(state) for name, state in states.items()},
         "joy": {"averageBestTotalHits": 1.0},
         "kane": {"averageBestTotalHits": 1.0},
-    }, states
+    }
+    if challengers:
+        candidates = {name: quantum.initial_state(name, seed, quantum.CHALLENGER_VERSION) for name in states}
+        for state in candidates.values():
+            state["observations"] = len(draws)
+            state["randomness"]["trainingCounter"] = len(draws)
+        n = len(draws) - batch.WARMUP_DRAWS
+        summary["challenger"] = {"cycle": cycle, "seed": seed, "drawsEvaluated": n,
+            "trainedDrawCount": len(draws), "auditRows": n,
+            "champion": {name: {"totalHits": n, "meanNll": 17.0} for name in states},
+            "challenger": {name: {"totalHits": n, "meanNll": 17.0} for name in states},
+            "championHashes": summary["finalModelHashes"],
+            "challengerHashes": {name: protocol.digest(state) for name, state in candidates.items()}, "agents": candidates}
+    return summary, states
 
 
 class ChronologicalQuantumReplayTests(unittest.TestCase):
@@ -168,7 +181,13 @@ class QuantumBatchPublicationTests(unittest.TestCase):
         self.assertEqual(package["batch"]["selectionPolicy"], "fixed_final_cycle")
         self.assertEqual(package["batch"]["completedCycles"], 100)
         self.assertEqual(package["archive"], protocol.archive_metadata(self.draws))
-        protocol.validate_package(package, self.draws)
+        protocol.validate_package(package, self.draws, require_experiment=True)
+        self.assertEqual(package["challengerExperiment"]["agents"], checkpoints[-1]["challengerAgents"])
+        self.assertEqual(len(package["challengerExperiment"]["cycles"]), 100)
+        broken = copy.deepcopy(package)
+        broken["challengerExperiment"]["cycles"].pop()
+        with self.assertRaises(protocol.PackageValidationError):
+            protocol.validate_package(broken, self.draws, require_experiment=True)
 
     def test_mid_batch_failure_removes_old_package_and_cannot_publish_partial_models(self):
         self.output.mkdir()

@@ -15,6 +15,8 @@ on:
       - "scripts/retire_legacy_simulation_run.py"
       - "scripts/quantum_protocol.py"
       - "scripts/quantum_models.py"
+      - "scripts/experiment_control.py"
+      - "data/joy-kane-release-policy.json"
       - "assets/app.js"
       - "assets/joy-kane.js"
       - "index.html"
@@ -107,7 +109,7 @@ jobs:
           from scripts.quantum_protocol import load_archive, validate_package
           try:
               package = json.loads(Path('/tmp/joy-kane-batch-models.json').read_text())
-              validate_package(package, load_archive(Path('data/draws.json')))
+              validate_package(package, load_archive(Path('data/draws.json')), require_experiment=True)
           except (OSError, ValueError, KeyError, TypeError):
               raise SystemExit(1)
           CHECK

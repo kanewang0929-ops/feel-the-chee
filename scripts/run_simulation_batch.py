@@ -152,6 +152,20 @@ def validate_run(run_data: Path, dashboard: dict) -> tuple[list[dict], str]:
                 raise RuntimeError(f"{agent} back ticket changed after lock at replay row {index + 1}.")
 
         actual = result.get("actual", {})
+        if "shadow" in prediction:
+            from scripts import quantum_models as qmodel, quantum_protocol as qprotocol
+            shadow = result.get("shadow", {})
+            for name in ("joy", "kane"):
+                locked = prediction["shadow"][name]
+                validate_ticket_list(locked["tickets"], f"shadow {name} row {index + 1}")
+                computed = qprotocol.score_ticket(locked["tickets"][0], actual)
+                if (locked["modelVersion"] != qmodel.CHALLENGER_VERSION or computed != shadow["scores"][name]
+                        or computed != audit_row["shadow"][name]
+                        or locked["modelStateHash"] != shadow["modelStateBefore"][name]
+                        or shadow["learning"][name]["observation"] != archive_target_index + 1):
+                    raise RuntimeError("Challenger prediction/result/learning audit mismatch.")
+        elif "shadow" in result or "shadow" in audit_row:
+            raise RuntimeError("Challenger result has no sealed prediction.")
         validate_ticket_list([actual], f"row {index + 1} revealed result")
         expected_actual = {
             "front": [f"{value:02d}" for value in expected_target["front"]],
@@ -190,7 +204,7 @@ def seal_event(handle, event) -> None:
 
 
 def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Path,
-                 prefix_hashes: list[str] | None = None) -> tuple[dict, dict]:
+                 prefix_hashes: list[str] | None = None, challengers: bool = False) -> tuple[dict, dict]:
     """One complete chronological learning cycle. Never touches live files."""
     from scripts import quantum_models as quantum
     from scripts import quantum_protocol as protocol
@@ -204,6 +218,9 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
     ]})
     seed = seed_for(batch_seed, cycle)
     states = {name: quantum.initial_state(name, seed) for name in ("joy", "kane")}
+    shadow_states = {name: quantum.initial_state(name, seed, quantum.CHALLENGER_VERSION) for name in states} if challengers else {}
+    shadow_totals = {name: 0 for name in shadow_states}
+    losses = {role: {name: 0.0 for name in states} for role in ("champion", "challenger")}
     totals = {name: {"front": 0, "back": 0, "total": 0} for name in states}
     wins = {"joy": 0, "kane": 0, "tie": 0}
     audit = []
@@ -224,6 +241,14 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
                 if protocol.digest(states[name]) != before[name]:
                     raise RuntimeError("Inference mutated a quantum model state.")
                 validate_ticket_list(forecasts[name]["results"], f"cycle {cycle} {name}")
+            shadow_forecasts, shadow_probabilities, shadow_before = {}, {}, {}
+            for name, state in shadow_states.items():
+                shadow_before[name] = protocol.digest(state)
+                ticket_seed = int(protocol.digest([seed, name, issue, target_date])[:16], 16)
+                shadow_forecasts[name], shadow_probabilities[name] = quantum.make_prediction(name, state, issue, target_date, ticket_seed)
+                if protocol.digest(state) != shadow_before[name]:
+                    raise RuntimeError("Shadow inference mutated model state.")
+                validate_ticket_list(shadow_forecasts[name]["results"], f"cycle {cycle} shadow {name}")
             locked_at = stamp()
             prediction_id = protocol.digest([ENGINE_VERSION, seed, issue, target_date, prefix_hashes[index]])[:24]
             if index >= WARMUP_DRAWS:
@@ -240,6 +265,10 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
                         "modelStateHash": before[name], "tickets": forecasts[name]["results"],
                     } for name in states},
                 }
+                if challengers:
+                    event["shadow"] = {name: {"modelVersion": shadow_states[name]["modelVersion"],
+                        "modelStateHash": shadow_before[name], "tickets": shadow_forecasts[name]["results"],
+                        "probabilities": shadow_probabilities[name]} for name in shadow_states}
                 seal_event(predictions, event)
 
             # Only here is the target outcome passed to scoring or learning.
@@ -247,8 +276,15 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
             revealed_at = stamp()
             metrics = {name: protocol.score_ticket(forecasts[name]["results"][0], actual) for name in states}
             learning = {name: quantum.train_on_draw(states[name], actual, distributions[name]) for name in states}
+            shadow_metrics = {name: protocol.score_ticket(shadow_forecasts[name]["results"][0], actual) for name in shadow_states}
+            shadow_learning = {name: quantum.train_on_draw(shadow_states[name], actual, shadow_probabilities[name]) for name in shadow_states}
             if index < WARMUP_DRAWS:
                 continue
+            if challengers:
+                for name in states:
+                    losses["champion"][name] += learning[name]["negativeLogLikelihoodBefore"]
+                    losses["challenger"][name] += shadow_learning[name]["negativeLogLikelihoodBefore"]
+                    shadow_totals[name] += shadow_metrics[name]["bestTotalHits"]
             ranks = {name: (value["bestTotalHits"], value["bestFrontHits"], value["bestBackHits"])
                      for name, value in metrics.items()}
             winner = "tie" if ranks["joy"] == ranks["kane"] else max(ranks, key=ranks.get)
@@ -267,6 +303,9 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
                 "predictionLockedAt": locked_at, "actualRevealedAt": revealed_at,
                 "futureLeakage": False,
             }
+            if challengers:
+                result["shadow"] = {"scores": shadow_metrics, "learning": shadow_learning,
+                    "modelStateBefore": shadow_before, "modelStateAfter": {name: protocol.digest(state) for name, state in shadow_states.items()}}
             seal_event(results, result)
             audit.append({
                 "issue": issue, "date": target_date, "predictionId": prediction_id,
@@ -274,6 +313,7 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
                 "trainingThroughIssue": draws[index - 1]["issue"],
                 "predictionLockedAt": locked_at, "actualRevealedAt": revealed_at,
                 "futureLeakage": False, "usedLivePredictionLock": False,
+                **({"shadow": shadow_metrics} if challengers else {}),
             })
         for handle in (predictions, results):
             handle.flush()
@@ -297,6 +337,17 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
         quantum.validate_state(states[name])
         if states[name]["observations"] != len(draws):
             raise RuntimeError("Every historical draw, including warm-up, must be learned exactly once per cycle.")
+    if challengers:
+        for state in shadow_states.values():
+            quantum.validate_state(state)
+            if state["observations"] != len(draws):
+                raise RuntimeError("Challenger did not learn every historical draw exactly once.")
+        summary["challenger"] = {"cycle": cycle, "seed": seed, "drawsEvaluated": count,
+            "trainedDrawCount": len(draws), "auditRows": count,
+            "champion": {name: {"totalHits": totals[name]["total"], "meanNll": losses["champion"][name] / count} for name in states},
+            "challenger": {name: {"totalHits": shadow_totals[name], "meanNll": losses["challenger"][name] / count} for name in states},
+            "championHashes": {name: protocol.digest(state) for name, state in states.items()},
+            "challengerHashes": {name: protocol.digest(state) for name, state in shadow_states.items()}}
     dashboard = {
         "modelVersion": quantum.MODEL_VERSION, "generatedAt": stamp(),
         "method": {"training": {"kind": "chronological_replay", "simulationMode": True,
@@ -308,6 +359,10 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
     write_json(run_data / "joy-kane-audit.json", {"modelVersion": quantum.MODEL_VERSION, "rows": audit})
     write_json(run_data / "joy-kane-model-state.json", {"modelVersion": quantum.MODEL_VERSION, "agents": states})
     predictions, fingerprint = validate_run(run_data, dashboard)
+    if challengers:
+        if not all("shadow" in row for row in predictions):
+            raise RuntimeError("Incomplete shadow audit.")
+        summary["challenger"]["agents"] = shadow_states
     summary.update({"simulationId": cycle, "seed": seed,
                     "firstPredictionFingerprint": fingerprint, "simulationMode": True,
                     "optimizerEnabled": False, "fullReplayAuditRowsValidated": len(predictions),
@@ -316,9 +371,10 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
 
 
 def run_batch(archive_path: Path, output: Path, *, batch_seed: str, count: int = BATCH_CYCLES,
-              diagnostic: bool = False, source_commit: str | None = None) -> dict:
+              diagnostic: bool = False, source_commit: str | None = None, challengers: bool = True) -> dict:
     from scripts import quantum_models as quantum
     from scripts import quantum_protocol as protocol
+    from scripts import experiment_control as experiment
 
     output.mkdir(parents=True, exist_ok=True)
     # A new attempt owns these completion markers even if input validation
@@ -331,6 +387,8 @@ def run_batch(archive_path: Path, output: Path, *, batch_seed: str, count: int =
             stale_path.unlink()
     if count != BATCH_CYCLES and not diagnostic:
         raise ValueError("A production training batch must contain exactly 100 complete chronological cycles.")
+    if not diagnostic and not challengers:
+        raise ValueError("Production requires both predeclared challengers inside the 100 cycles.")
     if count < 1:
         raise ValueError("At least one diagnostic cycle is required.")
     draws = protocol.load_archive(archive_path)
@@ -344,10 +402,14 @@ def run_batch(archive_path: Path, output: Path, *, batch_seed: str, count: int =
         run_data = Path(temporary) / "data"
         for cycle in range(1, count + 1):
             summary, states = replay_cycle(draws, cycle=cycle, batch_seed=batch_seed,
-                                          run_data=run_data, prefix_hashes=prefixes)
+                                          run_data=run_data, prefix_hashes=prefixes, challengers=challengers)
+            checkpoint = {"cycle": cycle, "seed": summary["seed"], "agents": states,
+                          "modelHashes": summary["finalModelHashes"]}
+            if challengers:
+                checkpoint["challengerAgents"] = summary["challenger"].pop("agents")
+                checkpoint["challengerHashes"] = summary["challenger"]["challengerHashes"]
             summaries.append(summary)
-            checkpoints.append({"cycle": cycle, "seed": summary["seed"], "agents": states,
-                                "modelHashes": summary["finalModelHashes"]})
+            checkpoints.append(checkpoint)
             if cycle in {1, count}:
                 destination = output / f"trace-cycle-{cycle:03d}"
                 destination.mkdir(parents=True, exist_ok=True)
@@ -370,6 +432,7 @@ def run_batch(archive_path: Path, output: Path, *, batch_seed: str, count: int =
         "independentFirstPredictions": fingerprint_count, "allFirstPredictionsDistinct": True,
         "simulationSummaries": summaries, "selectedCycle": count,
         "selectionPolicy": "fixed_final_cycle", "diagnosticOnly": diagnostic,
+        "challengerTrial": experiment.specification() if challengers else None,
         "guardrails": {
             "oneOfficialTicketPerAgentPerDraw": True,
             "allPredictionResultAuditRowsValidated": True,
@@ -395,7 +458,11 @@ def run_batch(archive_path: Path, output: Path, *, batch_seed: str, count: int =
             "agents": checkpoints[-1]["agents"], "generatedAt": stamp(),
             "sourceCommit": source_commit or os.environ.get("SIMULATION_SOURCE_COMMIT") or os.environ.get("GITHUB_SHA", "local-unpublished"),
         }
-        protocol.validate_package(package, draws)
+        package["challengerExperiment"] = {"trial": experiment.specification(),
+            "archiveSha256": archive["sha256"], "engineDigest": source_digest,
+            "batchId": batch_seed, "selectedCycle": BATCH_CYCLES,
+            "cycles": [row["challenger"] for row in summaries], "agents": checkpoints[-1]["challengerAgents"]}
+        protocol.validate_package(package, draws, require_experiment=True)
         write_json(package_path, package)
     return report
 
