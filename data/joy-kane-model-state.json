@@ -1,13 +1,13 @@
 {
   "modelVersion": "v2.0-quantum-chronological",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-12-01T04:41:34.016423+00:00",
+  "generatedAt": "2026-12-01T05:19:13.316648+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
     "requiredCycleCount": 100,
-    "packageStatus": "stale",
-    "batchId": null,
+    "packageStatus": "ready",
+    "batchId": "46577402238-1",
     "waitingForIssue": "26138",
     "lastScoredIssue": "26137",
     "publicationCutoff": "2026-12-02T21:00:00+08:00",
@@ -17,9 +17,40 @@
     "reason": "Waiting for the actual result before another prediction can be issued."
   },
   "trainedBatch": {
-    "status": "stale",
-    "reason": "The batch was trained with different engine source files.",
-    "code": "engine_mismatch"
+    "status": "ready",
+    "reason": "The full 100-cycle batch matches the latest archive and engine.",
+    "packageId": "50779d851bc4df38eb5b0863caade6b53c670e74c73db6f9a758d0534287bc35",
+    "id": "46577402238-1",
+    "cycleCount": 100,
+    "completedCycles": 100,
+    "selectedCycle": 100,
+    "selectionPolicy": "fixed_final_cycle",
+    "modelVersion": "v2.0-quantum-chronological",
+    "engineVersion": "joy-kane-quantum-sim-v2",
+    "engineDigest": "9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23",
+    "generatedAt": "2026-12-01T05:18:04.576415+00:00",
+    "archive": {
+      "sha256": "b5a831c44c31226bacde5fd539cf7b1c28490c62f1c30481a00b2bca13a2227e",
+      "validDrawCount": 2955,
+      "lastIssue": "26137",
+      "lastDate": "2026-11-30"
+    },
+    "agents": {
+      "joy": {
+        "name": "joy",
+        "modelVersion": "v2.0-quantum-chronological",
+        "modelFamily": "quantum-circuit-born-machine",
+        "backend": "classical_statevector",
+        "observations": 2955
+      },
+      "kane": {
+        "name": "kane",
+        "modelVersion": "v2.0-quantum-chronological",
+        "modelFamily": "split-step-quantum-walk",
+        "backend": "classical_statevector",
+        "observations": 2955
+      }
+    }
   },
   "dataCoverage": {
     "latestIssue": "26137",
@@ -32,7 +63,7 @@
       "latestDate": "2026-11-30",
       "expectedNextIssue": "26138",
       "expectedNextDate": "2026-12-02",
-      "checkedAt": "2026-12-01T12:40:48+08:00",
+      "checkedAt": "2026-12-01T13:18:40+08:00",
       "addedDraws": 0,
       "sourceErrors": [
         "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
@@ -83,7 +114,35 @@
       "kane": "v2.0-quantum-chronological"
     },
     "actionHashes": [],
-    "historical": null,
+    "historical": {
+      "batchId": "46577402238-1",
+      "cycleCount": 100,
+      "selectedCycle": 100,
+      "archiveSha256": "b5a831c44c31226bacde5fd539cf7b1c28490c62f1c30481a00b2bca13a2227e",
+      "agents": {
+        "joy": {
+          "champion": {
+            "meanHits": 1.05589110707804,
+            "meanNll": 17.298147838843775
+          },
+          "challenger": {
+            "meanHits": 1.0565662431941925,
+            "meanNll": 17.12936497830431
+          }
+        },
+        "kane": {
+          "champion": {
+            "meanHits": 1.0462867513611616,
+            "meanNll": 17.35524588783789
+          },
+          "challenger": {
+            "meanHits": 1.0474119782214155,
+            "meanNll": 17.28457747450139
+          }
+        }
+      },
+      "scope": "historical_diagnostic_only"
+    },
     "reviews": {
       "joy": {
         "pairedDraws": 0,
@@ -121,7 +180,7 @@
       }
     },
     "pendingShadowIssue": null,
-    "status": "awaiting_batch",
+    "status": "collecting",
     "actions": [],
     "reason": "Only reviewed release-policy actions may change official model versions."
   },
