@@ -88,7 +88,7 @@
     $("batchPackageSummary").innerHTML=row("Batch ID",batch.id||"—")+row("Package ID",batch.packageId||"—")+
       row("Completed cycles",batchReady?count(batch.completedCycles):"—")+row("Selected cycle",batchReady?count(batch.selectedCycle):"—")+
       row("Selection rule",batchReady?"Fixed final cycle; no best-score selection":"—")+
-      row("Archive through",(batch.archive||{}).lastDate||"—")+
+      row("Archive through",(batch.archive||{}).lastDate||"—")+row("开奖同步状态",({current:"已更新",overdue:"结果逾期",blocked:"已阻止"})[((dashboard.dataCoverage||{}).syncHealth||{}).status]||"未记录")+
       (batchReady?row("Joy batch model",family(batchAgents.joy||{}))+row("Kane batch model",family(batchAgents.kane||{})):row("Package status",batch.reason||"Awaiting a complete qualifying batch"));
     $("deployVersion").textContent=active?(dashboard.modelVersion||state.modelVersion||"Not recorded"):"No current ticket";
     $("runtimeVersion").textContent=dashboard.runtimeVersion||state.runtimeVersion||"Legacy runtime snapshot";
@@ -111,9 +111,11 @@
     $("liveEvalOverview").textContent="";
     $("liveEvalMetrics").textContent="";
     $("liveEvalCohort").disabled=true;
-    $("liveEvalRows").innerHTML="<tr><td colspan='7' class='empty-cell'>No verified evaluation available.</td></tr>";
+    $("liveEvalRows").innerHTML="<tr><td colspan='8' class='empty-cell'>No verified evaluation available.</td></tr>";
+    if($("liveCumulativeChart"))$("liveCumulativeChart").textContent="评估数据不可用，暂不显示累计曲线。";
   }
   function cohortLabel(cohort) {
+    if(cohort.aggregateLabel)return cohort.aggregateLabel;
     var identity=cohort.identity||{}, versions=identity.versions||{};
     return (cohort.isCurrent?"Current · ":"")+(versions.joy===versions.kane?versions.joy:versions.joy+" / "+versions.kane)+(identity.engineDigest?" · "+identity.engineDigest.slice(0,8):" · legacy");
   }
@@ -122,13 +124,61 @@
   function liveTicket(ticket) {
     return ticket&&Array.isArray(ticket.front)&&Array.isArray(ticket.back)?ticket.front.join(" ")+" | "+ticket.back.join(" "):"—";
   }
+
+  function exactReference(n,hits){
+    if(!n)return null;
+    function choose(n,k){if(k<0||k>n)return 0;var v=1;for(var i=1;i<=k;i++)v=v*(n-i+1)/i;return v;}
+    function area(size,picks){return Array.from({length:picks+1},function(_,k){return choose(picks,k)*choose(size-picks,picks-k)/choose(size,picks);});}
+    var front=area(35,5),back=area(12,2),one=new Array(8).fill(0);
+    front.forEach(function(a,i){back.forEach(function(b,j){one[i+j]+=a*b;});});
+    var pmf=[1];
+    for(var step=0;step<n;step++){var next=new Float64Array(pmf.length+7);for(var i=0;i<pmf.length;i++){for(var j=0;j<8;j++)next[i+j]+=pmf[i]*one[j];}pmf=next;}
+    var total=pmf.reduce(function(a,b){return a+b;},0),cumulative=0,lo=null,hi=null,tail=0;
+    for(var i=0;i<pmf.length;i++){cumulative+=pmf[i]/total;if(lo===null&&cumulative>=.025)lo=i;if(hi===null&&cumulative>=.975)hi=i;if(i>=hits)tail+=pmf[i]/total;}
+    return {meanReference95:[lo/n,hi/n],oneSidedTailAtLeastObserved:Math.min(1,tail)};
+  }
+  function aggregateCohort(id,label,cohorts,baseline){
+    var rows=[];
+    cohorts.forEach(function(c){c.rows.forEach(function(r){rows.push({...r,sourceCohort:c.id,sourceLabel:cohortLabel(c)});});});
+    rows.sort(function(a,b){return String(a.date).localeCompare(String(b.date))||String(a.issue).localeCompare(String(b.issue));});
+    if(new Set(rows.map(function(r){return r.issue;})).size!==rows.length)throw new Error("Duplicate scored issue");
+    var agents={},n=rows.length;
+    ["joy","kane"].forEach(function(name){
+      var v=rows.map(function(r){return r.agents[name];});
+      var sum=function(key){return v.reduce(function(a,r){if(!Number.isInteger(r[key])||r[key]<0||r[key]>(key==="frontHits"?5:key==="backHits"?2:7))throw new Error("Invalid scored hits");return a+r[key];},0);};
+      if(v.some(function(r){return r.frontHits+r.backHits!==r.totalHits;}))throw new Error("Inconsistent hit score");
+      var f=sum("frontHits"),b=sum("backHits"),t=sum("totalHits");
+      var nll=v.map(function(r){return r.negativeLogLikelihood;}).filter(function(x){return typeof x==="number"&&Number.isFinite(x);});
+      var shifts=v.map(function(r){return r.parameterShiftRmsRadians;}).filter(function(x){return typeof x==="number"&&Number.isFinite(x);});
+      var rolling={};[10,30,100].forEach(function(w){rolling[w]=n>=w?{meanTotalHits:v.slice(-w).reduce(function(a,r){return a+r.totalHits;},0)/w}:null;});
+      agents[name]={drawCount:n,totalHits:t,meanFrontHits:n?f/n:null,meanBackHits:n?b/n:null,meanTotalHits:n?t/n:null,deltaVsRandom:n?t/n-baseline.meanTotalHits:null,chanceReference:exactReference(n,t),nllDrawCount:nll.length,meanNegativeLogLikelihood:nll.length?nll.reduce(function(a,b){return a+b;},0)/nll.length:null,lastParameterShiftRmsRadians:shifts.length?shifts[shifts.length-1]:null,parameterComparisons:shifts.length,rolling:rolling};
+    });
+    return {id:id,aggregateLabel:label,drawCount:n,rows:rows,agents:agents};
+  }
+  function isQuantumCohort(c){var versions=(c.identity||{}).versions||{};return ["joy","kane"].every(function(a){return /^v\d+(?:\.\d+)*-quantum-/.test(String(versions[a]||""));});}
+  function renderCumulative(cohort,baseline){
+    var node=$("liveCumulativeChart"),rows=cohort.rows;if(!node)return;
+    if(!rows.length){node.textContent="暂无已评分真实预测，累计曲线等待实际开奖。";return;}
+    var points=[{issue:"起点",joy:0,kane:0,random:0,source:""}],j=0,k=0;
+    rows.forEach(function(r,i){j+=r.agents.joy.totalHits;k+=r.agents.kane.totalHits;points.push({issue:r.issue,joy:j,kane:k,random:(i+1)*baseline.meanTotalHits,source:r.sourceLabel||cohortLabel(cohort)});});
+    var max=Math.max(1,j,k,rows.length*baseline.meanTotalHits),x=function(i){return 45+700*i/(points.length-1);},y=function(v){return 195-165*v/max;};
+    var svg="<svg viewBox='0 0 770 235' role='img' aria-label='真实开奖累计命中趋势'><title>累计命中：Joy、Kane 与随机期望</title>";
+    [0,max/2,max].forEach(function(v){svg+="<line x1='45' y1='"+y(v)+"' x2='745' y2='"+y(v)+"' stroke='currentColor' opacity='.12'/><text x='39' y='"+(y(v)+4)+"' text-anchor='end' fill='currentColor' font-size='10'>"+number(v,1)+"</text>";});
+    [["joy","#91aaff"],["kane","#70e0b5"],["random","#e8bd69"]].forEach(function(s){svg+="<polyline fill='none' stroke='"+s[1]+"' stroke-width='2.5' "+(s[0]==="random"?"stroke-dasharray='5 4'":"")+" points='"+points.map(function(p,i){return x(i)+","+y(p[s[0]]);}).join(" ")+"'/>";});
+    points.forEach(function(p,i){if(i>0&&p.source!==points[i-1].source)svg+="<line x1='"+x(i)+"' x2='"+x(i)+"' y1='22' y2='195' stroke='currentColor' opacity='.35' stroke-dasharray='3 4'><title>"+esc(p.source)+"</title></line>";
+      if(i===0||i===points.length-1||i%Math.max(1,Math.ceil(points.length/8))===0)svg+="<text x='"+x(i)+"' y='215' text-anchor='middle' fill='currentColor' font-size='10'>"+esc(p.issue)+"</text>";
+      ["joy","kane"].forEach(function(a){svg+="<circle cx='"+x(i)+"' cy='"+y(p[a])+"' r='3' fill='"+(a==="joy"?"#91aaff":"#70e0b5")+"'><title>"+esc(p.issue+" · "+a.toUpperCase()+" 累计 "+p[a]+" · "+p.source)+"</title></circle>";});});
+    node.innerHTML=svg+"</svg><div class='legend'><span class='legend-joy'>Joy</span><span class='legend-kane'>Kane</span><span class='legend-baseline'>随机期望值</span></div>";
+  }
   function renderLiveCohort(cohort, baseline) {
+    renderCumulative(cohort,baseline);
     $("liveEvalCohortDetail").textContent=cohortLabel(cohort)+" · "+count(cohort.drawCount)+" scored live draw(s)"+(cohort.drawCount===0?" · Awaiting first actual result":"");
     $("liveEvalMetrics").innerHTML=["joy","kane"].map(function(name){
       var m=cohort.agents[name], ref=m.chanceReference||{}, band=ref.meanReference95;
-      var rolling=m.rolling||{};
+      var rolling=m.rolling||{}, rows=cohort.rows, sum=function(key){return rows.reduce(function(a,r){return a+r.agents[name][key];},0);};
+      var wins=rows.filter(function(r){return r.winner===name;}).length,ties=rows.filter(function(r){return r.winner==="tie";}).length;
       return "<div class='panel'><h3>"+esc(name.toUpperCase())+"</h3>"+
-        row("Scored draws",count(m.drawCount))+row("Mean front hits",evalNumber(m.meanFrontHits,4)+" / "+evalNumber(baseline.meanFrontHits,4)+" chance")+
+        row("Scored draws",count(m.drawCount))+row("累计前区命中",count(sum("frontHits")))+row("累计后区命中",count(sum("backHits")))+row("累计总命中",count(sum("totalHits")))+row("胜／负／平",wins+" / "+(rows.length-wins-ties)+" / "+ties)+row("胜率",rows.length?number(100*wins/rows.length,1)+"%":"—")+row("Mean front hits",evalNumber(m.meanFrontHits,4)+" / "+evalNumber(baseline.meanFrontHits,4)+" chance")+
         row("Mean back hits",evalNumber(m.meanBackHits,4)+" / "+evalNumber(baseline.meanBackHits,4)+" chance")+
         row("Mean total hits",evalNumber(m.meanTotalHits,4))+row("Delta vs chance",evalNumber(m.deltaVsRandom,4))+
         row("95% chance mean range",Array.isArray(band)?evalNumber(band[0],4)+" to "+evalNumber(band[1],4):"—")+
@@ -142,8 +192,8 @@
     $("liveEvalRows").innerHTML=cohort.rows.slice().reverse().map(function(r){
       var j=r.agents.joy,k=r.agents.kane;
       function scored(a){return esc(liveTicket(a.ticket))+" · "+esc(a.frontHits+"+"+a.backHits+"="+a.totalHits);}
-      return "<tr><td>"+esc(r.issue+" / "+r.date)+"</td><td>"+esc(liveTicket(r.actual))+"</td><td>"+scored(j)+"</td><td>"+scored(k)+"</td><td>"+esc(evalNumber(j.negativeLogLikelihood,4)+" / "+evalNumber(k.negativeLogLikelihood,4))+"</td><td>"+esc(date(r.sealedAt))+"</td><td>"+esc(r.batchId||"Legacy")+"</td></tr>";
-    }).join("")||"<tr><td colspan='7' class='empty-cell'>No genuinely scored predictions for this model generation yet.</td></tr>";
+      return "<tr><td>"+esc(r.issue+" / "+r.date)+"</td><td>"+esc(liveTicket(r.actual))+"</td><td>"+scored(j)+"</td><td>"+scored(k)+"</td><td>"+esc(evalNumber(j.negativeLogLikelihood,4)+" / "+evalNumber(k.negativeLogLikelihood,4))+"</td><td>"+esc(date(r.sealedAt))+"</td><td>"+esc(r.batchId||"Legacy")+"</td><td>"+esc(r.sourceLabel||cohortLabel(cohort))+"</td></tr>";
+    }).join("")||"<tr><td colspan='8' class='empty-cell'>No genuinely scored predictions for this model generation yet.</td></tr>";
   }
   function loadProspective(dashboard) {
     fetchJSON(ROOT+"joy-kane-live-evaluation.json").then(function(report){
@@ -164,10 +214,11 @@
         row("Random expected matches",evalNumber(report.baseline.meanTotalHits,6));
       $("liveEvalMissing").textContent=report.missingPredictions.length?"No prior prediction: "+report.missingPredictions.slice(-10).map(function(r){return r.issue+" ("+r.date+")";}).join(", ")+". These draws are excluded from scoring.":"No missing predictions recorded in the live ledger.";
       var select=$("liveEvalCohort");
-      select.innerHTML=report.cohorts.map(function(c){return "<option value='"+esc(c.id)+"'>"+esc(cohortLabel(c))+"</option>";}).join("");
-      select.disabled=false;select.value=current.id;
-      select.addEventListener("change",function(){var selected=report.cohorts.find(function(c){return c.id===select.value;});if(selected)renderLiveCohort(selected,report.baseline);});
-      renderLiveCohort(current,report.baseline);
+      var views=[aggregateCohort("all-time","全部真实预测 · 累计战绩",report.cohorts,report.baseline),aggregateCohort("quantum-all","全部量子模型 · 累计战绩",report.cohorts.filter(isQuantumCohort),report.baseline)].concat(report.cohorts);
+      select.innerHTML=views.map(function(c){return "<option value='"+esc(c.id)+"'>"+esc(cohortLabel(c))+"</option>";}).join("");
+      select.disabled=false;select.value="all-time";
+      select.addEventListener("change",function(){var selected=views.find(function(c){return c.id===select.value;});if(selected)renderLiveCohort(selected,report.baseline);});
+      renderLiveCohort(views[0],report.baseline);
     }).catch(function(){evaluationUnavailable("Prospective evaluation is missing, unavailable or out of sync.");});
   }
 

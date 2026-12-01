@@ -93,9 +93,10 @@
         <div class="ops-links"><label for="liveEvalCohort">Model generation</label><select id="liveEvalCohort" aria-label="Select evaluated model generation" disabled></select></div>
         <div id="liveEvalCohortDetail" class="caveat"></div>
         <div id="liveEvalMetrics" class="ops-agent-state ops-two-col"></div>
+        <h3>累计命中趋势</h3><div id="liveCumulativeChart" class="chart-wrap"></div><p class="caveat">累计战绩跨版本保留；曲线标记模型版本切换，历史模拟与研究预测不计入。鼠标悬停或点击 ? 查看指标说明。</p>
         <p class="caveat">Chance bands are exact 95% reference ranges under independent fair draws, not confidence intervals for the model mean. Tail probabilities are descriptive fixed-sample comparisons; repeated checks do not establish significance. Negative log likelihood uses sealed probabilities for the actual unordered sets; lower is better. Parameter drift compares sealed snapshots, not within-cycle learning.</p>
         <h3>Actual draw comparison ledger</h3>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Actual live draw comparisons"><table><thead><tr><th>Issue / date</th><th>Actual numbers</th><th>Joy ticket / hits</th><th>Kane ticket / hits</th><th>Joy / Kane NLL</th><th>Sealed (Beijing)</th><th>Batch</th></tr></thead><tbody id="liveEvalRows"><tr><td colspan="7" class="empty-cell">Waiting for verified live evidence.</td></tr></tbody></table></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Actual live draw comparisons"><table><thead><tr><th>Issue / date</th><th>Actual numbers</th><th>Joy ticket / hits</th><th>Kane ticket / hits</th><th>Joy / Kane NLL</th><th>Sealed (Beijing)</th><th>Batch</th><th>原始模型版本</th></tr></thead><tbody id="liveEvalRows"><tr><td colspan="8" class="empty-cell">Waiting for verified live evidence.</td></tr></tbody></table></div>
         <p id="liveEvalMissing" class="caveat"></p>
         <div class="ops-links"><a href="./data/joy-kane-live-evaluation.json" target="_blank" rel="noopener">Read evaluation JSON ↗</a><a href="https://github.com/kanewang0929-ops/feel-the-chee/blob/main/data/joy-kane-live-ledger.jsonl" target="_blank" rel="noopener">Inspect authoritative ledger ↗</a><a href="#simulation-cycles">Browse individual simulation cycles ↓</a></div>
       </article>

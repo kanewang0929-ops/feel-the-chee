@@ -277,3 +277,29 @@ test("release control is read only and reports separate shadow research evidence
   assert.match(nodes.releaseReviewCards.innerHTML,/0 \/ 100/);
   assert.match(nodes.releaseReviewHistory.innerHTML,/Automatic promotion.*Disabled/);
 });
+
+
+test("lifetime evaluation preserves sealed historical results across versions and defaults to all time",async()=>{
+  const data=fixtures();
+  data.dashboard.generatedAt="2026-12-01T05:34:10Z";
+  data.dashboard.dataCoverage.archiveSha256="archive";
+  data.dashboard.summary={scope:"live_predictions_only",drawsEvaluated:2,missingPredictions:0};
+  data.dashboard.livePredictionLock.predictionId="pending";
+  const metric={drawCount:0,meanTotalHits:null,meanFrontHits:null,meanBackHits:null,deltaVsRandom:null,nllDrawCount:0,meanNegativeLogLikelihood:null,rolling:{},parameterComparisons:0};
+  function result(issue,date,hits,nll){return {issue,date,predictionId:issue,winner:"kane",actual:{front:[1,2,3,4,5],back:[1,2]},agents:{joy:{frontHits:0,backHits:0,totalHits:0,negativeLogLikelihood:nll},kane:{frontHits:hits===4?3:1,backHits:hits===4?1:0,totalHits:hits,negativeLogLikelihood:nll}}};}
+  function cohort(id,current,version,rows){return {id,isCurrent:current,identity:{engineDigest:current?"new":"old",versions:{joy:version,kane:version}},drawCount:rows.length,rows,agents:{joy:metric,kane:metric}};}
+  data.evaluation={schemaVersion:1,status:"available",scope:"sealed_live_predictions_only",generatedAt:data.dashboard.generatedAt,archive:{sha256:"archive",lastDate:"2026-11-30"},scoredDrawCount:2,missingDrawCount:0,missingPredictions:[],pending:{predictionId:"pending",issue:"26138",date:"2026-12-02",cohortId:"previous"},currentCohortId:"current",cohorts:[cohort("current",true,"v2.0-quantum-chronological",[]),cohort("previous",false,"v2.0-quantum-chronological",[result("26137","2026-11-30",4,15.356)]),cohort("legacy",false,"legacy",[result("26136","2026-11-28",1,null)])],baseline:{meanFrontHits:5/7,meanBackHits:1/3,meanTotalHits:22/21,negativeLogLikelihood:16.8801}};
+  const {nodes}=await page(data);
+  assert.equal(nodes.liveEvalCohort.value,"all-time");
+  assert.match(nodes.liveEvalMetrics.innerHTML,/累计总命中.*5/);
+  assert.match(nodes.liveEvalMetrics.innerHTML,/Mean total hits.*2\.5000/);
+  assert.match(nodes.liveEvalRows.innerHTML,/26137.*26136/);
+  assert.match(nodes.liveCumulativeChart.innerHTML,/26137/);
+  nodes.liveEvalCohort.value="quantum-all";nodes.liveEvalCohort.listeners.change();
+  assert.match(nodes.liveEvalMetrics.innerHTML,/Mean total hits.*4\.0000/);
+  assert.doesNotMatch(nodes.liveEvalRows.innerHTML,/26136/);
+  nodes.liveEvalCohort.value="current";nodes.liveEvalCohort.listeners.change();
+  assert.match(nodes.liveEvalRows.innerHTML,/No genuinely scored/);
+  nodes.liveEvalCohort.value="all-time";nodes.liveEvalCohort.listeners.change();
+  assert.match(nodes.liveEvalRows.innerHTML,/26137.*26136/);
+});
