@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import sys
@@ -159,6 +160,13 @@ def validate_run(run_data: Path, dashboard: dict) -> tuple[list[dict], str]:
                 locked = prediction["shadow"][name]
                 validate_ticket_list(locked["tickets"], f"shadow {name} row {index + 1}")
                 computed = qprotocol.score_ticket(locked["tickets"][0], actual)
+                base_score = qprotocol.score_ticket(agents[name]["tickets"][0], actual)
+                shadow_nll = -sum(qmodel.ticket_log_probability(locked["probabilities"][area], actual[area]) for area in ("front", "back"))
+                base_nll = -sum(qmodel.ticket_log_probability(prediction["comparisonProbabilities"][name][area], actual[area]) for area in ("front", "back"))
+                if (base_score != result[name] or base_score != audit_row[name]
+                        or not math.isclose(shadow_nll, shadow["learning"][name]["negativeLogLikelihoodBefore"], rel_tol=1e-10, abs_tol=1e-10)
+                        or not math.isclose(base_nll, result["learning"][name]["negativeLogLikelihoodBefore"], rel_tol=1e-10, abs_tol=1e-10)):
+                    raise RuntimeError("Matched replay score or pre-reveal likelihood audit mismatch.")
                 if (locked["modelVersion"] != qmodel.CHALLENGER_VERSION or computed != shadow["scores"][name]
                         or computed != audit_row["shadow"][name]
                         or locked["modelStateHash"] != shadow["modelStateBefore"][name]
@@ -266,6 +274,7 @@ def replay_cycle(draws: list[dict], *, cycle: int, batch_seed: str, run_data: Pa
                     } for name in states},
                 }
                 if challengers:
+                    event["comparisonProbabilities"] = distributions
                     event["shadow"] = {name: {"modelVersion": shadow_states[name]["modelVersion"],
                         "modelStateHash": shadow_before[name], "tickets": shadow_forecasts[name]["results"],
                         "probabilities": shadow_probabilities[name]} for name in shadow_states}

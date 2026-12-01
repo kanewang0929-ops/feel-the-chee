@@ -71,6 +71,7 @@ class ExperimentTests(unittest.TestCase):
             write_json(p / "draws.json", {"draws": rows})
             write_json(p / control.POLICY_NAME, {"schemaVersion": 1, "trialId": control.TRIAL_ID, "actions": []})
             pkg = model_package(rows)
+            pkg["batch"]["seed"] = "fixture"
             records = []
             for cycle in range(1, 101):
                 seed = batch.seed_for("fixture", cycle)
@@ -104,6 +105,17 @@ class ExperimentTests(unittest.TestCase):
                 self.assertEqual(result["predictionGate"]["status"], "awaiting_batch")
                 self.assertEqual(result["releaseControl"]["reviews"]["joy"]["pairedDraws"], 1)
                 self.assertFalse(result["releaseControl"]["reviews"]["joy"]["eligible"])
+
+    def test_conflicting_sync_health_blocks_new_seal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            rows = historical_rows()
+            write_json(p / "draws.json", {"draws": rows, "meta": {"syncHealth": {"status": "blocked"}}})
+            write_json(p / "package.json", model_package(rows))
+            with patch.object(models, "make_prediction", side_effect=AssertionError("Disputed archive must not predict")):
+                dashboard = live.run_live(p, p / "package.json", now=test_clock(rows))
+            self.assertEqual(dashboard["predictionGate"]["status"], "blocked")
+            self.assertIsNone(dashboard["livePredictionLock"])
 
 
 class ReviewTests(unittest.TestCase):

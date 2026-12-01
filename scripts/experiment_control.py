@@ -6,6 +6,7 @@ packages, compare sealed research forecasts, and apply reviewed policy actions.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -56,7 +57,8 @@ def validate_experiment(package: dict, draws: list[dict]) -> dict:
     expected = len(draws) - protocol.WARMUP_DRAWS
     seen = set()
     for i, row in enumerate(rows, 1):
-        if (row.get("cycle") != i or type(row.get("seed")) is not int
+        expected_seed = int.from_bytes(hashlib.sha256(f"{package['batch']['seed']}:{i}:{protocol.ENGINE_VERSION}".encode("utf-8")).digest()[:8], "big")
+        if (row.get("cycle") != i or type(row.get("seed")) is not int or row["seed"] != expected_seed
                 or row["seed"] in seen or row.get("drawsEvaluated") != expected
                 or row.get("trainedDrawCount") != len(draws)
                 or row.get("auditRows") != expected):
@@ -285,9 +287,16 @@ def build_control(data: Path, ledger: dict, package: dict | None, now: datetime)
         active = ledger["active"]
         if active and active.get("shadow"):
             base["pendingShadowIssue"] = active["issue"]
-        base.update(status="review_required" if any(r["eligible"] for r in reviews.values()) else
-                    "collecting" if base["historical"] or base["pendingShadowIssue"] else "awaiting_batch",
-                    reason="Only reviewed release-policy actions may change official model versions.")
+        decided = {a["agent"] for a in policy["actions"] if a["action"] == "promote"}
+        if any(r["eligible"] and name not in decided for name, r in reviews.items()):
+            status = "review_required"
+        elif all(r["pairedDraws"] == HORIZON for r in reviews.values()):
+            status = "review_complete"
+        elif base["historical"] or base["pendingShadowIssue"] or any(r["pairedDraws"] for r in reviews.values()):
+            status = "collecting"
+        else:
+            status = "awaiting_batch"
+        base.update(status=status, reason="Only reviewed release-policy actions may change official model versions.")
         if CANDIDATE in selected.values() and not (package and package.get("challengerExperiment")):
             # A ready base-only package can never bypass an approved selection.
             # Missing packages already block publication through the live gate.

@@ -184,7 +184,7 @@
     $("releaseReviewCards").innerHTML=["joy","kane"].map(function(name){
       var r=reviews[name]||{}, h=history[name]||{}, change=hypotheses[name]||{}, b=h.champion||{}, c=h.challenger||{};
       return "<div class='panel'><h3>"+esc(name.toUpperCase())+"</h3>"+
-        row("Approved official version",control.selectedVersions[name]||"—")+
+        row("Approved version for next lock",control.selectedVersions[name]||"—")+
         row("Predeclared candidate",String(change.parameter||"—")+" · "+String(change.baseline)+" → "+String(change.candidate))+
         row("Matched historical hits (base / trial)",evalNumber(b.meanHits,4)+" / "+evalNumber(c.meanHits,4))+
         row("Matched historical NLL (base / trial)",evalNumber(b.meanNll,4)+" / "+evalNumber(c.meanNll,4))+
@@ -193,7 +193,7 @@
         row("Prospective NLL (base / trial)",evalNumber(r.championMeanNll,4)+" / "+evalNumber(r.challengerMeanNll,4))+
         row("Fixed-horizon fair-draw tail",evalTail(r.fairTailP))+
         row("Fixed-horizon paired log e-value",evalNumber(r.pairedLogE,4))+
-        row("Release evidence",r.eligible?"Eligible for human review; not deployed":String(r.status||"awaiting evidence").replace(/_/g," "))+
+        row("Release evidence",(control.actions||[]).some(function(a){return a.agent===name&&a.action==="promote";})?"Reviewed; see decision history":r.eligible?"Eligible for human review; not deployed":String(r.status||"awaiting evidence").replace(/_/g," "))+
         row("Frozen evidence digest",r.evidenceHash||"Not yet complete")+"</div>";
     }).join("");
     $("releaseReviewHistory").innerHTML=row("Training batch",control.historical?control.historical.batchId+" · "+count(control.historical.cycleCount)+" cycles":"Awaiting matching completed batch")+

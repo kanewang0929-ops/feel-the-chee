@@ -425,6 +425,8 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
             require_experiment=(data / experiment.POLICY_NAME).exists())
         control = experiment.build_control(data, ledger, package, current)
         active = ledger["active"]
+        raw_archive = _read_json(data / "draws.json")
+        sync_health = (raw_archive.get("meta") or {}).get("syncHealth") if isinstance(raw_archive, dict) else None
         gate = {"requiredCycleCount": 100, "packageStatus": trained_batch["status"],
                 "batchId": trained_batch.get("id"), "waitingForIssue": active["issue"] if active else None,
                 "lastScoredIssue": ledger["scored"][-1]["actual"]["issue"] if ledger["scored"] else None,
@@ -434,6 +436,8 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
             gate.update(status="awaiting_result", reason=(
                 "The archive has advanced without the pending target result; the sealed predictions remain locked."
                 if missing_result else "Waiting for the actual result before another prediction can be issued."))
+        elif isinstance(sync_health, dict) and sync_health.get("status") in ("overdue", "blocked"):
+            gate.update(status="blocked", reason="Verified draw synchronization requires attention before a new prediction may be sealed.")
         elif control["status"] == "blocked":
             gate.update(status="blocked", reason="Model release policy blocked publication: " + control["reason"])
         elif package is None:
