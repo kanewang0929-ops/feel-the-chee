@@ -2,22 +2,49 @@
   "meta": {
     "game": "超级大乐透",
     "gameNo": "85",
-    "total": 2954,
-    "latestIssue": "26136",
-    "latestDate": "2026-11-28",
+    "total": 2955,
+    "latestIssue": "26137",
+    "latestDate": "2026-11-30",
     "earliestIssue": "07001",
     "earliestDate": "2007-05-30",
-    "syncedAt": "2026-12-01T07:19:41+08:00",
-    "source": "500.com 全量历史镜像",
+    "syncedAt": "2026-12-01T12:03:50+08:00",
+    "source": "500.com 全量历史镜像 + https://api.js-lottery.com/wfzq/dlt/data + reviewed official announcement",
     "sourceUrls": [
       "https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry",
-      "https://raw.githubusercontent.com/yangxb919/lottery-data/main/data/dlt.json"
+      "https://raw.githubusercontent.com/yangxb919/lottery-data/main/data/dlt.json",
+      "https://api.js-lottery.com/wfzq/dlt/data",
+      "https://www.js-lottery.com/wfzq/dlt/data"
     ],
     "warnings": [
-      "official: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
-    ]
+      "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
+    ],
+    "syncHealth": {
+      "status": "current",
+      "latestIssue": "26137",
+      "latestDate": "2026-11-30",
+      "expectedNextIssue": "26138",
+      "expectedNextDate": "2026-12-02",
+      "checkedAt": "2026-12-01T12:03:50+08:00",
+      "addedDraws": 1,
+      "sourceErrors": [
+        "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
+      ],
+      "blockingReasons": [],
+      "scheduleNote": "Regular Mon/Wed/Sat schedule; holidays may require verified review."
+    }
   },
   "draws": [
+    {
+      "issue": "26137",
+      "date": "2026-11-30",
+      "front": "01 06 10 17 26",
+      "back": "02 05",
+      "status": "已同步",
+      "source": "江苏省体育彩票管理中心",
+      "sales": null,
+      "pool": null,
+      "sourceUrl": "https://api.js-lottery.com/wfzq/dlt/data"
+    },
     {
       "issue": "26136",
       "date": "2026-11-28",
