@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/run_simulation_batch.py"
       - "scripts/quantum_models.py"
+      - "scripts/experiment_control.py"
       - "scripts/quantum_protocol.py"
       - "scripts/publish_simulation_dashboard.py"
       - "requirements.txt"
@@ -27,6 +28,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: daily-100-quantum-cycles-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
@@ -122,6 +124,11 @@ jobs:
           git commit -m "Publish completed quantum cycles and batch evidence $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
           git pull --rebase origin simulation-data
           git push origin HEAD:refs/heads/simulation-data
+      - name: Request live refresh after complete batch publication
+        if: success() && steps.simulations.outcome == 'success' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-draws.yml --ref main
       - name: Upload all checkpoints and selected chronological traces
         if: always()
         uses: actions/upload-artifact@v4

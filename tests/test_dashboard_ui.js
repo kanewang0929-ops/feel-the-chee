@@ -261,3 +261,19 @@ test("all 100 published cycle rows are selectable and fixed checkpoint is labele
   assert.match(nodes.cycleHistoryMeta.textContent,/Legacy adaptive/);
   assert.doesNotMatch(nodes.cycleHistoryRows.innerHTML,/checkpoint/);
 });
+
+
+test("release control is read only and reports separate shadow research evidence",async()=>{
+  const data=fixtures();
+  data.dashboard.releaseControl={schemaVersion:1,automaticPromotion:false,status:"collecting",
+    reason:"Only reviewed release actions",trial:{id:"trial",hypotheses:{joy:{parameter:"learningRate",baseline:.04,candidate:.02},kane:{parameter:"uniformSmoothing",baseline:.02,candidate:.1}}},
+    selectedVersions:{joy:"v2.0",kane:"v2.0"},pendingShadowIssue:"26138",actions:[],
+    historical:{batchId:"batch",cycleCount:100,agents:{joy:{champion:{meanHits:1.04},challenger:{meanHits:1.06}}}},
+    reviews:{joy:{pairedDraws:0,requiredDraws:100,eligible:false,status:"collecting"},kane:{pairedDraws:0,requiredDraws:100,eligible:false,status:"collecting"}}};
+  const {nodes}=await page(data);
+  assert.equal(nodes.releaseReviewStatus.textContent,"COLLECTING");
+  assert.match(nodes.releaseReviewMeta.textContent,/26138/);
+  assert.match(nodes.releaseReviewCards.innerHTML,/learningRate.*0\.04.*0\.02/);
+  assert.match(nodes.releaseReviewCards.innerHTML,/0 \/ 100/);
+  assert.match(nodes.releaseReviewHistory.innerHTML,/Automatic promotion.*Disabled/);
+});

@@ -82,7 +82,7 @@ def archive_metadata(draws: list[dict]) -> dict:
 
 
 def engine_digest() -> str:
-    names = ("quantum_models.py", "quantum_protocol.py", "run_simulation_batch.py")
+    names = ("quantum_models.py", "quantum_protocol.py", "run_simulation_batch.py", "experiment_control.py")
     contents = {f"scripts/{name}": hashlib.sha256((ROOT / "scripts" / name).read_bytes()).hexdigest()
                 for name in names}
     contents["requirements.txt"] = hashlib.sha256((ROOT / "requirements.txt").read_bytes()).hexdigest()
@@ -117,7 +117,7 @@ def score_ticket(ticket: dict, actual: dict) -> dict:
             "bestTotalHits": scored["totalHitCount"]}
 
 
-def validate_package(package: dict, draws: list[dict]) -> dict:
+def validate_package(package: dict, draws: list[dict], *, require_experiment: bool = False) -> dict:
     if not isinstance(package, dict) or type(package.get("schemaVersion")) is not int or package["schemaVersion"] != 2:
         raise PackageValidationError("invalid_schema", "A version-2 batch model package is required.")
     if package.get("modelVersion") != MODEL_VERSION or package.get("engineVersion") != ENGINE_VERSION:
@@ -165,4 +165,13 @@ def validate_package(package: dict, draws: list[dict]) -> dict:
             raise PackageValidationError("invalid_state", "The package model identities do not match their declared agents.")
         if state.get("observations") != len(draws):
             raise PackageValidationError("invalid_state", "Each selected model must have learned every draw in the completed cycle.")
+    if require_experiment or "challengerExperiment" in package:
+        if __package__:
+            from . import experiment_control
+        else:
+            import experiment_control
+        try:
+            experiment_control.validate_experiment(package, draws)
+        except (ValueError, KeyError, TypeError, IndexError, OverflowError) as error:
+            raise PackageValidationError("invalid_experiment", f"Challenger package failed validation: {error}") from error
     return package
