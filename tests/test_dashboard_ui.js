@@ -303,3 +303,14 @@ test("lifetime evaluation preserves sealed historical results across versions an
   nodes.liveEvalCohort.value="all-time";nodes.liveEvalCohort.listeners.change();
   assert.match(nodes.liveEvalRows.innerHTML,/26137.*26136/);
 });
+
+
+test("Chinese presentation translates metrics without rewriting immutable identifiers",()=>{
+  const {translate,help}=require("../assets/ui-help-zh.js");
+  assert.equal(translate("Mean total hits"),"平均总命中数");
+  assert.equal(translate("3.0000 / 0.7143 chance"),"3.0000 / 0.7143 随机期望");
+  assert.equal(translate("v2.0-quantum-chronological"),"v2.0-quantum-chronological");
+  assert.equal(translate("9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23"),"9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23");
+  assert.match(help["平均负对数似然（NLL）"],/越低/);
+  assert.match(help["评估范围／模型版本"],/研究预测不计入/);
+});
