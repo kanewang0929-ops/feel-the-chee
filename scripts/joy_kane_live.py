@@ -311,6 +311,12 @@ def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_bat
                      "predictionId": active["predictionId"], "lockedAt": active["predictionLockedAt"]} if active else None
     coverage = {"latestIssue": draws[-1]["issue"], "latestDate": draws[-1]["date"],
                 "validDrawCount": len(draws), "archiveSha256": protocol.digest(draws)}
+    raw_archive = _read_json(data / "draws.json")
+    sync_health = (raw_archive.get("meta") or {}).get("syncHealth") if isinstance(raw_archive, dict) else None
+    if isinstance(sync_health, dict):
+        coverage["syncHealth"] = sync_health
+        if sync_health.get("status") in ("overdue", "blocked") and gate.get("status") == "awaiting_result":
+            gate["reason"] = "Result synchronization requires attention. Latest archived issue " + str(sync_health.get("latestIssue")) + "; expected " + str(sync_health.get("expectedNextIssue")) + ". Previously sealed predictions remain unchanged."
     common = {"modelVersion": version, "runtimeVersion": protocol.MODEL_VERSION, "generatedAt": now,
               "walkForward": True, "futureLeakage": False, "predictionGate": gate,
               "trainedBatch": trained_batch, "dataCoverage": coverage, "livePredictionLock": lock_metadata,
