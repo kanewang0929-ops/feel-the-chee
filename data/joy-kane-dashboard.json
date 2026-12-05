@@ -1,7 +1,7 @@
 {
   "modelVersion": "v2.0-quantum-chronological",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-12-05T19:42:03.954344+00:00",
+  "generatedAt": "2026-12-05T21:51:55.095228+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
@@ -13,8 +13,8 @@
     "publicationCutoff": "2026-12-07T21:00:00+08:00",
     "cutoffPolicy": "seal_before_draw_day_sales_close",
     "cutoffSource": "https://m.lottery.gov.cn/xxgk/tzggz/20221220/10027143.html",
-    "status": "prediction_locked",
-    "reason": "The previous results are recorded and the next Joy and Kane predictions are sealed."
+    "status": "awaiting_result",
+    "reason": "Waiting for the actual result before another prediction can be issued."
   },
   "trainedBatch": {
     "status": "ready",
@@ -63,7 +63,7 @@
       "latestDate": "2026-12-05",
       "expectedNextIssue": "26140",
       "expectedNextDate": "2026-12-07",
-      "checkedAt": "2026-12-06T03:41:36+08:00",
+      "checkedAt": "2026-12-06T05:51:27+08:00",
       "addedDraws": 0,
       "sourceErrors": [
         "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
@@ -263,15 +263,15 @@
     "historyThroughIssue": "26139",
     "historyThroughDate": "2026-12-05",
     "joy": {
-      "modelVersion": "v2.0-quantum-chronological",
-      "modelFamily": "quantum-circuit-born-machine",
       "backend": "classical_statevector",
-      "targetIssue": "26140",
-      "targetDate": "2026-12-07",
+      "modelFamily": "quantum-circuit-born-machine",
+      "modelVersion": "v2.0-quantum-chronological",
       "results": [
         {
-          "rank": 1,
-          "label": "Joy Main",
+          "back": [
+            "10",
+            "12"
+          ],
           "front": [
             "08",
             "20",
@@ -279,23 +279,23 @@
             "25",
             "35"
           ],
-          "back": [
-            "10",
-            "12"
-          ]
+          "label": "Joy Main",
+          "rank": 1
         }
-      ]
+      ],
+      "targetDate": "2026-12-07",
+      "targetIssue": "26140"
     },
     "kane": {
-      "modelVersion": "v2.0-quantum-chronological",
-      "modelFamily": "split-step-quantum-walk",
       "backend": "classical_statevector",
-      "targetIssue": "26140",
-      "targetDate": "2026-12-07",
+      "modelFamily": "split-step-quantum-walk",
+      "modelVersion": "v2.0-quantum-chronological",
       "results": [
         {
-          "rank": 1,
-          "label": "Kane Main",
+          "back": [
+            "01",
+            "02"
+          ],
           "front": [
             "05",
             "16",
@@ -303,22 +303,76 @@
             "26",
             "27"
           ],
-          "back": [
-            "01",
-            "02"
-          ]
+          "label": "Kane Main",
+          "rank": 1
         }
-      ]
+      ],
+      "targetDate": "2026-12-07",
+      "targetIssue": "26140"
     }
   },
   "agentStates": {
     "joy": {
-      "name": "joy",
-      "modelVersion": "v2.0-quantum-chronological",
-      "modelFamily": "quantum-circuit-born-machine",
       "backend": "classical_statevector",
+      "configuration": {
+        "areas": {
+          "back": {
+            "numberCount": 12,
+            "pickCount": 2
+          },
+          "front": {
+            "numberCount": 35,
+            "pickCount": 5
+          }
+        },
+        "learning": {
+          "anglePeriod": 6.283185307179586,
+          "learningRate": 0.04,
+          "learningRateDecayExponent": 0.602,
+          "learningRateDecayScale": 1000.0,
+          "maxGradientNormPerArea": 3.0,
+          "method": "bounded-SPSA",
+          "perturbation": 0.05,
+          "updatesPerRevealedDraw": 1
+        },
+        "model": {
+          "circuitLayers": 2,
+          "eligibleBasisLabels": "zero-based-first-numberCount-states",
+          "gates": "position-local-Rz-Ry-and-ring-CNOT",
+          "initialState": "uniform-superposition",
+          "qubits": {
+            "back": 4,
+            "front": 6
+          }
+        },
+        "objective": "exact-unordered-ticket-negative-log-likelihood",
+        "sampler": "successive-weighted-without-replacement",
+        "schemaVersion": 1,
+        "uniformSmoothing": 0.02
+      },
+      "modelFamily": "quantum-circuit-born-machine",
+      "modelVersion": "v2.0-quantum-chronological",
+      "name": "joy",
       "observations": 2957,
       "parameters": {
+        "back": [
+          0.755372381786874,
+          -0.43870171071928254,
+          -2.032373350536499,
+          0.7865320171375045,
+          -0.4812651855462917,
+          -0.19095770990898941,
+          2.441887356116615,
+          0.01071190062673999,
+          -1.3158084431846717,
+          -1.859412979422907,
+          0.4314003562620434,
+          -1.041528000206867,
+          -1.1107038569102379,
+          -0.15233677989655092,
+          -0.11189449319638811,
+          0.1435150147306259
+        ],
         "front": [
           0.7327275294784874,
           0.07482996757262139,
@@ -344,68 +398,14 @@
           0.03421316095902416,
           1.8102760198322976,
           -0.8754779225908909
-        ],
-        "back": [
-          0.755372381786874,
-          -0.43870171071928254,
-          -2.032373350536499,
-          0.7865320171375045,
-          -0.4812651855462917,
-          -0.19095770990898941,
-          2.441887356116615,
-          0.01071190062673999,
-          -1.3158084431846717,
-          -1.859412979422907,
-          0.4314003562620434,
-          -1.041528000206867,
-          -1.1107038569102379,
-          -0.15233677989655092,
-          -0.11189449319638811,
-          0.1435150147306259
         ]
-      },
-      "seed": 6711185734064939415,
-      "configuration": {
-        "schemaVersion": 1,
-        "model": {
-          "circuitLayers": 2,
-          "qubits": {
-            "front": 6,
-            "back": 4
-          },
-          "initialState": "uniform-superposition",
-          "gates": "position-local-Rz-Ry-and-ring-CNOT",
-          "eligibleBasisLabels": "zero-based-first-numberCount-states"
-        },
-        "areas": {
-          "front": {
-            "numberCount": 35,
-            "pickCount": 5
-          },
-          "back": {
-            "numberCount": 12,
-            "pickCount": 2
-          }
-        },
-        "uniformSmoothing": 0.02,
-        "sampler": "successive-weighted-without-replacement",
-        "objective": "exact-unordered-ticket-negative-log-likelihood",
-        "learning": {
-          "method": "bounded-SPSA",
-          "updatesPerRevealedDraw": 1,
-          "learningRate": 0.04,
-          "learningRateDecayExponent": 0.602,
-          "learningRateDecayScale": 1000.0,
-          "perturbation": 0.05,
-          "maxGradientNormPerArea": 3.0,
-          "anglePeriod": 6.283185307179586
-        }
       },
       "randomness": {
         "generator": "numpy.PCG64",
         "seedDerivation": "sha256-domain-separated-v1",
         "trainingCounter": 2957
       },
+      "seed": 6711185734064939415,
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 0,
@@ -414,12 +414,96 @@
       }
     },
     "kane": {
-      "name": "kane",
-      "modelVersion": "v2.0-quantum-chronological",
-      "modelFamily": "split-step-quantum-walk",
       "backend": "classical_statevector",
+      "configuration": {
+        "areas": {
+          "back": {
+            "numberCount": 12,
+            "pickCount": 2
+          },
+          "front": {
+            "numberCount": 35,
+            "pickCount": 5
+          }
+        },
+        "learning": {
+          "anglePeriod": 6.283185307179586,
+          "learningRate": 0.04,
+          "learningRateDecayExponent": 0.602,
+          "learningRateDecayScale": 1000.0,
+          "maxGradientNormPerArea": 3.0,
+          "method": "bounded-SPSA",
+          "perturbation": 0.05,
+          "updatesPerRevealedDraw": 1
+        },
+        "model": {
+          "coin": "position-dependent-full-angle-complex-SU2",
+          "coinDimension": 2,
+          "initialState": "uniform-position-and-coin-superposition",
+          "step": "coin1-shiftCoin1Forward-coin2-shiftCoin0Backward",
+          "topology": "cycle-graph-in-numeric-label-order",
+          "walkSteps": 3
+        },
+        "objective": "exact-unordered-ticket-negative-log-likelihood",
+        "sampler": "successive-weighted-without-replacement",
+        "schemaVersion": 1,
+        "uniformSmoothing": 0.02
+      },
+      "modelFamily": "split-step-quantum-walk",
+      "modelVersion": "v2.0-quantum-chronological",
+      "name": "kane",
       "observations": 2957,
       "parameters": {
+        "back": [
+          0.234913497604194,
+          0.60285603511148,
+          0.07070041767278834,
+          0.9412168573992208,
+          1.0209652276440302,
+          -0.21185970840714852,
+          0.00627380884076878,
+          -0.39583683459194496,
+          2.851048786536359,
+          0.05343835083530557,
+          0.049084102611903546,
+          -0.16357273022296148,
+          1.296393446829443,
+          -0.34837284696812,
+          0.6735789067016036,
+          -0.6693838576956264,
+          0.7418140883409556,
+          -0.3678789524088355,
+          0.8622259056277768,
+          0.978279018620487,
+          1.364112836389122,
+          -0.48984656042660824,
+          1.0790594298627898,
+          -0.09754193805439293,
+          0.7224353116738511,
+          0.8131139134445711,
+          1.2691668770737223,
+          0.3150049485252655,
+          1.2361117476392902,
+          0.11715509514912803,
+          0.8749756797498129,
+          0.7802005063512656,
+          -0.40649475001170465,
+          -0.12775839506754316,
+          1.2992337868453685,
+          0.05802647226996971,
+          1.1456751039799382,
+          -0.4286787058214667,
+          1.5500893262101396,
+          0.2885614923199338,
+          1.142920310940509,
+          1.0118843442418637,
+          1.247058032962114,
+          0.27266936259130503,
+          1.6521994893424488,
+          0.09559641583437006,
+          0.6758325012415121,
+          1.0990201900379688
+        ],
         "front": [
           1.2585542266810412,
           0.21843569146861208,
@@ -561,98 +645,14 @@
           0.23173769265720656,
           0.8914459986554544,
           -0.4891652204697401
-        ],
-        "back": [
-          0.234913497604194,
-          0.60285603511148,
-          0.07070041767278834,
-          0.9412168573992208,
-          1.0209652276440302,
-          -0.21185970840714852,
-          0.00627380884076878,
-          -0.39583683459194496,
-          2.851048786536359,
-          0.05343835083530557,
-          0.049084102611903546,
-          -0.16357273022296148,
-          1.296393446829443,
-          -0.34837284696812,
-          0.6735789067016036,
-          -0.6693838576956264,
-          0.7418140883409556,
-          -0.3678789524088355,
-          0.8622259056277768,
-          0.978279018620487,
-          1.364112836389122,
-          -0.48984656042660824,
-          1.0790594298627898,
-          -0.09754193805439293,
-          0.7224353116738511,
-          0.8131139134445711,
-          1.2691668770737223,
-          0.3150049485252655,
-          1.2361117476392902,
-          0.11715509514912803,
-          0.8749756797498129,
-          0.7802005063512656,
-          -0.40649475001170465,
-          -0.12775839506754316,
-          1.2992337868453685,
-          0.05802647226996971,
-          1.1456751039799382,
-          -0.4286787058214667,
-          1.5500893262101396,
-          0.2885614923199338,
-          1.142920310940509,
-          1.0118843442418637,
-          1.247058032962114,
-          0.27266936259130503,
-          1.6521994893424488,
-          0.09559641583437006,
-          0.6758325012415121,
-          1.0990201900379688
         ]
-      },
-      "seed": 12684973136520533724,
-      "configuration": {
-        "schemaVersion": 1,
-        "model": {
-          "walkSteps": 3,
-          "coinDimension": 2,
-          "topology": "cycle-graph-in-numeric-label-order",
-          "initialState": "uniform-position-and-coin-superposition",
-          "coin": "position-dependent-full-angle-complex-SU2",
-          "step": "coin1-shiftCoin1Forward-coin2-shiftCoin0Backward"
-        },
-        "areas": {
-          "front": {
-            "numberCount": 35,
-            "pickCount": 5
-          },
-          "back": {
-            "numberCount": 12,
-            "pickCount": 2
-          }
-        },
-        "uniformSmoothing": 0.02,
-        "sampler": "successive-weighted-without-replacement",
-        "objective": "exact-unordered-ticket-negative-log-likelihood",
-        "learning": {
-          "method": "bounded-SPSA",
-          "updatesPerRevealedDraw": 1,
-          "learningRate": 0.04,
-          "learningRateDecayExponent": 0.602,
-          "learningRateDecayScale": 1000.0,
-          "perturbation": 0.05,
-          "maxGradientNormPerArea": 3.0,
-          "anglePeriod": 6.283185307179586
-        }
       },
       "randomness": {
         "generator": "numpy.PCG64",
         "seedDerivation": "sha256-domain-separated-v1",
         "trainingCounter": 2957
       },
+      "seed": 12684973136520533724,
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 3,
