@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T01:11:08.197337+00:00",
+  "updatedAt": "2026-12-10T02:05:38.612195+00:00",
   "schedule": {
     "enabled": true,
     "simulationsPerBatch": 100,
@@ -10,6 +10,2891 @@
     "description": "Daily 100-simulation full-history replay."
   },
   "batches": [
+    {
+      "batchId": "48446393220.1",
+      "runId": "48446393220",
+      "runAttempt": 1,
+      "runNumber": 46,
+      "workflowRunUrl": "https://github.com/kanewang0929-ops/feel-the-chee/actions/runs/48446393220",
+      "status": "completed",
+      "startedAt": "2026-12-10T01:12:24+00:00",
+      "finishedAt": "2026-12-10T02:05:38.610326+00:00",
+      "durationSeconds": 3195,
+      "engineVersion": "joy-kane-quantum-sim-v2",
+      "modelVersion": "v2.0-quantum-chronological",
+      "selectedCycle": 100,
+      "selectionPolicy": "fixed_final_cycle",
+      "archiveNormalizedSha256": "d73ebc3c9e0fafa2757fed365ea1a807d13afe1aa6c1990ad4b044b2692d5f7a",
+      "batchSeed": "48446393220-1",
+      "archiveSha256": "70fe29add37dadd7721b416ae6d5e40bd345265c7591b79b5bb2bdd2e6fdb179",
+      "simulationCount": 100,
+      "independentFirstPredictions": 100,
+      "allFirstPredictionsDistinct": true,
+      "drawsEvaluatedPerSimulation": 2759,
+      "dateRange": {
+        "earliest": "2008-09-15",
+        "latest": "2026-12-09"
+      },
+      "joy": {
+        "averageBestFrontHits": {
+          "mean": 0.719076,
+          "min": 0.67307,
+          "max": 0.758971,
+          "stdev": 0.016007
+        },
+        "averageBestBackHits": {
+          "mean": 0.333675,
+          "min": 0.313157,
+          "max": 0.354476,
+          "stdev": 0.00874
+        },
+        "averageBestTotalHits": {
+          "mean": 1.052751,
+          "min": 1.006524,
+          "max": 1.097862,
+          "stdev": 0.018794
+        }
+      },
+      "kane": {
+        "averageBestFrontHits": {
+          "mean": 0.716934,
+          "min": 0.677782,
+          "max": 0.748822,
+          "stdev": 0.014558
+        },
+        "averageBestBackHits": {
+          "mean": 0.335669,
+          "min": 0.308445,
+          "max": 0.355564,
+          "stdev": 0.009827
+        },
+        "averageBestTotalHits": {
+          "mean": 1.052602,
+          "min": 0.994563,
+          "max": 1.089888,
+          "stdev": 0.017144
+        }
+      },
+      "duelWins": {
+        "joy": 108357,
+        "kane": 108405,
+        "tie": 59138
+      },
+      "simulations": [
+        {
+          "simulationId": 1,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "6e1c12d7dc4b0fc519b2a8667bdbb8f4df3e66f9af8eb236157d8528f36fd920",
+            "kane": "20b89f41433b35fae69a47c57f1bf4fa5320182146ce6dda9975fd2fcb8d6a9b"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718739,
+            "averageBestBackHits": 0.327292,
+            "averageBestTotalHits": 1.046031
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.743023,
+            "averageBestBackHits": 0.322218,
+            "averageBestTotalHits": 1.065241
+          },
+          "duelWins": {
+            "joy": 1059,
+            "kane": 1074,
+            "tie": 626
+          },
+          "firstPredictionFingerprint": "64fc0bd09986b490ecfd96e9615d09a915d7834f3d8640815306cacd753fd619",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 2,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "7c983d8eacb72017e47f2b2a73a8585bfa3b66488fa81367e9e4c3257c3c2222",
+            "kane": "e99a32337e41ccdb1d6ca7e5b1436e9352a062f2f34fbf205b17bdd3cb405316"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.714027,
+            "averageBestBackHits": 0.345053,
+            "averageBestTotalHits": 1.059079
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733962,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.065603
+          },
+          "duelWins": {
+            "joy": 1067,
+            "kane": 1132,
+            "tie": 560
+          },
+          "firstPredictionFingerprint": "a086204ea92e8393daa2a3c039cdef814bb2d5511581ccf5d799b744ed509a55",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 3,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "104f599fed84468d9a454cafd113f94d9c633751ee792d0c7c5ca80f8a732d41",
+            "kane": "3e39fdf454bbf45866e6c1cc6c83d69fa5419fc03c1dddbd1f7c8ee5d3cf448e"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.717289,
+            "averageBestBackHits": 0.321856,
+            "averageBestTotalHits": 1.039145
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720551,
+            "averageBestBackHits": 0.330917,
+            "averageBestTotalHits": 1.051468
+          },
+          "duelWins": {
+            "joy": 1073,
+            "kane": 1091,
+            "tie": 595
+          },
+          "firstPredictionFingerprint": "8742ba761ce8d75694cee78ce9f42ec38fa1c12ad1cde6683e2a81ddad8f1dd2",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 4,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "79d826e646803c98ebd0f1d244ee17270ab835b1bc28bd075fd235d144ef81a6",
+            "kane": "93ad1b1792e2587090698931c5e129ee250f85244d828a78f71fb870b3d70993"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.728887,
+            "averageBestBackHits": 0.353389,
+            "averageBestTotalHits": 1.082276
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713302,
+            "averageBestBackHits": 0.328742,
+            "averageBestTotalHits": 1.042044
+          },
+          "duelWins": {
+            "joy": 1091,
+            "kane": 1052,
+            "tie": 616
+          },
+          "firstPredictionFingerprint": "a17da0092953b7caa97666f2ba32bf2194c9ff603a79a948e35fd0ef6d6713ac",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 5,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "2280647a21cebfa614fa6af0cc3bd6ee721ab1362fa7d4c13caccfd9555ac804",
+            "kane": "c8b26ac15b9692b5ed786b0eeecdc68d8fbf35cd6f1e279f65227c5b96b61ee6"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.732149,
+            "averageBestBackHits": 0.347952,
+            "averageBestTotalHits": 1.080101
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720913,
+            "averageBestBackHits": 0.321856,
+            "averageBestTotalHits": 1.042769
+          },
+          "duelWins": {
+            "joy": 1113,
+            "kane": 1048,
+            "tie": 598
+          },
+          "firstPredictionFingerprint": "ed493892a47beeaa6b5562a0e6513c976455ade4d5fe4892dfc359d43f7be3df",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 6,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a3fc6256c0bf4d0e9d01c68fdb4d2516340e394c7879cc9c7c4fe69118ed0103",
+            "kane": "3b7db0a6504fae9c4a36016926184ccd19238d4690b1a127c893e51e76c35f5d"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.735411,
+            "averageBestBackHits": 0.332367,
+            "averageBestTotalHits": 1.067778
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.703153,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.034795
+          },
+          "duelWins": {
+            "joy": 1143,
+            "kane": 1037,
+            "tie": 579
+          },
+          "firstPredictionFingerprint": "03c16d98930cb1e42a7f5f1c2eb299f406edacf216926f67f8acdd502cb2bef9",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 7,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "11d8a1ab5405d6d8f231af808106985dbb9f93cd7cb3f16734b392f3b176ec6b",
+            "kane": "3f044d59992252e99535565a8bbf61ab5544640698b1a1a531b7e0a81c313a22"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733599,
+            "averageBestBackHits": 0.337441,
+            "averageBestTotalHits": 1.07104
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.730337,
+            "averageBestBackHits": 0.342153,
+            "averageBestTotalHits": 1.07249
+          },
+          "duelWins": {
+            "joy": 1117,
+            "kane": 1106,
+            "tie": 536
+          },
+          "firstPredictionFingerprint": "8e616fd202b9f78e3501a19783fa5baea5e286d7168afede9fd7f88a3c0bbb7c",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 8,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "0f4c8c1f5f1c770420c914b6497708745070e08d2b2cb6dd59fb51352bf0b449",
+            "kane": "e4370dd0539e630ccb0bc69ee70bae6c2bb15da566ef997b9b3c7ddbc4a83618"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.724538,
+            "averageBestBackHits": 0.339978,
+            "averageBestTotalHits": 1.064516
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.701341,
+            "averageBestBackHits": 0.308445,
+            "averageBestTotalHits": 1.009786
+          },
+          "duelWins": {
+            "joy": 1116,
+            "kane": 1052,
+            "tie": 591
+          },
+          "firstPredictionFingerprint": "2adb3006a497bfe6a26fed8e0be07f0695f04fec132199d43844cb21866fa1d5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 9,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "20887f8bfe64427ee45279fb17cb345b366ac5bc33b0b9db499683a9af95b75b",
+            "kane": "322c8e0c859d2475aa614542961d16901c8a2675f6de3da677867acc4c27802c"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.717289,
+            "averageBestBackHits": 0.323306,
+            "averageBestTotalHits": 1.040594
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.699166,
+            "averageBestBackHits": 0.34469,
+            "averageBestTotalHits": 1.043856
+          },
+          "duelWins": {
+            "joy": 1078,
+            "kane": 1073,
+            "tie": 608
+          },
+          "firstPredictionFingerprint": "46346096ba3ce1c513916b5a69d61e0bcbc7a6cc5737c6372b0c53ad06b29b12",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 10,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "c2baba1a5f40dca3227a8d47bf58841d05e0a2482f1698050ff71e11726870a9",
+            "kane": "8ec3ce783e5ff1401976777409d7be9387038bfbba5bf0086e1035ed3bc9e102"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.72635,
+            "averageBestBackHits": 0.337804,
+            "averageBestTotalHits": 1.064154
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722001,
+            "averageBestBackHits": 0.325118,
+            "averageBestTotalHits": 1.047119
+          },
+          "duelWins": {
+            "joy": 1086,
+            "kane": 1089,
+            "tie": 584
+          },
+          "firstPredictionFingerprint": "0fe1bb2f420ce34afba17b4ea0cd76e5c89cfd195ee8452c12478d45137481bc",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 11,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a3fee6c74ffeb89cd4e8f1a9c17869467369815950bfa816cda8590f794362aa",
+            "kane": "7b420a895a11c6c47386eea9ee5f66e159b9d53dc93e3be26c47c16d038f5649"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712577,
+            "averageBestBackHits": 0.337079,
+            "averageBestTotalHits": 1.049656
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.717651,
+            "averageBestBackHits": 0.337441,
+            "averageBestTotalHits": 1.055092
+          },
+          "duelWins": {
+            "joy": 1075,
+            "kane": 1073,
+            "tie": 611
+          },
+          "firstPredictionFingerprint": "ef4e07e8b5d5b3795152e648052b8694108a5468f60193bb6f6d08058712979b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 12,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "624d9f56f0f50851b65216ab82aca0b76f2261bbb6f8a2769d60780cc6d17c9d",
+            "kane": "31650cf81c1415d03e2b862af8f7f368640796fb0aafcb7434a99c149aa6a764"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718376,
+            "averageBestBackHits": 0.32838,
+            "averageBestTotalHits": 1.046756
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.703153,
+            "averageBestBackHits": 0.335991,
+            "averageBestTotalHits": 1.039145
+          },
+          "duelWins": {
+            "joy": 1073,
+            "kane": 1076,
+            "tie": 610
+          },
+          "firstPredictionFingerprint": "154ef1ccbdcb6285522eefb314104d188fa44b4a1902a0f1be114424a88d8106",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 13,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "27644b5d72fd7ec493cb965fedc863dd05606370e59ebc3273d4d179f82cd54e",
+            "kane": "17cff2c925fe4e95d305104c1d0a62266998acaa73f1a80ab7d01a38084fe4a1"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713664,
+            "averageBestBackHits": 0.32548,
+            "averageBestTotalHits": 1.039145
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.704241,
+            "averageBestBackHits": 0.349402,
+            "averageBestTotalHits": 1.053643
+          },
+          "duelWins": {
+            "joy": 1074,
+            "kane": 1080,
+            "tie": 605
+          },
+          "firstPredictionFingerprint": "9e6f663920b47bf00605a472a95e637e2da72b2cf0ab30fb51c6fb010db6e4b2",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 14,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d8c67124d91f74b8892d749cb4d59e803d5e49f6c540518220c906e0a07f7de7",
+            "kane": "e324bc067cc69e8aaddabbdddcacf42dbb783f6697505533e517b6f2813ac8a8"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.729612,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.073577
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.714752,
+            "averageBestBackHits": 0.338166,
+            "averageBestTotalHits": 1.052918
+          },
+          "duelWins": {
+            "joy": 1088,
+            "kane": 1052,
+            "tie": 619
+          },
+          "firstPredictionFingerprint": "3c762776828a657b1896ed901c716c997b1b8ca399b9cc347dffe3ba25d34ed6",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 15,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "671905a98d2ba678f90b24a4157ae8bae9d63b57092faf378f85f0d381e4dc50",
+            "kane": "43376d28333ac2f9efb8fbf9aa08010e9e43fb6943f5e3dc662a76d4b16c4cad"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.723451,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.067416
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.72925,
+            "averageBestBackHits": 0.325843,
+            "averageBestTotalHits": 1.055092
+          },
+          "duelWins": {
+            "joy": 1103,
+            "kane": 1052,
+            "tie": 604
+          },
+          "firstPredictionFingerprint": "e592887026f0d1d045bfde17f745a61689ebe2240083777780a6c572cc878cde",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 16,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "dee5113fe6bf9d2fad1d857b4c725377b0bf65e55f9bbe87f4954d6da9804d2e",
+            "kane": "a375cc555ccd0dac2c5ec6f441fa53f674d628510b04a7ac9c5d5fe057178204"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720913,
+            "averageBestBackHits": 0.326568,
+            "averageBestTotalHits": 1.047481
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718014,
+            "averageBestBackHits": 0.354476,
+            "averageBestTotalHits": 1.07249
+          },
+          "duelWins": {
+            "joy": 1101,
+            "kane": 1086,
+            "tie": 572
+          },
+          "firstPredictionFingerprint": "059e38e5a10f8150390ecdb9c2a0f9a1c62b67cda6263a2bb6e495d1164008da",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 17,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "5dc47f08631a8dd68875e8c20ff406084e422d7743d2938d46d968357005c840",
+            "kane": "f86e8d8ebe2ec788d06e933a56b32edc47b3917d76160b35850666593f4fdb65"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.708228,
+            "averageBestBackHits": 0.345777,
+            "averageBestTotalHits": 1.054005
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718739,
+            "averageBestBackHits": 0.348677,
+            "averageBestTotalHits": 1.067416
+          },
+          "duelWins": {
+            "joy": 1066,
+            "kane": 1117,
+            "tie": 576
+          },
+          "firstPredictionFingerprint": "0b931441d07ee9591202e446fe495cb20a73276e38156b13f3c59ffec5e3e452",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 18,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "af16f93ac3a58a9c2fd03b62003c5ec0c6cacb86a1b30ad48747a647c7583280",
+            "kane": "030d85249c93a3ab715e51fbfe6478b3cc3ffda9192b9583bb447b7649ffff63"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.697354,
+            "averageBestBackHits": 0.337079,
+            "averageBestTotalHits": 1.034433
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.719464,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.049293
+          },
+          "duelWins": {
+            "joy": 1050,
+            "kane": 1123,
+            "tie": 586
+          },
+          "firstPredictionFingerprint": "8e0f3343f5caf997498ac1fe8acbbd3641eb7fa759d38ada050a1662f3307902",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 19,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "e0a752baa57db4aa22788973434234bf593f66b79bc16a2451291233ecfcaa3e",
+            "kane": "4305ff54ffd00c8ca4bb5c41a400149f85e5d8e228d91a95654c4a8136156b2e"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.709315,
+            "averageBestBackHits": 0.324755,
+            "averageBestTotalHits": 1.03407
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716202,
+            "averageBestBackHits": 0.34324,
+            "averageBestTotalHits": 1.059442
+          },
+          "duelWins": {
+            "joy": 1067,
+            "kane": 1100,
+            "tie": 592
+          },
+          "firstPredictionFingerprint": "66831ed6b8baf12d1107492b6b708d465a2841b8b942a307f69876f301de9256",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 20,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "ffd11beae66e49a81d844a2123bdf4f798ccbc67f9fe262ee256b83f2e14f40c",
+            "kane": "a766784556c4aa4a91d5e117c0d5c2222ae0d91c47c3ffc88f1c2b7a5948d7b3"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.727437,
+            "averageBestBackHits": 0.324393,
+            "averageBestTotalHits": 1.05183
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.7249,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.068866
+          },
+          "duelWins": {
+            "joy": 1083,
+            "kane": 1088,
+            "tie": 588
+          },
+          "firstPredictionFingerprint": "b2d2ac1d05f9929de1fc122637085e257930159d64ed22f5d162ac2c17963a62",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 21,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "9e1252012a6edf43efe7446631949f016598f1dcd53982df9316c70b80ba30a4",
+            "kane": "40ef67415a242d4a03ec13771ad22dcb635085d740106094de97827bb582be65"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.7307,
+            "averageBestBackHits": 0.323668,
+            "averageBestTotalHits": 1.054368
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.721638,
+            "averageBestBackHits": 0.323668,
+            "averageBestTotalHits": 1.045306
+          },
+          "duelWins": {
+            "joy": 1125,
+            "kane": 1056,
+            "tie": 578
+          },
+          "firstPredictionFingerprint": "159650ee42429b4c040a24bbe8f37755f95633faf22c16e4878c2fa29c8571b8",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 22,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "9415317f14393ac8b26cc01f73d896f33d3a70bd1d09e2039a8592cb99eb7640",
+            "kane": "adad267b8e85a11548b78fd1f1143cd12b47c8ce5a23d1f4ecce45b6a9be6a12"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.715114,
+            "averageBestBackHits": 0.342153,
+            "averageBestTotalHits": 1.057267
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.708228,
+            "averageBestBackHits": 0.343603,
+            "averageBestTotalHits": 1.05183
+          },
+          "duelWins": {
+            "joy": 1099,
+            "kane": 1080,
+            "tie": 580
+          },
+          "firstPredictionFingerprint": "2c82f3a50cdfcb32c4bc8de07375b7c363287eeebef403c7b05929db0842c48c",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 23,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "f00b3a2c327e19b74e33781fb5af440eb020f50b5afb7293f87e5164043f0f3a",
+            "kane": "a96b756b1473ec80a87df52afe1b53c1e265777a93f5ca14da292f9ce4650c8b"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.738311,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.068141
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.731424,
+            "averageBestBackHits": 0.330555,
+            "averageBestTotalHits": 1.061979
+          },
+          "duelWins": {
+            "joy": 1102,
+            "kane": 1090,
+            "tie": 567
+          },
+          "firstPredictionFingerprint": "1a1be7b3f04f3705681a1f14882c50c541c15b91dc01184de397cdd261ea2495",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 24,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a2257c422340edc6cae298b462b78093699286c793d0f358e9bd2ad461e7ac4d",
+            "kane": "fa02eaa1eefa86a5317f395b4eeee8527477eb4ab0011e824d9799b1c093719f"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.735411,
+            "averageBestBackHits": 0.347227,
+            "averageBestTotalHits": 1.082639
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.719464,
+            "averageBestBackHits": 0.34614,
+            "averageBestTotalHits": 1.065603
+          },
+          "duelWins": {
+            "joy": 1106,
+            "kane": 1058,
+            "tie": 595
+          },
+          "firstPredictionFingerprint": "1964c8d6248465fd67cf3c6819d336162a8c7b841e302651deab65addef92e0b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 25,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "7ce6db690154675acf6cc5d83cc4e5d455a0237c24b22b0f2f22b4733a82f9bd",
+            "kane": "51c59fde64ffa05f88574d60f6781b8c7ec4b79e96426d12a21003d5b4805df6"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.734686,
+            "averageBestBackHits": 0.341428,
+            "averageBestTotalHits": 1.076115
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713664,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.037695
+          },
+          "duelWins": {
+            "joy": 1094,
+            "kane": 1049,
+            "tie": 616
+          },
+          "firstPredictionFingerprint": "5ce0371580ab4c0239eacfae541fdea4ddcfe28b5a9e0680a945ba4c909b119d",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 26,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "988c96b808b4385e76c87e2f7619467570c32155a41bf5236c56f684a8e9a64a",
+            "kane": "68ef65fe9d336a0ca55120981a5502120c14929c3e3a1ed0eec692ec8eba2364"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.7249,
+            "averageBestBackHits": 0.339978,
+            "averageBestTotalHits": 1.064879
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.715477,
+            "averageBestBackHits": 0.331279,
+            "averageBestTotalHits": 1.046756
+          },
+          "duelWins": {
+            "joy": 1120,
+            "kane": 1072,
+            "tie": 567
+          },
+          "firstPredictionFingerprint": "fe5e3a3506935190dc86ae03a51de2571456ab79571fa771147099643b6bbb40",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 27,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "3c7e12802802ac09803c1ce67b09790e55d0ab17f91ff4476ac51a2b462a4905",
+            "kane": "c5af3c03a4057269b7878e7ef37bacf781c592655abd53d53e6ec4e04c3df97e"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712215,
+            "averageBestBackHits": 0.332004,
+            "averageBestTotalHits": 1.044219
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716926,
+            "averageBestBackHits": 0.338166,
+            "averageBestTotalHits": 1.055092
+          },
+          "duelWins": {
+            "joy": 1083,
+            "kane": 1092,
+            "tie": 584
+          },
+          "firstPredictionFingerprint": "0f1894918c7cff9448827ed518013167163b004bdb0eb5f49c4f1dfb8c7032c8",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 28,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d74ec975c453f1cec56572189e441b13fa16b054e8d0d79107c8a72071cfa5ee",
+            "kane": "51c3f7c0e2578abd744dac1c66dcf8d12be175586112b47bfce704133f86fad8"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.725625,
+            "averageBestBackHits": 0.325118,
+            "averageBestTotalHits": 1.050743
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.677782,
+            "averageBestBackHits": 0.316781,
+            "averageBestTotalHits": 0.994563
+          },
+          "duelWins": {
+            "joy": 1130,
+            "kane": 1040,
+            "tie": 589
+          },
+          "firstPredictionFingerprint": "52fff3f7ce70b30e58db7d18d3653df77a1b1eb029f82aa4c18fc54a266f141a",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 29,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "8d441389700b844a9d5fc7455686e35e7b985d93d7819aa66c517e21416c3701",
+            "kane": "3092672bdfe0649ba5459ee0ca1c9dc986f663627849dbca2e4c42d44460a2a3"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.72635,
+            "averageBestBackHits": 0.336354,
+            "averageBestTotalHits": 1.062704
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.695542,
+            "averageBestBackHits": 0.346865,
+            "averageBestTotalHits": 1.042407
+          },
+          "duelWins": {
+            "joy": 1143,
+            "kane": 1061,
+            "tie": 555
+          },
+          "firstPredictionFingerprint": "253db7d6417d02fbc56eea028435691a1f6a1968705236de7a42076de8bc71a5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 30,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d19a810d5d90bddd31143e2a2b8999320eef7cd9ae514c0d539ff831f7f04d58",
+            "kane": "d03a71dc44a82af827c185f0f0abf10f3661c755bbcf5d8c2414c92848fef833"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.695542,
+            "averageBestBackHits": 0.346865,
+            "averageBestTotalHits": 1.042407
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.707503,
+            "averageBestBackHits": 0.345777,
+            "averageBestTotalHits": 1.05328
+          },
+          "duelWins": {
+            "joy": 1098,
+            "kane": 1118,
+            "tie": 543
+          },
+          "firstPredictionFingerprint": "ae8901d5e25e222336d11a3163a00d74a5a8a6ccb074943acefe6f076980312a",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 31,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "995b93882e29272e240f7cb012b7fd6ac40541da1f3bfaabaeb084078f35c7b9",
+            "kane": "3c175c35f471b224c7efa16895b7e96c11b6cf104db29fc214255c13882d3cd0"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.723813,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.067778
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722001,
+            "averageBestBackHits": 0.323668,
+            "averageBestTotalHits": 1.045669
+          },
+          "duelWins": {
+            "joy": 1097,
+            "kane": 1070,
+            "tie": 592
+          },
+          "firstPredictionFingerprint": "bb2ec29994f967463763c84856929e2870ff410368a3ef3c1bf97cbaaa168486",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 32,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "27eadb6e7b5e2c41b92bd0b710d5092055a37ea7e7a10e0caccfc0a4cbd8c640",
+            "kane": "538e87b3ef22868067417b03b0a95f66d6d421224f9e0200e3b26d8b00b8819d"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.696267,
+            "averageBestBackHits": 0.320406,
+            "averageBestTotalHits": 1.016673
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712215,
+            "averageBestBackHits": 0.350489,
+            "averageBestTotalHits": 1.062704
+          },
+          "duelWins": {
+            "joy": 1052,
+            "kane": 1136,
+            "tie": 571
+          },
+          "firstPredictionFingerprint": "28a66bc73f018dcd93559a3cd1a9785043ae432ec5fd71f6e838bea1e30918b9",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 33,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "f130f82039ad43c37c156f98036d975dcbdc086fcc9e7f087d3e67d4d24c092d",
+            "kane": "8c9944ca9bb3092db0aacfc5b0e3a6ca949134ba74ccedf84672004d83678979"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.704241,
+            "averageBestBackHits": 0.354476,
+            "averageBestTotalHits": 1.058717
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.704966,
+            "averageBestBackHits": 0.351577,
+            "averageBestTotalHits": 1.056542
+          },
+          "duelWins": {
+            "joy": 1052,
+            "kane": 1115,
+            "tie": 592
+          },
+          "firstPredictionFingerprint": "5820a307b529f4d4a46e8af6f91f725516efc2af576152c4311d8a0792838bed",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 34,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a295c314112f497af6f592326bde801a0417f4d1370b0969aa1ec17d4b7f8a52",
+            "kane": "d05d7ab221ca3245fe4538ee83967c98c5d55e6d37a9d1ed9070cf1635199b56"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.737949,
+            "averageBestBackHits": 0.331279,
+            "averageBestTotalHits": 1.069228
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.734324,
+            "averageBestBackHits": 0.335266,
+            "averageBestTotalHits": 1.06959
+          },
+          "duelWins": {
+            "joy": 1049,
+            "kane": 1071,
+            "tie": 639
+          },
+          "firstPredictionFingerprint": "b003b1c20df641c081333151239796e4e30d1eab8c034d7ea3513b532fd2d6ad",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 35,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "3bcf58f4d34af38c6a4f894a0888c66f47799c74792f75c3de9ecd45e232ba61",
+            "kane": "989f2e564f3b50f4d0c1981cda9f3a3efed8379255ba79063001f5704f098cf4"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.707503,
+            "averageBestBackHits": 0.319319,
+            "averageBestTotalHits": 1.026821
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.717289,
+            "averageBestBackHits": 0.332729,
+            "averageBestTotalHits": 1.050018
+          },
+          "duelWins": {
+            "joy": 1062,
+            "kane": 1107,
+            "tie": 590
+          },
+          "firstPredictionFingerprint": "20df16a24e7bb8d2924ec9aa3c1fde74f7372988f7980802a94941e14e1fca3b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 36,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "66bdbdd3cbe23d2e6e79e6cc9c9bb6e017d43f70d5522a0db6943266e0673a02",
+            "kane": "7d296e2c32fe8a5eb4409ebd03be18abb9f671f51bbdc4289313952a6d6e2767"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.739398,
+            "averageBestBackHits": 0.329467,
+            "averageBestTotalHits": 1.068866
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.699891,
+            "averageBestBackHits": 0.321493,
+            "averageBestTotalHits": 1.021385
+          },
+          "duelWins": {
+            "joy": 1117,
+            "kane": 1026,
+            "tie": 616
+          },
+          "firstPredictionFingerprint": "86416b6c3c65073e3a6e5468ac7960c7aaba018e8e6c92eb85811bad98b4832f",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 37,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "0c60e847457a24ad8e0cbdc31c9f2913c722ba62f7e377d83153aa9f52705976",
+            "kane": "e1780f3fbb06470f701e6f9c9860153dc53010c840885e4f23ab0e084a2b5484"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.699529,
+            "averageBestBackHits": 0.325118,
+            "averageBestTotalHits": 1.024647
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.738673,
+            "averageBestBackHits": 0.336354,
+            "averageBestTotalHits": 1.075027
+          },
+          "duelWins": {
+            "joy": 1021,
+            "kane": 1139,
+            "tie": 599
+          },
+          "firstPredictionFingerprint": "1248e54bf6bc2451a4cf1c303fefaa2ec2a61c54d758df29b4e50ae91746dee5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 38,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "732d18bfe33e45d7e816559b022e6722dcbea2785020183ca77bd168fb44e3a8",
+            "kane": "aab0935b9ded82904f488600596f55e03bb4c3b1cf8f0230705b1e705090235a"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.693005,
+            "averageBestBackHits": 0.328742,
+            "averageBestTotalHits": 1.021747
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.748822,
+            "averageBestBackHits": 0.332004,
+            "averageBestTotalHits": 1.080826
+          },
+          "duelWins": {
+            "joy": 1033,
+            "kane": 1146,
+            "tie": 580
+          },
+          "firstPredictionFingerprint": "62f6eab977def2b32a161cf7860013864a96380a5de423640cc0bbafbc2ee226",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 39,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "4dad3da63882edec974bd24c32f9c916a1788d7b55d5f0ff6bbaca90f8e0705e",
+            "kane": "06bc84bb842fd6779f90e25869aacdf05c624d582e07e25c95cd2e0681cb9c72"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.694817,
+            "averageBestBackHits": 0.313157,
+            "averageBestTotalHits": 1.007974
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.715839,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.045669
+          },
+          "duelWins": {
+            "joy": 1017,
+            "kane": 1108,
+            "tie": 634
+          },
+          "firstPredictionFingerprint": "766ad71bfaffb82c000a612e20295b841bc1c34f4879fb17943d0bb8d4b43ca3",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 40,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a1a1fe3a31a164e67f145a10b3bb484b6832bd3d138b147b0052c94ec452f7e8",
+            "kane": "4c8f871520bc51a89f70a333ae7b2f7d7927591556fd9a9401b09da338b39846"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.729975,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.054005
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713302,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.037332
+          },
+          "duelWins": {
+            "joy": 1107,
+            "kane": 1057,
+            "tie": 595
+          },
+          "firstPredictionFingerprint": "a0431a69bcc2fc2004bfebcf7df984164dbeb1cc231dad13362383919b43303e",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 41,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d5834f766bd99d96545c5dc029c7d3e716160a34dd8505f121f3d277981f21af",
+            "kane": "c8dfc0ba61f0ef4939c4e3727855a25b51cd64385f30b3e04cdbf4a6d78e5332"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.711127,
+            "averageBestBackHits": 0.326568,
+            "averageBestTotalHits": 1.037695
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.731062,
+            "averageBestBackHits": 0.338528,
+            "averageBestTotalHits": 1.06959
+          },
+          "duelWins": {
+            "joy": 1057,
+            "kane": 1135,
+            "tie": 567
+          },
+          "firstPredictionFingerprint": "6de371368f4d8b372eb607787866d50b4207c2c25624d4847cd6f59fbe320f20",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 42,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "b369629ea49478a048117f601c4952ed812755d4c1d0fe074629707266029a2d",
+            "kane": "99da0f8b5db588c1df9de7866e07c97da44cb4cc608ff5faeb95ad190d66e537"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.700254,
+            "averageBestBackHits": 0.332367,
+            "averageBestTotalHits": 1.032621
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712215,
+            "averageBestBackHits": 0.322218,
+            "averageBestTotalHits": 1.034433
+          },
+          "duelWins": {
+            "joy": 1083,
+            "kane": 1089,
+            "tie": 587
+          },
+          "firstPredictionFingerprint": "4ab1266d96088ffbe4776fc6cf67dfab3cc964e929a310f0757c40c91548ffea",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 43,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "30471dc8d37a4d6ec67aae9ab0d0bf101b98b879950800b5cd484441d71ef822",
+            "kane": "2b4af73ad4051d6ef0435c257cc2d740a7ef452f1c043ef2e3dbe665e4dcd233"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.749184,
+            "averageBestBackHits": 0.329105,
+            "averageBestTotalHits": 1.078289
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.708228,
+            "averageBestBackHits": 0.337079,
+            "averageBestTotalHits": 1.045306
+          },
+          "duelWins": {
+            "joy": 1117,
+            "kane": 1040,
+            "tie": 602
+          },
+          "firstPredictionFingerprint": "05325f9f4dfe0340087b60420071974b61569767bf96c65f707f52270ec0c547",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 44,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "7659ecddbe8431001996791468c1fd279ab9ebb4fb7e9ae693f736ac00983890",
+            "kane": "c38f5a24d6000653ecb701b763266f9b145f54e83812deacf002a4bfbd5eaf22"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.725988,
+            "averageBestBackHits": 0.315694,
+            "averageBestTotalHits": 1.041682
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.698441,
+            "averageBestBackHits": 0.330192,
+            "averageBestTotalHits": 1.028634
+          },
+          "duelWins": {
+            "joy": 1087,
+            "kane": 1065,
+            "tie": 607
+          },
+          "firstPredictionFingerprint": "7c247b5b387c627f9fe9d52313ff9f04848731acb2aa7685f0ceeb5f6e516393",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 45,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "dd5e05b06b52f3e7851adea5c39618f3c76e22c594b121520c7fd53c1772ce53",
+            "kane": "a0c05f04fdcb5238aea2ec64e2d7ed60b7ce4121ed0aa2a51f9809795f5d9602"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.700254,
+            "averageBestBackHits": 0.332004,
+            "averageBestTotalHits": 1.032258
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.697717,
+            "averageBestBackHits": 0.351577,
+            "averageBestTotalHits": 1.049293
+          },
+          "duelWins": {
+            "joy": 1076,
+            "kane": 1108,
+            "tie": 575
+          },
+          "firstPredictionFingerprint": "2e5edc53c65262e3fdc0d825b84825bc32d110f2b8b509289866d4aca6a111bc",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 46,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a8ce03537575c30dba80aac1e980f68924db61adaf62c1e84a6790c33ce6789b",
+            "kane": "4b0fd2ef90bcd125519a2a0b3227e5f80ae4df968881ccd29f78931ec59716f7"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.700254,
+            "averageBestBackHits": 0.329467,
+            "averageBestTotalHits": 1.029721
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.70569,
+            "averageBestBackHits": 0.334904,
+            "averageBestTotalHits": 1.040594
+          },
+          "duelWins": {
+            "joy": 1066,
+            "kane": 1084,
+            "tie": 609
+          },
+          "firstPredictionFingerprint": "30eeb1325f69365cd58ac5e5f430b978f8d5b8b4f9336b2c0bd4549ab6d24c88",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 47,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "387430cb4bdc464322703c070f2176877cbaab6aa6cf53c45b0bb946d10283fb",
+            "kane": "e8cba53e48193b1c692129b0de3f03f5f30c6f9cfcfefca2e2e27b0f98ddf9bf"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.699891,
+            "averageBestBackHits": 0.327655,
+            "averageBestTotalHits": 1.027546
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.715114,
+            "averageBestBackHits": 0.355564,
+            "averageBestTotalHits": 1.070678
+          },
+          "duelWins": {
+            "joy": 1059,
+            "kane": 1085,
+            "tie": 615
+          },
+          "firstPredictionFingerprint": "c9a1a3f4cf2a21e53a5ab2902f8f3d39bf5219fbb9b25a29a041a3b46d8e0f16",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 48,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "495adc6c2ae15744a94a773e8f17f06d55e9e6434f6eb57e6c47aa298c840f53",
+            "kane": "27dc4fc803483518855ec8abc108615b94b9a9cd265fbddbd0d92541ea35dc93"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.726713,
+            "averageBestBackHits": 0.347227,
+            "averageBestTotalHits": 1.07394
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722363,
+            "averageBestBackHits": 0.339978,
+            "averageBestTotalHits": 1.062341
+          },
+          "duelWins": {
+            "joy": 1088,
+            "kane": 1110,
+            "tie": 561
+          },
+          "firstPredictionFingerprint": "3ad58b4f3e2e31ddcd65d7ea9adc0a12a9e0b36774c0e81040a2fcd0dc30246f",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 49,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "7ffba0fe2ed9773158da6c52d5b42f60deba6d63f246b9ea268deeae3bf3c16c",
+            "kane": "b97131473f3c254e1afd836cbf2998aad14f40143d78b19b3e2729eae1f86d80"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.729975,
+            "averageBestBackHits": 0.334179,
+            "averageBestTotalHits": 1.064154
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.734324,
+            "averageBestBackHits": 0.337804,
+            "averageBestTotalHits": 1.072128
+          },
+          "duelWins": {
+            "joy": 1072,
+            "kane": 1094,
+            "tie": 593
+          },
+          "firstPredictionFingerprint": "6ba6c9bcb659e35eff48012c38403125b2b880a1f91cb62346475a64c77d4744",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 50,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "bd791e293a88be4d4d1a58f70733c1d855102741f12de5fb0b78af50bd25d79c",
+            "kane": "cb0667116abb1c812078cf16e38fb7a80209e590f5a8f3ea203985ff6262a368"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.719826,
+            "averageBestBackHits": 0.336354,
+            "averageBestTotalHits": 1.05618
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.732512,
+            "averageBestBackHits": 0.342153,
+            "averageBestTotalHits": 1.074665
+          },
+          "duelWins": {
+            "joy": 1069,
+            "kane": 1100,
+            "tie": 590
+          },
+          "firstPredictionFingerprint": "1f589233ca21ab254c4811bcb07105bb52df42a716302cca2580d6cff67b026e",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 51,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "9d6acb8fcd79d28e282cb34d58abbe17f9672f60363d7828a4de98c013cbe702",
+            "kane": "034300438fb87d8e4f969c455937d59cedd03d3645ef134f53280e408c8f7188"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.715114,
+            "averageBestBackHits": 0.32693,
+            "averageBestTotalHits": 1.042044
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716202,
+            "averageBestBackHits": 0.323668,
+            "averageBestTotalHits": 1.03987
+          },
+          "duelWins": {
+            "joy": 1071,
+            "kane": 1096,
+            "tie": 592
+          },
+          "firstPredictionFingerprint": "46fc2adae129f74998821b99ca0718eff17f58578a048189d2bc6b55c8341e59",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 52,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "c61302cc9daa5716547247f59e1c46f7b72d553c1418a2a1eba487f25e640643",
+            "kane": "22cde59d0fe61c6d24f17eee4258c61d3b1b3d368ca6d5410e90c33468aee1d2"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.735049,
+            "averageBestBackHits": 0.333454,
+            "averageBestTotalHits": 1.068503
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.731424,
+            "averageBestBackHits": 0.327655,
+            "averageBestTotalHits": 1.059079
+          },
+          "duelWins": {
+            "joy": 1108,
+            "kane": 1055,
+            "tie": 596
+          },
+          "firstPredictionFingerprint": "76b1d8950e4cd34639a8b6a1e8aa0b6a9cfb16bad9b935de024da43461294e4c",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 53,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "6a045671ccfc7e2b4f07f8979f9b43a23569af93e95fe0db2532ee37cba1db91",
+            "kane": "3e88501dbe92c6004178516be7ca3e83f0b42e0d90761d41d3b13551a777ec58"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.738673,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.068503
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712215,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.05618
+          },
+          "duelWins": {
+            "joy": 1089,
+            "kane": 1078,
+            "tie": 592
+          },
+          "firstPredictionFingerprint": "e880e4ae2c76916b467061569e54065f4cf620da72012379c309af5027606f8b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 54,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "6d52efc1b2eeba28448aab13234ba5e7d0c2f2a420559953fce04691012cc0ac",
+            "kane": "d32bd5ccff5e89cdb54887c2688bf2dd8d2a9108b0d14e78bd4ab0ba9b0ec3b0"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.701704,
+            "averageBestBackHits": 0.338891,
+            "averageBestTotalHits": 1.040594
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.706778,
+            "averageBestBackHits": 0.337079,
+            "averageBestTotalHits": 1.043856
+          },
+          "duelWins": {
+            "joy": 1085,
+            "kane": 1083,
+            "tie": 591
+          },
+          "firstPredictionFingerprint": "a3068b5e9e8ac8f7b8d55c58a2ca4ed8dc9b9c04eff221d361644e340b9b2dfb",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 55,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "eb667aa3a7ac48753b074b59611516584073f2a2a5bfa5d7d56fe664aeb4b031",
+            "kane": "1297e9b9d3ce4187b1357c39729e348b9bbc9f475f9c52a0f485ab838c416f26"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.721276,
+            "averageBestBackHits": 0.348315,
+            "averageBestTotalHits": 1.06959
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.702791,
+            "averageBestBackHits": 0.331279,
+            "averageBestTotalHits": 1.03407
+          },
+          "duelWins": {
+            "joy": 1129,
+            "kane": 1079,
+            "tie": 551
+          },
+          "firstPredictionFingerprint": "01320e1b16e8e060a7a030c641c7e423d7440d862cb9d4bd9bfccc0719935e22",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 56,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "1e15015af9e461458af907ba772bace110cb930d1ba250ca4551718a06244a48",
+            "kane": "d167d525086177776a4e100d92feb9133bce8dd7d417ad377b915350d5f9f963"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733962,
+            "averageBestBackHits": 0.336716,
+            "averageBestTotalHits": 1.070678
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.689018,
+            "averageBestBackHits": 0.339978,
+            "averageBestTotalHits": 1.028996
+          },
+          "duelWins": {
+            "joy": 1130,
+            "kane": 1067,
+            "tie": 562
+          },
+          "firstPredictionFingerprint": "05ba689c0440e04b9ceff94739288f4a196a413a73a2fb34ca5f085b658e7943",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 57,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "ada8cf4090c2be05fab64d4fc473e5d67ae8ccd0b0d4795f103234375a77e8a5",
+            "kane": "515f8f56a33ebe034b7849b59274b63089f2d3dc286d263f39063f3091370b76"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716202,
+            "averageBestBackHits": 0.341791,
+            "averageBestTotalHits": 1.057992
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.719101,
+            "averageBestBackHits": 0.338528,
+            "averageBestTotalHits": 1.05763
+          },
+          "duelWins": {
+            "joy": 1073,
+            "kane": 1090,
+            "tie": 596
+          },
+          "firstPredictionFingerprint": "e3eae05aaf22a9c4576ae676e51df566a8fdefcf9835a99001441cad1cdbe0d5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 58,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "cf0c43940225e3e4d61d5781021410dc533c5005ccae0fa0c0c77803013434b1",
+            "kane": "61041abce731fb25f1ac56ab57ea20145f3bfec4ebefc387f15f9b78ac5b429f"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.743385,
+            "averageBestBackHits": 0.335629,
+            "averageBestTotalHits": 1.079014
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.731787,
+            "averageBestBackHits": 0.335629,
+            "averageBestTotalHits": 1.067416
+          },
+          "duelWins": {
+            "joy": 1091,
+            "kane": 1091,
+            "tie": 577
+          },
+          "firstPredictionFingerprint": "5f593a505b7acaaa724ee738c305787ea73d90c4e68774ef0d33fe8b84e8c247",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 59,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d6445a1434595bed7c146d8dfea50487137a77f54f58b7189ad30c2c23f3ce29",
+            "kane": "8acd6571229e95ae5ea8e27def718137c9a6099bd58ab268507d7d774ce8d940"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.705328,
+            "averageBestBackHits": 0.333817,
+            "averageBestTotalHits": 1.039145
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.709677,
+            "averageBestBackHits": 0.333817,
+            "averageBestTotalHits": 1.043494
+          },
+          "duelWins": {
+            "joy": 1112,
+            "kane": 1110,
+            "tie": 537
+          },
+          "firstPredictionFingerprint": "dda13b1a1688fa04f24fef2a2a779868ca2f91e26cb7543cd1106ec3064e374f",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 60,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "21d8a0c731086a22ac8ee898cd6d12557a15bf92cd2fadad887e09abed0fb37d",
+            "kane": "7308d8bf29c86819591e92e1813dbc8780aeb87f31045afe2fe3fa21feec2149"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.719464,
+            "averageBestBackHits": 0.337804,
+            "averageBestTotalHits": 1.057267
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.704241,
+            "averageBestBackHits": 0.329467,
+            "averageBestTotalHits": 1.033708
+          },
+          "duelWins": {
+            "joy": 1078,
+            "kane": 1053,
+            "tie": 628
+          },
+          "firstPredictionFingerprint": "c9deaca2a21e4eaf50f635c6c287139bb20667637e8f709f209bfe359ed1178d",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 61,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "45643c667bebaa6951aa5e3d9e6fa9e5db09092389ac05dd9f93b6bffa1879b3",
+            "kane": "e8faba7ed739140276ed5bb93b985b9f8cf99f37f9f771ce640ba840b6f76ab9"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.735049,
+            "averageBestBackHits": 0.344328,
+            "averageBestTotalHits": 1.079377
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713302,
+            "averageBestBackHits": 0.320768,
+            "averageBestTotalHits": 1.03407
+          },
+          "duelWins": {
+            "joy": 1118,
+            "kane": 1065,
+            "tie": 576
+          },
+          "firstPredictionFingerprint": "fffe6e9fbcea899853e59444dccdc6fac42254c55b7b0ebdbd6a35e82c1988b3",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 62,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "db6db4bfffed560ab5c0dd15b320895b5ab162e73e7cbeb1715c49a583d58874",
+            "kane": "303b09a12ae676ab8f7fff0c0f976206fcf246de7e59f9866bd7f9e28cc1b7f1"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.67307,
+            "averageBestBackHits": 0.333454,
+            "averageBestTotalHits": 1.006524
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.7278,
+            "averageBestBackHits": 0.341066,
+            "averageBestTotalHits": 1.068866
+          },
+          "duelWins": {
+            "joy": 1008,
+            "kane": 1152,
+            "tie": 599
+          },
+          "firstPredictionFingerprint": "5898e6ffe26c5eb5b6b689d71160690563e003634ce6fad81652d0a3429a125d",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 63,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "597d647a94b6126f473655b5ff6b4a1a52832b54f120545024e3ad1120e9caf2",
+            "kane": "371750bdb23ebc7404413707d6fdbfa30e9436683b2c7d85503837778d541048"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.701704,
+            "averageBestBackHits": 0.330917,
+            "averageBestTotalHits": 1.032621
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.742298,
+            "averageBestBackHits": 0.338528,
+            "averageBestTotalHits": 1.080826
+          },
+          "duelWins": {
+            "joy": 1023,
+            "kane": 1143,
+            "tie": 593
+          },
+          "firstPredictionFingerprint": "556da50eaa6f187b9da5679b7e445f98a3bd9ca7a0f08ef7372204725ffd0114",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 64,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "b046cb0369b99f5b1a30b95bdefc3e50f0e38090077a748b5ec3c3e883c5d7c6",
+            "kane": "4676196b6f3933890bda968442ea75b1e33f332c92c39fd1f850e370f2c9a4d6"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.697354,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.021385
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.682494,
+            "averageBestBackHits": 0.341066,
+            "averageBestTotalHits": 1.023559
+          },
+          "duelWins": {
+            "joy": 1073,
+            "kane": 1062,
+            "tie": 624
+          },
+          "firstPredictionFingerprint": "42f908f521c5c6345ba58eec36b63eadca24cde1c0e5cb51f6a590d01781ca4a",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 65,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "b1ce42090971b4e9956b6c57bf203764cb9a7c95bbbe19fab959da38aa73f8f1",
+            "kane": "616217323dd98a56a9de18482e0bc53de94d133b462ad5ca5c819f2357ef4981"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.70569,
+            "averageBestBackHits": 0.329105,
+            "averageBestTotalHits": 1.034795
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722001,
+            "averageBestBackHits": 0.337079,
+            "averageBestTotalHits": 1.059079
+          },
+          "duelWins": {
+            "joy": 1059,
+            "kane": 1098,
+            "tie": 602
+          },
+          "firstPredictionFingerprint": "7eda536740d1c78cb0a6a9b67461e4fd523126d0417deb9db5791190d9d713e5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 66,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "5d2dec32fa2ed64ae0a02865f489ebe79743fa68b79b8a602408d1650cbb86dd",
+            "kane": "449d226d856fa2a812075e0ed7c3baa974806b04cefa4dda31afcd7b63919fc9"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.71149,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.043132
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.708228,
+            "averageBestBackHits": 0.34614,
+            "averageBestTotalHits": 1.054368
+          },
+          "duelWins": {
+            "joy": 1077,
+            "kane": 1088,
+            "tie": 594
+          },
+          "firstPredictionFingerprint": "d1556ebec5d4d051a2a84166ff595ce82ca66dfecfe198f8de868d10e47a1c2d",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 67,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d261acb7cd261a7cd7c1c53f11827e4cdea792738bb5a8b425b916b5a07af668",
+            "kane": "21e87537abc131e17e9df0bc7069adde71e9e1b90e0e23bb130406588f76dbd4"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.738673,
+            "averageBestBackHits": 0.334904,
+            "averageBestTotalHits": 1.073577
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.702791,
+            "averageBestBackHits": 0.334542,
+            "averageBestTotalHits": 1.037332
+          },
+          "duelWins": {
+            "joy": 1133,
+            "kane": 1007,
+            "tie": 619
+          },
+          "firstPredictionFingerprint": "72521761e85d35c7d538c0bb5fa51c9eb92bc287fd09e058ba655e12d8131abe",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 68,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "0f0dabc068689b0316c37d4e8a7179f2c5a166f01c8a6cacec9bcbdb9955c481",
+            "kane": "29965aff3d06e7d509b55bb7d1f7fd5e221c8d604ff9beb4e2b55437ae07f58e"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.700616,
+            "averageBestBackHits": 0.335991,
+            "averageBestTotalHits": 1.036607
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733599,
+            "averageBestBackHits": 0.339616,
+            "averageBestTotalHits": 1.073215
+          },
+          "duelWins": {
+            "joy": 1035,
+            "kane": 1114,
+            "tie": 610
+          },
+          "firstPredictionFingerprint": "4348bb053c65c337a4b326e118840926c46c09d33c36ffc72c48afbf05891a59",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 69,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "72d9d28dfeb533c36a643f3d50aad5cf34de857a5a14a07abc8971e9bd95897c",
+            "kane": "6afc40c0b19ac766a17e3eb031d876a81d7cd843a6989f4e9d4b47219e79ca20"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.684668,
+            "averageBestBackHits": 0.335629,
+            "averageBestTotalHits": 1.020297
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.69373,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.037695
+          },
+          "duelWins": {
+            "joy": 1081,
+            "kane": 1082,
+            "tie": 596
+          },
+          "firstPredictionFingerprint": "a52570ba8986f5ca013c2a650703a5a7125b7546f8f77fcc553bd533e5996f36",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 70,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "e57fefae4b19f1ccaf404493678ad5c375a6f86c6b2187a77ecbca3c2d4ca594",
+            "kane": "9fa191e19d006b248341d40487b4a63b2b46833ff2f2d59c46a3a1cf3a8b7258"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722001,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.05183
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.728887,
+            "averageBestBackHits": 0.340341,
+            "averageBestTotalHits": 1.069228
+          },
+          "duelWins": {
+            "joy": 1074,
+            "kane": 1115,
+            "tie": 570
+          },
+          "firstPredictionFingerprint": "c97a7bb8e988a78d2d3e9538e70aa26641345fbbd90a7e9f3c08916aa121830e",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 71,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "fb97dac7af5e20083ba61f779cf08d706a2f63a699f8e170f42c29eca805f4a0",
+            "kane": "089347488e40019e9375ac9492142a1f002a8ef1802a1cfe55097877f1134f40"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.729612,
+            "averageBestBackHits": 0.332729,
+            "averageBestTotalHits": 1.062341
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.703516,
+            "averageBestBackHits": 0.338891,
+            "averageBestTotalHits": 1.042407
+          },
+          "duelWins": {
+            "joy": 1105,
+            "kane": 1067,
+            "tie": 587
+          },
+          "firstPredictionFingerprint": "a0618d6158bf3610a5cb8b0ab3dba4250a086018ad5f83f3b01241f3923fdebf",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 72,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "f74babb3c2ea72d17effc466b4b014da2c4f659c75c91b82e9e874028d6f2946",
+            "kane": "4df41f45f0889a3be270f796db13f69b7ab209096cf4e9238bbaed577e5d6270"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.758971,
+            "averageBestBackHits": 0.326568,
+            "averageBestTotalHits": 1.085538
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.72925,
+            "averageBestBackHits": 0.311345,
+            "averageBestTotalHits": 1.040594
+          },
+          "duelWins": {
+            "joy": 1108,
+            "kane": 1058,
+            "tie": 593
+          },
+          "firstPredictionFingerprint": "652259cb2bea9c08472ac111d7622919463ce96dab4c252b3a877a62f789dd1b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 73,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "8a071f22a12b84102044adf84ac1fd04d7274c9ccfc8803a9f70878b8cbede09",
+            "kane": "82c5b6fbabfae6b3bca5858dd07f65122a1788492790aeca9029dbd566929a3c"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.711852,
+            "averageBestBackHits": 0.332729,
+            "averageBestTotalHits": 1.044581
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.693367,
+            "averageBestBackHits": 0.334179,
+            "averageBestTotalHits": 1.027546
+          },
+          "duelWins": {
+            "joy": 1121,
+            "kane": 1028,
+            "tie": 610
+          },
+          "firstPredictionFingerprint": "96b015e41e13ab534dbc2533c77b9e8b9a6c95159b8912a1c33bcc17737074d9",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 74,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "88c30c520f0d8de01c9df1c5dfe918062017744ed8a76008d5fb87560f7367cd",
+            "kane": "3d1fa4036853c9f6524c34c5f01736f01baec44141eb679939631e01ae00d336"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.737586,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.069228
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.729975,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.054005
+          },
+          "duelWins": {
+            "joy": 1073,
+            "kane": 1078,
+            "tie": 608
+          },
+          "firstPredictionFingerprint": "fbd882096075f3ddbcf63e8675ab75a32d1ec12b0b4314bcda6aebe0ae151453",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 75,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "06a4598efaa60c14658bbe8b0023c2e9198f42a9661dac61537947058db96a36",
+            "kane": "1d714ae1fc989e8e1b1f828605f311043cf4c6e972ecb2b0ef11436e02bcf864"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.735411,
+            "averageBestBackHits": 0.343603,
+            "averageBestTotalHits": 1.079014
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.741935,
+            "averageBestBackHits": 0.336354,
+            "averageBestTotalHits": 1.078289
+          },
+          "duelWins": {
+            "joy": 1091,
+            "kane": 1075,
+            "tie": 593
+          },
+          "firstPredictionFingerprint": "6aa07f196be9efdf218fe3f4cfcfa5274d2de83f83c7773071fcd0e59ad22ae5",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 76,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "c2bcc7ccb1e7146bb4c1c868e1629c79ff00a21623bef0d9591cdaca3da847b3",
+            "kane": "751eaf034af7a7f5a0436479e4675d0ae4ae6a9072d4fe12c2a2a088267f3290"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.725988,
+            "averageBestBackHits": 0.329105,
+            "averageBestTotalHits": 1.055092
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.737586,
+            "averageBestBackHits": 0.339253,
+            "averageBestTotalHits": 1.076839
+          },
+          "duelWins": {
+            "joy": 1056,
+            "kane": 1099,
+            "tie": 604
+          },
+          "firstPredictionFingerprint": "e11a504ead8768be4b01ee7f5ed6d034d31376b95517a9069befc11247cde2ef",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 77,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "f0c7c90ef04fe586e004fb0e6cb0714b5f1d3e33ab07c7c724ba80806b56a993",
+            "kane": "dfe986a58ba60debf458af0c6e839dfb56d2b1136577b5fc218e3b62bc17e16b"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.703153,
+            "averageBestBackHits": 0.320043,
+            "averageBestTotalHits": 1.023197
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.679957,
+            "averageBestBackHits": 0.327292,
+            "averageBestTotalHits": 1.007249
+          },
+          "duelWins": {
+            "joy": 1072,
+            "kane": 1042,
+            "tie": 645
+          },
+          "firstPredictionFingerprint": "b5bf181068da8b519cddfffe87cc19c7352e66ad30de433629176e9821762241",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 78,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "3b65abff35aa1824668c8ebfbc76956e6148b2bec653372eb2873c8d5cd6dbd2",
+            "kane": "1174c61815753098f7c38da4ab79e669f3973bbf8448a5580ad656b59aab29f7"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720551,
+            "averageBestBackHits": 0.337441,
+            "averageBestTotalHits": 1.057992
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.713302,
+            "averageBestBackHits": 0.345415,
+            "averageBestTotalHits": 1.058717
+          },
+          "duelWins": {
+            "joy": 1052,
+            "kane": 1092,
+            "tie": 615
+          },
+          "firstPredictionFingerprint": "54e60532a7e844fa8c3232e7b2f965583dacbe568c43e27d3fdea25dc383e44c",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 79,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "3c355ceb43ec9ae511fe25b5036bcb9a1b52b98c8fcbb8e62527b6d986ac6286",
+            "kane": "3a0a10b38507b458dd142691d53c2f37207d70d678a3c68d040f20290e79d626"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722001,
+            "averageBestBackHits": 0.338166,
+            "averageBestTotalHits": 1.060167
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733599,
+            "averageBestBackHits": 0.318231,
+            "averageBestTotalHits": 1.05183
+          },
+          "duelWins": {
+            "joy": 1084,
+            "kane": 1078,
+            "tie": 597
+          },
+          "firstPredictionFingerprint": "8b95c87b96d3e6a9a3a800360d59bbec2ff01b772bbf23d7895f76697cc6fe63",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 80,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "54127282cf01a912a603f1bdae97181081edbde13d01311b814cc8bc7e8905fa",
+            "kane": "98a6fd6cba8fd11f5aa8c65a87abf1dfaa35bd0d6e4ed0f8c6b266336bc5d6f8"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.733599,
+            "averageBestBackHits": 0.330192,
+            "averageBestTotalHits": 1.063791
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.714752,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.046394
+          },
+          "duelWins": {
+            "joy": 1081,
+            "kane": 1073,
+            "tie": 605
+          },
+          "firstPredictionFingerprint": "28dbb9e37de4261156984a5ffc00030285f7880ee78d4e504b2dca811073a9f0",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 81,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d22881c434e4f7bee466728ec252f0153c595610daf24154725945138df6bde5",
+            "kane": "9a66f05812655a93ca4322f6b60e83b3310c66ca446708c1998e7ef36e3f38c0"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.70859,
+            "averageBestBackHits": 0.328742,
+            "averageBestTotalHits": 1.037332
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716202,
+            "averageBestBackHits": 0.350852,
+            "averageBestTotalHits": 1.067053
+          },
+          "duelWins": {
+            "joy": 1039,
+            "kane": 1103,
+            "tie": 617
+          },
+          "firstPredictionFingerprint": "5d55dd125bd8e121d383e63a9ad11471a05dbc535b2709e3014ca1e1b92beb77",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 82,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d741581b973ed498ba60bdd4899022656c2f023ca0e0c75c33fb607a812f092a",
+            "kane": "21437bbfd3e6100c412cc9dff8e09e9e529d9eaa8ad92cea1c8e9a9638bcb2f1"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.712939,
+            "averageBestBackHits": 0.353026,
+            "averageBestTotalHits": 1.065966
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720551,
+            "averageBestBackHits": 0.322943,
+            "averageBestTotalHits": 1.043494
+          },
+          "duelWins": {
+            "joy": 1123,
+            "kane": 1050,
+            "tie": 586
+          },
+          "firstPredictionFingerprint": "94040c820f692721c34ed7935fcbff9064c07374e4b5426696b6a7bd21c87212",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 83,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "fa97f7145be1dfa14a807dc46cb1347aa3154a3f1fed8b7dda839cea5e0b2a87",
+            "kane": "8a4e49ad6187e02f03211de7ecd16feda426dab48d1bd2d5224cad803c63969b"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.709315,
+            "averageBestBackHits": 0.329105,
+            "averageBestTotalHits": 1.03842
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.706778,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.050743
+          },
+          "duelWins": {
+            "joy": 1064,
+            "kane": 1099,
+            "tie": 596
+          },
+          "firstPredictionFingerprint": "0c7cf690d852df1df20464524e29510601846251640b01516f901b854005665e",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 84,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "31453414bd452e4b9a4e6966e90bb469d1d9d1cbd5cea524fb4f1439fdab62c5",
+            "kane": "acfccc09a40a6fc7115f7c0ee6c9614e87d0dd343d2b0098bbfe0e9454d7a0fd"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.743385,
+            "averageBestBackHits": 0.329467,
+            "averageBestTotalHits": 1.072852
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.732512,
+            "averageBestBackHits": 0.349764,
+            "averageBestTotalHits": 1.082276
+          },
+          "duelWins": {
+            "joy": 1080,
+            "kane": 1097,
+            "tie": 582
+          },
+          "firstPredictionFingerprint": "55975834cc4342a3e6af9053d24df96b0da8468fcf5fd3da87c7ea70be1e0933",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 85,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "35422b73d4e6fe87b17a2dd17cf9fbe975fae2bb3288fec29a4f40b2acbdf949",
+            "kane": "730c668914a4396b039006b07a2b040d5192ae2bf9306d0b746eb8014362ae4d"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.723813,
+            "averageBestBackHits": 0.32403,
+            "averageBestTotalHits": 1.047843
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.697354,
+            "averageBestBackHits": 0.344328,
+            "averageBestTotalHits": 1.041682
+          },
+          "duelWins": {
+            "joy": 1071,
+            "kane": 1077,
+            "tie": 611
+          },
+          "firstPredictionFingerprint": "99276890b0e68207c838a0afab837971842a51e6c7d3db6cc147af168c845b58",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 86,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "e81d2f041d2a26bcd2d6893d45119785bceb002a115967e41856977cb9ae2e55",
+            "kane": "86cc82b77fac8ebc238575b632f78653443a441b483132e07c9efc16499076e2"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716926,
+            "averageBestBackHits": 0.328017,
+            "averageBestTotalHits": 1.044944
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.724175,
+            "averageBestBackHits": 0.327292,
+            "averageBestTotalHits": 1.051468
+          },
+          "duelWins": {
+            "joy": 1078,
+            "kane": 1103,
+            "tie": 578
+          },
+          "firstPredictionFingerprint": "dd960f35959f983a31a38be48cf5fe7557445d9f0cec985b3838be71b7dcf2a2",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 87,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d48067ac2e4428008179547420274cca9a8189b7cec26097270f4a3724637316",
+            "kane": "05b970c5d546df80e0e85cba906053f215fdcffb02aad13ef51095bb2c34a53a"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.686843,
+            "averageBestBackHits": 0.331642,
+            "averageBestTotalHits": 1.018485
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.734324,
+            "averageBestBackHits": 0.336354,
+            "averageBestTotalHits": 1.070678
+          },
+          "duelWins": {
+            "joy": 1061,
+            "kane": 1134,
+            "tie": 564
+          },
+          "firstPredictionFingerprint": "e9c7b4550a25b3b21d1d893a6339e6752113cbe16ed5f4fe082cc1a3ce6da121",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 88,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "1173db9ab2e5d572c9c1b3963e4ea85e6e787b2f197bbbb9c7048badeca49acb",
+            "kane": "72b0b973d096ba4d4a19dfe81d0936cd3e1da3dd7db5df40a89155da16aff190"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.755346,
+            "averageBestBackHits": 0.32983,
+            "averageBestTotalHits": 1.085176
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.724175,
+            "averageBestBackHits": 0.333454,
+            "averageBestTotalHits": 1.05763
+          },
+          "duelWins": {
+            "joy": 1143,
+            "kane": 1035,
+            "tie": 581
+          },
+          "firstPredictionFingerprint": "3533c5813372e0ac424b429b86bf706a82ad4a8c8d6a08c49119ceb2a42d615b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 89,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "13698b64e2b182ffb1e227914ea4bad9cd6ab33accf2db6b65eacfdab717d70a",
+            "kane": "a9914324bb47edadda4c90368d9c3e9f6fb4ad999f40be7e1cee321b16331752"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.7278,
+            "averageBestBackHits": 0.338528,
+            "averageBestTotalHits": 1.066328
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.736499,
+            "averageBestBackHits": 0.353389,
+            "averageBestTotalHits": 1.089888
+          },
+          "duelWins": {
+            "joy": 1080,
+            "kane": 1120,
+            "tie": 559
+          },
+          "firstPredictionFingerprint": "e53ef1bcd1b24f53c299c0bdc711b983e16284b9b17f0b53a8ad5bb05edf33ae",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 90,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "d2953263615930669a2dd0c61450b1ec273beb87ab4470adf4bd79df0f07228f",
+            "kane": "17c72eb01656ea4add9d5896faee6baad89f328efa8e7afb248d910b81231c86"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.720551,
+            "averageBestBackHits": 0.327292,
+            "averageBestTotalHits": 1.047843
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718376,
+            "averageBestBackHits": 0.342153,
+            "averageBestTotalHits": 1.060529
+          },
+          "duelWins": {
+            "joy": 1083,
+            "kane": 1071,
+            "tie": 605
+          },
+          "firstPredictionFingerprint": "85481c2c9aed19082ab65a2b5947aace3764ac8a61b5464812ab2f2495cd2e30",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 91,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "ba850fd2d96982bbfec1b8e3ea6daec63faff76705295ab8bd5c67289c260ae2",
+            "kane": "0c0c0cee7c0e631d1e8c9e0cec0691022d3db2bcdb4df6eb69b1594e4f260256"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.696629,
+            "averageBestBackHits": 0.343965,
+            "averageBestTotalHits": 1.040594
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.723813,
+            "averageBestBackHits": 0.354476,
+            "averageBestTotalHits": 1.078289
+          },
+          "duelWins": {
+            "joy": 1052,
+            "kane": 1135,
+            "tie": 572
+          },
+          "firstPredictionFingerprint": "fa1ee11fa357b5ec93c2e312064f4f78fba8cae9fb7fe0abf22e42aec9c554e1",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 92,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "2f62b89aa17550a876515615b10da838c3984b60ed0fb9842f44db1fee947ab2",
+            "kane": "1898e2c74767b729553830a89bfd1834ab4984b56510d2eb54e024053c656ba3"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.725625,
+            "averageBestBackHits": 0.321131,
+            "averageBestTotalHits": 1.046756
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.714389,
+            "averageBestBackHits": 0.326568,
+            "averageBestTotalHits": 1.040957
+          },
+          "duelWins": {
+            "joy": 1057,
+            "kane": 1100,
+            "tie": 602
+          },
+          "firstPredictionFingerprint": "6f08955eb9321a2d85c262af32d5835e735bdad3c5bf76848740be4f28c88a14",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 93,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "ce00bec3512e659967ecac36a4c6c1dad1699e3bd590c81afeb5ca5e188ac28e",
+            "kane": "8fb530a1db46f6c7855cd4c121be9062504232cac73623fb191e67c48b58d457"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.710402,
+            "averageBestBackHits": 0.341791,
+            "averageBestTotalHits": 1.052193
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.725263,
+            "averageBestBackHits": 0.339616,
+            "averageBestTotalHits": 1.064879
+          },
+          "duelWins": {
+            "joy": 1081,
+            "kane": 1079,
+            "tie": 599
+          },
+          "firstPredictionFingerprint": "a5e18901b7835a8efcce74a818b2f2eea9646a98d7169c4e815c13a01051b885",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 94,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a406778e6a4bf4146398e433240a87231ec2769c681afb5df320f661cde08bf9",
+            "kane": "4e6a02b1245a4be4d4a255e458ca7d167ae73290e80dee10d1f9a13f28f40953"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.701704,
+            "averageBestBackHits": 0.325843,
+            "averageBestTotalHits": 1.027546
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.710765,
+            "averageBestBackHits": 0.351939,
+            "averageBestTotalHits": 1.062704
+          },
+          "duelWins": {
+            "joy": 1071,
+            "kane": 1109,
+            "tie": 579
+          },
+          "firstPredictionFingerprint": "208c134d4476345a748e195c0ddddc3314f8c2e2d77f7117aa76a7730cf7ad1b",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 95,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "4cc25186b3afee269b04a4c1b21f950aa81424457b07fb20d7e0c3f0b56ab8e0",
+            "kane": "5e540d61a19ed5140bdc9a326eee78ff75de81567b5daef989e358abe6d8ff52"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.731787,
+            "averageBestBackHits": 0.323668,
+            "averageBestTotalHits": 1.055455
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.714027,
+            "averageBestBackHits": 0.324755,
+            "averageBestTotalHits": 1.038782
+          },
+          "duelWins": {
+            "joy": 1100,
+            "kane": 1065,
+            "tie": 594
+          },
+          "firstPredictionFingerprint": "3dced0586500f6fb2e1f2aa17e1f6810dab2d29409431a669a1c261f70ae7e4f",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 96,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "82ab1acb8a7d84b1576103c62fa9c0f0398f1e0a0f6ebf976384466b7ff7ef6a",
+            "kane": "2a0e7eef872cb946f443a6eeb61cabecb65ea759b9cd5cdfee151f5a1598b52c"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.722363,
+            "averageBestBackHits": 0.323306,
+            "averageBestTotalHits": 1.045669
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.74701,
+            "averageBestBackHits": 0.333092,
+            "averageBestTotalHits": 1.080101
+          },
+          "duelWins": {
+            "joy": 1058,
+            "kane": 1086,
+            "tie": 615
+          },
+          "firstPredictionFingerprint": "77e8dff77895d52b4dee3097296dcc95462c2e319d450704fe116a8dd44eac3e",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 97,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "8329e26cb3ea5717deda58c8617920ef54b6c4591d0d6094bd661514646b0b77",
+            "kane": "d0504609660f07b7a2323af11f3cc63a498e86e7ac22d6b32781ac9b507c32ae"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.711127,
+            "averageBestBackHits": 0.348315,
+            "averageBestTotalHits": 1.059442
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.727437,
+            "averageBestBackHits": 0.330917,
+            "averageBestTotalHits": 1.058354
+          },
+          "duelWins": {
+            "joy": 1080,
+            "kane": 1106,
+            "tie": 573
+          },
+          "firstPredictionFingerprint": "4a76c49bf8cb84f84c3610c68848967cfa53bd8db096db1c6f76d362da4b5696",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 98,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "a9bb4a34a963efa856855c20e2b8bb3714aba9ee81a38b37c2373ed0670f8a4e",
+            "kane": "b263e9fc1d8ef1c1f7320b99210493ec5dadf3cc8961876972b81accfb4dd221"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.711852,
+            "averageBestBackHits": 0.346865,
+            "averageBestTotalHits": 1.058717
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.691917,
+            "averageBestBackHits": 0.336716,
+            "averageBestTotalHits": 1.028634
+          },
+          "duelWins": {
+            "joy": 1144,
+            "kane": 1077,
+            "tie": 538
+          },
+          "firstPredictionFingerprint": "5dc2d5a3d7795dbc9105d3358a5c6cabd6985615103c025b3ee7dd15ea6633b1",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 99,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "f7fe6e63ca9268fd54339cb82123be4804353741237af481a2cb0761947ea571",
+            "kane": "85ab144b39c15aa95f3f12046d3b5e28e24825cbbbba4d935ba544bb77169a09"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.718014,
+            "averageBestBackHits": 0.34614,
+            "averageBestTotalHits": 1.064154
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.716564,
+            "averageBestBackHits": 0.335991,
+            "averageBestTotalHits": 1.052555
+          },
+          "duelWins": {
+            "joy": 1089,
+            "kane": 1072,
+            "tie": 598
+          },
+          "firstPredictionFingerprint": "81f5dc31d6b8f46a79fa2b93b34493949b7c30275a56ad87f5ce8c8f7cdf7289",
+          "fullReplayAuditRowsValidated": 2759
+        },
+        {
+          "simulationId": 100,
+          "drawsEvaluated": 2759,
+          "trainedDrawCount": 2959,
+          "finalModelHashes": {
+            "joy": "cf9f577d077c06dc68c35dba02aa74ab0c4399220dd16159771dda030b949535",
+            "kane": "f46c3cce6446e023e15d66e6da304c470e685d50c7414ef78391a8afbc4c9666"
+          },
+          "joy": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.755346,
+            "averageBestBackHits": 0.342515,
+            "averageBestTotalHits": 1.097862
+          },
+          "kane": {
+            "draws": 2759,
+            "averageBestFrontHits": 0.728887,
+            "averageBestBackHits": 0.328742,
+            "averageBestTotalHits": 1.05763
+          },
+          "duelWins": {
+            "joy": 1109,
+            "kane": 1067,
+            "tie": 583
+          },
+          "firstPredictionFingerprint": "f53a353e85eea2f8308943b58a3d591405857df992545ac463211130cb8f9857",
+          "fullReplayAuditRowsValidated": 2759
+        }
+      ],
+      "guardrails": {
+        "oneOfficialTicketPerAgentPerDraw": true,
+        "allPredictionResultAuditRowsValidated": true,
+        "livePredictionLockReadOrWrite": false,
+        "dailyOptimizerRan": false,
+        "walkForwardArchiveReplay": true,
+        "trainingOnlyInsideCycles": true,
+        "modelInitialization": "fresh independent state at the start of each cycle",
+        "learningObjective": "unordered_ticket_negative_log_likelihood",
+        "warmupLearning": "First 200 draws train the model but are excluded from reported hit scores.",
+        "detailedTracePolicy": "Cycles 1 and 100 retained; every cycle audited; all 100 final model checkpoints retained."
+      }
+    },
     {
       "batchId": "48440920192.1",
       "runId": "48440920192",
@@ -76738,2383 +79623,6 @@
             "tie": 573
           },
           "firstPredictionFingerprint": "b68ca21a4ee3a5b02cd7dc4c7b977f34bc9c1dfa793e943fea186cec76c2ec43",
-          "fullReplayAuditRowsValidated": 2749
-        }
-      ],
-      "guardrails": {
-        "oneOfficialTicketPerAgentPerDraw": true,
-        "allPredictionResultAuditRowsValidated": true,
-        "livePredictionLockReadOrWrite": false,
-        "dailyOptimizerRan": false,
-        "walkForwardArchiveReplay": true,
-        "detailedTracePolicy": "One representative trace (run 01); compact summaries and full-row validation for every run."
-      }
-    },
-    {
-      "batchId": "44591999532.1",
-      "runId": "44591999532",
-      "runAttempt": 1,
-      "runNumber": 6,
-      "workflowRunUrl": "https://github.com/kanewang0929-ops/feel-the-chee/actions/runs/44591999532",
-      "status": "completed",
-      "startedAt": "",
-      "finishedAt": "2026-11-19T21:37:50.158079+00:00",
-      "durationSeconds": null,
-      "engineVersion": "joy-kane-sim-v1",
-      "batchSeed": "44591999532-1",
-      "archiveSha256": "5662c53ec702d86b6a6bf690591ae27538f4526e7effdd036ce3ce66947b74ab",
-      "simulationCount": 100,
-      "independentFirstPredictions": 100,
-      "allFirstPredictionsDistinct": true,
-      "drawsEvaluatedPerSimulation": 2749,
-      "dateRange": {
-        "earliest": "2008-09-15",
-        "latest": "2026-11-16"
-      },
-      "joy": {
-        "averageBestFrontHits": {
-          "mean": 0.763743,
-          "min": 0.731539,
-          "max": 0.795926,
-          "stdev": 0.012356
-        },
-        "averageBestBackHits": {
-          "mean": 0.333881,
-          "min": 0.314296,
-          "max": 0.353583,
-          "stdev": 0.008548
-        },
-        "averageBestTotalHits": {
-          "mean": 1.097625,
-          "min": 1.06366,
-          "max": 1.134594,
-          "stdev": 0.014155
-        }
-      },
-      "kane": {
-        "averageBestFrontHits": {
-          "mean": 0.718167,
-          "min": 0.684249,
-          "max": 0.743543,
-          "stdev": 0.013903
-        },
-        "averageBestBackHits": {
-          "mean": 0.337013,
-          "min": 0.318298,
-          "max": 0.357585,
-          "stdev": 0.008144
-        },
-        "averageBestTotalHits": {
-          "mean": 1.05518,
-          "min": 1.018188,
-          "max": 1.091306,
-          "stdev": 0.015369
-        }
-      },
-      "duelWins": {
-        "joy": 112836,
-        "kane": 105312,
-        "tie": 56752
-      },
-      "simulations": [
-        {
-          "simulationId": 1,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.767916,
-            "averageBestBackHits": 0.318661,
-            "averageBestTotalHits": 1.086577
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.740269,
-            "averageBestBackHits": 0.332485,
-            "averageBestTotalHits": 1.072754
-          },
-          "duelWins": {
-            "joy": 1089,
-            "kane": 1076,
-            "tie": 584
-          },
-          "firstPredictionFingerprint": "f52f9f48c9b528758e21267225ca05b63c2ec42ff71c19e403694c644860c015",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 2,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764278,
-            "averageBestBackHits": 0.332848,
-            "averageBestTotalHits": 1.097126
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.684249,
-            "averageBestBackHits": 0.33394,
-            "averageBestTotalHits": 1.018188
-          },
-          "duelWins": {
-            "joy": 1143,
-            "kane": 1033,
-            "tie": 573
-          },
-          "firstPredictionFingerprint": "f7f3b6a02fd93f0038e1ea580069a9b002367e4f989a53f82fe32a204aefa13c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 3,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.755184,
-            "averageBestBackHits": 0.33976,
-            "averageBestTotalHits": 1.094944
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.693707,
-            "averageBestBackHits": 0.329574,
-            "averageBestTotalHits": 1.023281
-          },
-          "duelWins": {
-            "joy": 1144,
-            "kane": 1006,
-            "tie": 599
-          },
-          "firstPredictionFingerprint": "d3c803837931805501848eeab8ab6eb64c03f4e297cebc6185a69cf34a7e14db",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 4,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.770098,
-            "averageBestBackHits": 0.335758,
-            "averageBestTotalHits": 1.105857
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.724263,
-            "averageBestBackHits": 0.357585,
-            "averageBestTotalHits": 1.081848
-          },
-          "duelWins": {
-            "joy": 1108,
-            "kane": 1067,
-            "tie": 574
-          },
-          "firstPredictionFingerprint": "e556d4f52035ca3bec7900c7110beee439ac87968c8544c5b39c24cfa148d8cd",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 5,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.7741,
-            "averageBestBackHits": 0.333212,
-            "averageBestTotalHits": 1.107312
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.711531,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.048381
-          },
-          "duelWins": {
-            "joy": 1144,
-            "kane": 1026,
-            "tie": 579
-          },
-          "firstPredictionFingerprint": "bf50791bbfb196b67fb674c49cbfab603989b2a16d6814347b52775533385ebf",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 6,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764278,
-            "averageBestBackHits": 0.325573,
-            "averageBestTotalHits": 1.089851
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.724263,
-            "averageBestBackHits": 0.322663,
-            "averageBestTotalHits": 1.046926
-          },
-          "duelWins": {
-            "joy": 1127,
-            "kane": 1053,
-            "tie": 569
-          },
-          "firstPredictionFingerprint": "1919f8d4eda41f3010039f78284a61d322c2ae73aeeb57d4d0065ea37afb3342",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 7,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.758094,
-            "averageBestBackHits": 0.329211,
-            "averageBestTotalHits": 1.087304
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.713714,
-            "averageBestBackHits": 0.332121,
-            "averageBestTotalHits": 1.045835
-          },
-          "duelWins": {
-            "joy": 1130,
-            "kane": 1063,
-            "tie": 556
-          },
-          "firstPredictionFingerprint": "5b2fde9da711cae2d9ae293b03169aca2583a2cf8977ce98297976a85d47574f",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 8,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.774463,
-            "averageBestBackHits": 0.344853,
-            "averageBestTotalHits": 1.119316
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.695889,
-            "averageBestBackHits": 0.341579,
-            "averageBestTotalHits": 1.037468
-          },
-          "duelWins": {
-            "joy": 1170,
-            "kane": 1011,
-            "tie": 568
-          },
-          "firstPredictionFingerprint": "a6197046e88ff6bdb9ad95038a20f5911f4a919b60250456f8d621d8b2510154",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 9,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.767552,
-            "averageBestBackHits": 0.320844,
-            "averageBestTotalHits": 1.088396
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.722081,
-            "averageBestBackHits": 0.338669,
-            "averageBestTotalHits": 1.060749
-          },
-          "duelWins": {
-            "joy": 1117,
-            "kane": 1045,
-            "tie": 587
-          },
-          "firstPredictionFingerprint": "5b8ba5b1d8eaafa90d705b92cffb81872d86c714d668e1861714bba9418de2d8",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 10,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.776282,
-            "averageBestBackHits": 0.325937,
-            "averageBestTotalHits": 1.102219
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728265,
-            "averageBestBackHits": 0.328847,
-            "averageBestTotalHits": 1.057112
-          },
-          "duelWins": {
-            "joy": 1137,
-            "kane": 1056,
-            "tie": 556
-          },
-          "firstPredictionFingerprint": "c15c7b5e74ea8cc781bf16a53da2a961618e305e44a76d8c830e550ebd9c45e8",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 11,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.793379,
-            "averageBestBackHits": 0.341215,
-            "averageBestTotalHits": 1.134594
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.716624,
-            "averageBestBackHits": 0.347035,
-            "averageBestTotalHits": 1.06366
-          },
-          "duelWins": {
-            "joy": 1137,
-            "kane": 1049,
-            "tie": 563
-          },
-          "firstPredictionFingerprint": "9520a664a6a4e868e10f05a2d15b25593edc4511dd2979c5e96b662fa249d70e",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 12,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.776282,
-            "averageBestBackHits": 0.3263,
-            "averageBestTotalHits": 1.102583
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.720262,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.057112
-          },
-          "duelWins": {
-            "joy": 1132,
-            "kane": 1060,
-            "tie": 557
-          },
-          "firstPredictionFingerprint": "948eba624caea58189aee57eedcf3b69c63f9026e8726c153a42893c944cbbfd",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 13,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.771917,
-            "averageBestBackHits": 0.339396,
-            "averageBestTotalHits": 1.111313
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.695526,
-            "averageBestBackHits": 0.323027,
-            "averageBestTotalHits": 1.018552
-          },
-          "duelWins": {
-            "joy": 1177,
-            "kane": 996,
-            "tie": 576
-          },
-          "firstPredictionFingerprint": "32cc6a4215b29e1fdd201a84b2b55564d8c5d56f4bd90504da9b044c426acff4",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 14,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.758821,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.093852
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.68825,
-            "averageBestBackHits": 0.332848,
-            "averageBestTotalHits": 1.021099
-          },
-          "duelWins": {
-            "joy": 1156,
-            "kane": 1035,
-            "tie": 558
-          },
-          "firstPredictionFingerprint": "f2fa1bdc40979fda3f45d2fb5285016651db8829d664c608188656a3581e8748",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 15,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.750818,
-            "averageBestBackHits": 0.314296,
-            "averageBestTotalHits": 1.065115
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728992,
-            "averageBestBackHits": 0.332121,
-            "averageBestTotalHits": 1.061113
-          },
-          "duelWins": {
-            "joy": 1083,
-            "kane": 1080,
-            "tie": 586
-          },
-          "firstPredictionFingerprint": "f95a543d31f17c2867f8025d42ff339588b1d166cebc87619698b1aeca1660f4",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 16,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.785377,
-            "averageBestBackHits": 0.335758,
-            "averageBestTotalHits": 1.121135
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.734085,
-            "averageBestBackHits": 0.341579,
-            "averageBestTotalHits": 1.075664
-          },
-          "duelWins": {
-            "joy": 1147,
-            "kane": 1056,
-            "tie": 546
-          },
-          "firstPredictionFingerprint": "6661cb6ddb1ca8237ba69e2d5bf15b80889183489e628a3a5ad4f7781d2322b7",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 17,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.765733,
-            "averageBestBackHits": 0.335395,
-            "averageBestTotalHits": 1.101128
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.708621,
-            "averageBestBackHits": 0.334667,
-            "averageBestTotalHits": 1.043288
-          },
-          "duelWins": {
-            "joy": 1125,
-            "kane": 1057,
-            "tie": 567
-          },
-          "firstPredictionFingerprint": "29951a7c8ebc4c8688971baf4789aa499d09947aa6004caf77ff062255c0754d",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 18,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.748272,
-            "averageBestBackHits": 0.33976,
-            "averageBestTotalHits": 1.088032
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.718443,
-            "averageBestBackHits": 0.333576,
-            "averageBestTotalHits": 1.052019
-          },
-          "duelWins": {
-            "joy": 1092,
-            "kane": 1054,
-            "tie": 603
-          },
-          "firstPredictionFingerprint": "28cec3cfcb8661162147e1378e16e4df8c7b1272b72b9db01e784da228ab3a0a",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 19,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.76355,
-            "averageBestBackHits": 0.338669,
-            "averageBestTotalHits": 1.102219
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.719171,
-            "averageBestBackHits": 0.339032,
-            "averageBestTotalHits": 1.058203
-          },
-          "duelWins": {
-            "joy": 1126,
-            "kane": 1048,
-            "tie": 575
-          },
-          "firstPredictionFingerprint": "2e9b2dee4afd8f55ada181e0976e3889894d470213a5934b157c363e5bac14e4",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 20,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762459,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.09749
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.71626,
-            "averageBestBackHits": 0.334667,
-            "averageBestTotalHits": 1.050928
-          },
-          "duelWins": {
-            "joy": 1097,
-            "kane": 1049,
-            "tie": 603
-          },
-          "firstPredictionFingerprint": "46cdd45136e6e2fd704bc04c224111d588b44461e938bfef1ac9cb3e79ced140",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 21,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.777737,
-            "averageBestBackHits": 0.318298,
-            "averageBestTotalHits": 1.096035
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.714442,
-            "averageBestBackHits": 0.326664,
-            "averageBestTotalHits": 1.041106
-          },
-          "duelWins": {
-            "joy": 1145,
-            "kane": 1019,
-            "tie": 585
-          },
-          "firstPredictionFingerprint": "c755ac0b3a2a9abbd1d67e8de90eacf70bdad8b6386f61dee50bfc3d6249a9b4",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 22,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.787195,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.122226
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.737723,
-            "averageBestBackHits": 0.335758,
-            "averageBestTotalHits": 1.073481
-          },
-          "duelWins": {
-            "joy": 1135,
-            "kane": 1048,
-            "tie": 566
-          },
-          "firstPredictionFingerprint": "71b8d5323f8112b0cd9afc8a9c297bb36ecd8d0fb8a7ed589feb2127986de267",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 23,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.76064,
-            "averageBestBackHits": 0.324845,
-            "averageBestTotalHits": 1.085486
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.696253,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.031284
-          },
-          "duelWins": {
-            "joy": 1152,
-            "kane": 1032,
-            "tie": 565
-          },
-          "firstPredictionFingerprint": "325c32014ac79a85aeec29b7ab0634b461e2c6a37dd9d08edc651e63a04c7d83",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 24,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.753729,
-            "averageBestBackHits": 0.323027,
-            "averageBestTotalHits": 1.076755
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.694071,
-            "averageBestBackHits": 0.333212,
-            "averageBestTotalHits": 1.027283
-          },
-          "duelWins": {
-            "joy": 1154,
-            "kane": 1018,
-            "tie": 577
-          },
-          "firstPredictionFingerprint": "ec3f358da5d3f1b43e2b49548c73ad23560f18299a6aee5af3ea9e4d5f0892bb",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 25,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764278,
-            "averageBestBackHits": 0.325573,
-            "averageBestTotalHits": 1.089851
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.713714,
-            "averageBestBackHits": 0.353947,
-            "averageBestTotalHits": 1.067661
-          },
-          "duelWins": {
-            "joy": 1095,
-            "kane": 1074,
-            "tie": 580
-          },
-          "firstPredictionFingerprint": "63c5403a1215821dca7af3691a5d41e65762da53f5ff2ce5eaa37ba0e1976d47",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 26,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.773736,
-            "averageBestBackHits": 0.317934,
-            "averageBestTotalHits": 1.09167
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.734085,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.070935
-          },
-          "duelWins": {
-            "joy": 1135,
-            "kane": 1072,
-            "tie": 542
-          },
-          "firstPredictionFingerprint": "0aaba648fbc8d024b8d0478097dcbc2421f78cc3c936a5df247897b1c4ed6b85",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 27,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.769371,
-            "averageBestBackHits": 0.328119,
-            "averageBestTotalHits": 1.09749
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.708621,
-            "averageBestBackHits": 0.346672,
-            "averageBestTotalHits": 1.055293
-          },
-          "duelWins": {
-            "joy": 1131,
-            "kane": 1047,
-            "tie": 571
-          },
-          "firstPredictionFingerprint": "028ed56df48ad8ca5adc89e200f7a808eaa4e19a9c7bc8d37b4519cbae37f3d0",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 28,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.744271,
-            "averageBestBackHits": 0.344125,
-            "averageBestTotalHits": 1.088396
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.732266,
-            "averageBestBackHits": 0.342306,
-            "averageBestTotalHits": 1.074573
-          },
-          "duelWins": {
-            "joy": 1087,
-            "kane": 1119,
-            "tie": 543
-          },
-          "firstPredictionFingerprint": "4dfeb3714bfd2acfe66fac0b3d7f47d4a22296a357d2027ad72481ee74559e48",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 29,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.767552,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.102583
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.705347,
-            "averageBestBackHits": 0.347399,
-            "averageBestTotalHits": 1.052746
-          },
-          "duelWins": {
-            "joy": 1142,
-            "kane": 1041,
-            "tie": 566
-          },
-          "firstPredictionFingerprint": "b52ce335bee93c39e439aa8c141a9842a4eabf2b2c2cafc5e142bad03c4230c6",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 30,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.734813,
-            "averageBestBackHits": 0.333576,
-            "averageBestTotalHits": 1.068389
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.716624,
-            "averageBestBackHits": 0.336486,
-            "averageBestTotalHits": 1.05311
-          },
-          "duelWins": {
-            "joy": 1077,
-            "kane": 1060,
-            "tie": 612
-          },
-          "firstPredictionFingerprint": "c3fa56b772b22fd745d661972607d4b968fba8d9452b5ebf905af67b01d231c0",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 31,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75773,
-            "averageBestBackHits": 0.322299,
-            "averageBestTotalHits": 1.080029
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.729356,
-            "averageBestBackHits": 0.334303,
-            "averageBestTotalHits": 1.06366
-          },
-          "duelWins": {
-            "joy": 1079,
-            "kane": 1052,
-            "tie": 618
-          },
-          "firstPredictionFingerprint": "305b5c2beaf973ef460ff1b4957ad4827edea2be00fda8963f8179c5528abab6",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 32,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75191,
-            "averageBestBackHits": 0.329938,
-            "averageBestTotalHits": 1.081848
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.724263,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.068752
-          },
-          "duelWins": {
-            "joy": 1097,
-            "kane": 1091,
-            "tie": 561
-          },
-          "firstPredictionFingerprint": "35fdbc7209b0aa18032d131e4590877c1ba76c069b7febb0300316ff4564c2bf",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 33,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.768279,
-            "averageBestBackHits": 0.320116,
-            "averageBestTotalHits": 1.088396
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.734085,
-            "averageBestBackHits": 0.321571,
-            "averageBestTotalHits": 1.055657
-          },
-          "duelWins": {
-            "joy": 1106,
-            "kane": 1049,
-            "tie": 594
-          },
-          "firstPredictionFingerprint": "9c45a949e80e47921a01bc7da5229c5e43f79ef64014187f73d3f1f4f64b6562",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 34,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.747181,
-            "averageBestBackHits": 0.331757,
-            "averageBestTotalHits": 1.078938
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.71335,
-            "averageBestBackHits": 0.328119,
-            "averageBestTotalHits": 1.04147
-          },
-          "duelWins": {
-            "joy": 1119,
-            "kane": 1034,
-            "tie": 596
-          },
-          "firstPredictionFingerprint": "1be36a2f4c8c99c184a0aa82f4b68ac9563ffed7aeebc3f55498c582c296ef3c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 35,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.768279,
-            "averageBestBackHits": 0.327756,
-            "averageBestTotalHits": 1.096035
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.703165,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.040015
-          },
-          "duelWins": {
-            "joy": 1139,
-            "kane": 1018,
-            "tie": 592
-          },
-          "firstPredictionFingerprint": "b9c031d3b5574ef792454fe4eab4822a873f637537258aa94ced2864f6540539",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 36,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.772281,
-            "averageBestBackHits": 0.331393,
-            "averageBestTotalHits": 1.103674
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.738087,
-            "averageBestBackHits": 0.329574,
-            "averageBestTotalHits": 1.067661
-          },
-          "duelWins": {
-            "joy": 1115,
-            "kane": 1066,
-            "tie": 568
-          },
-          "firstPredictionFingerprint": "dedff0a6c09e1bf6c61e7714819f3fe474ac62539bd3ed5223adafa7650a531b",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 37,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.780284,
-            "averageBestBackHits": 0.32048,
-            "averageBestTotalHits": 1.100764
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.706802,
-            "averageBestBackHits": 0.328483,
-            "averageBestTotalHits": 1.035286
-          },
-          "duelWins": {
-            "joy": 1153,
-            "kane": 1003,
-            "tie": 593
-          },
-          "firstPredictionFingerprint": "0dbef65e2c372bbcabbc10572fd934f47bfab384727c49d95c045af655d7c159",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 38,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.751182,
-            "averageBestBackHits": 0.339032,
-            "averageBestTotalHits": 1.090215
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728265,
-            "averageBestBackHits": 0.321208,
-            "averageBestTotalHits": 1.049473
-          },
-          "duelWins": {
-            "joy": 1140,
-            "kane": 1032,
-            "tie": 577
-          },
-          "firstPredictionFingerprint": "4afc9ed557c15aa572d94693f022adacf61d0c7a3e7c79c46c5e4e5a219d096f",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 39,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.753365,
-            "averageBestBackHits": 0.322299,
-            "averageBestTotalHits": 1.075664
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.726082,
-            "averageBestBackHits": 0.331029,
-            "averageBestTotalHits": 1.057112
-          },
-          "duelWins": {
-            "joy": 1076,
-            "kane": 1072,
-            "tie": 601
-          },
-          "firstPredictionFingerprint": "b2be7b5a8a644f183c48e0d7d1d9b984b9471bcfd0e243bdaed95a2b4e0c3a95",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 40,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.765369,
-            "averageBestBackHits": 0.33394,
-            "averageBestTotalHits": 1.099309
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.698436,
-            "averageBestBackHits": 0.341579,
-            "averageBestTotalHits": 1.040015
-          },
-          "duelWins": {
-            "joy": 1142,
-            "kane": 1008,
-            "tie": 599
-          },
-          "firstPredictionFingerprint": "ab674369d54c1d1c4df2ce1bee37ff6d4837360a57488f771966acb893b8c424",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 41,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.768643,
-            "averageBestBackHits": 0.335758,
-            "averageBestTotalHits": 1.104402
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.73263,
-            "averageBestBackHits": 0.331393,
-            "averageBestTotalHits": 1.064023
-          },
-          "duelWins": {
-            "joy": 1136,
-            "kane": 1027,
-            "tie": 586
-          },
-          "firstPredictionFingerprint": "d41bb8b47c7874d8d0c8834fbbba42edf5af973f5d7ce1b90709d431fd8d0a65",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 42,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.795926,
-            "averageBestBackHits": 0.331757,
-            "averageBestTotalHits": 1.127683
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.718443,
-            "averageBestBackHits": 0.336486,
-            "averageBestTotalHits": 1.054929
-          },
-          "duelWins": {
-            "joy": 1161,
-            "kane": 1029,
-            "tie": 559
-          },
-          "firstPredictionFingerprint": "607ac5b4876ee33f6ac9e9febe7ad4db8901bb89cc0a075d7815780bb52d33ac",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 43,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.745362,
-            "averageBestBackHits": 0.33394,
-            "averageBestTotalHits": 1.079302
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.727174,
-            "averageBestBackHits": 0.337941,
-            "averageBestTotalHits": 1.065115
-          },
-          "duelWins": {
-            "joy": 1104,
-            "kane": 1071,
-            "tie": 574
-          },
-          "firstPredictionFingerprint": "069a7c314ffaa386b1eb026e00f33fa8d322e3b1a2c9d7741089a897e46e388b",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 44,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75191,
-            "averageBestBackHits": 0.343398,
-            "averageBestTotalHits": 1.095307
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.725355,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.069844
-          },
-          "duelWins": {
-            "joy": 1122,
-            "kane": 1070,
-            "tie": 557
-          },
-          "firstPredictionFingerprint": "4817e1ce745d6311e1e56d801c62ac55aaa72cf9ef2d8da9c6e928f9d2837392",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 45,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75191,
-            "averageBestBackHits": 0.343761,
-            "averageBestTotalHits": 1.095671
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.710804,
-            "averageBestBackHits": 0.33394,
-            "averageBestTotalHits": 1.044744
-          },
-          "duelWins": {
-            "joy": 1148,
-            "kane": 1060,
-            "tie": 541
-          },
-          "firstPredictionFingerprint": "3da03e5e2dadedfe8b1a9137412e0c1b76d0e9ca7a0b6d4869e0a25c7ca38400",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 46,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762095,
-            "averageBestBackHits": 0.316115,
-            "averageBestTotalHits": 1.07821
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.710076,
-            "averageBestBackHits": 0.331393,
-            "averageBestTotalHits": 1.04147
-          },
-          "duelWins": {
-            "joy": 1123,
-            "kane": 1057,
-            "tie": 569
-          },
-          "firstPredictionFingerprint": "c443dad3a607b8c8156373cfe55b2a16782d2a638a526bead08abd4351de8783",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 47,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.736268,
-            "averageBestBackHits": 0.330666,
-            "averageBestTotalHits": 1.066933
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.737723,
-            "averageBestBackHits": 0.341579,
-            "averageBestTotalHits": 1.079302
-          },
-          "duelWins": {
-            "joy": 1098,
-            "kane": 1106,
-            "tie": 545
-          },
-          "firstPredictionFingerprint": "355977e903dbd6fd504467fdc7db0d9773b66d83a397250bf1f0f57f9e83eaed",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 48,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.772281,
-            "averageBestBackHits": 0.345216,
-            "averageBestTotalHits": 1.117497
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728265,
-            "averageBestBackHits": 0.349945,
-            "averageBestTotalHits": 1.07821
-          },
-          "duelWins": {
-            "joy": 1094,
-            "kane": 1080,
-            "tie": 575
-          },
-          "firstPredictionFingerprint": "60cfa87858cd19fba0559085f8c3911fae26788a23202409fe29f58ae182edbe",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 49,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.752274,
-            "averageBestBackHits": 0.343761,
-            "averageBestTotalHits": 1.096035
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.73845,
-            "averageBestBackHits": 0.333212,
-            "averageBestTotalHits": 1.071662
-          },
-          "duelWins": {
-            "joy": 1089,
-            "kane": 1067,
-            "tie": 593
-          },
-          "firstPredictionFingerprint": "f57b0ada0ade381b84ee0a8e876ed1c88e71f4a9871942389ea592f30cc3b887",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 50,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75773,
-            "averageBestBackHits": 0.353583,
-            "averageBestTotalHits": 1.111313
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.719171,
-            "averageBestBackHits": 0.341215,
-            "averageBestTotalHits": 1.060386
-          },
-          "duelWins": {
-            "joy": 1138,
-            "kane": 1072,
-            "tie": 539
-          },
-          "firstPredictionFingerprint": "bc53a25e85fd95cc4fdf9b69b5f20c46b4425c79af9c54f762570258e094e448",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 51,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.757003,
-            "averageBestBackHits": 0.332848,
-            "averageBestTotalHits": 1.089851
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.736268,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.071299
-          },
-          "duelWins": {
-            "joy": 1099,
-            "kane": 1090,
-            "tie": 560
-          },
-          "firstPredictionFingerprint": "4d4347924cfa6979fbe2879df22afd773c0498066ae749ee253ac35c11db4a95",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 52,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.759913,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.104402
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.733721,
-            "averageBestBackHits": 0.346308,
-            "averageBestTotalHits": 1.080029
-          },
-          "duelWins": {
-            "joy": 1101,
-            "kane": 1103,
-            "tie": 545
-          },
-          "firstPredictionFingerprint": "92d732a3b4b12c32a4540ac6cb247415154089e0972d3861f8897650e675ac70",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 53,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.74136,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.085849
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.73263,
-            "averageBestBackHits": 0.343761,
-            "averageBestTotalHits": 1.076391
-          },
-          "duelWins": {
-            "joy": 1095,
-            "kane": 1088,
-            "tie": 566
-          },
-          "firstPredictionFingerprint": "65105f1ea5cbd9149e5a1736c46a9a66dc636854385712052cac6c7801f96fad",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 54,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.759185,
-            "averageBestBackHits": 0.323754,
-            "averageBestTotalHits": 1.082939
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.71626,
-            "averageBestBackHits": 0.321571,
-            "averageBestTotalHits": 1.037832
-          },
-          "duelWins": {
-            "joy": 1151,
-            "kane": 1060,
-            "tie": 538
-          },
-          "firstPredictionFingerprint": "9399ea0777fea9bfb40fc05da08cc690796c1da1e20ad6d54a91cc417da7ee98",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 55,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.75482,
-            "averageBestBackHits": 0.333212,
-            "averageBestTotalHits": 1.088032
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.743543,
-            "averageBestBackHits": 0.331757,
-            "averageBestTotalHits": 1.0753
-          },
-          "duelWins": {
-            "joy": 1095,
-            "kane": 1064,
-            "tie": 590
-          },
-          "firstPredictionFingerprint": "65657560129ca800f233537f87cfc96fca39e1539d14730a76a1fffc94e7bf12",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 56,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.773736,
-            "averageBestBackHits": 0.336122,
-            "averageBestTotalHits": 1.109858
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.717716,
-            "averageBestBackHits": 0.327392,
-            "averageBestTotalHits": 1.045107
-          },
-          "duelWins": {
-            "joy": 1150,
-            "kane": 1041,
-            "tie": 558
-          },
-          "firstPredictionFingerprint": "020933e8b81be6ae3e39cf9a80bf0aa4be885206339ac922d17997aeab892c13",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 57,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.763914,
-            "averageBestBackHits": 0.340124,
-            "averageBestTotalHits": 1.104038
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728265,
-            "averageBestBackHits": 0.34267,
-            "averageBestTotalHits": 1.070935
-          },
-          "duelWins": {
-            "joy": 1110,
-            "kane": 1054,
-            "tie": 585
-          },
-          "firstPredictionFingerprint": "baf47d01cff0863d3592aa51b38c41392d4832bde7cac0b6a60c742320f7fb78",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 58,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.766824,
-            "averageBestBackHits": 0.332848,
-            "averageBestTotalHits": 1.099673
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.729356,
-            "averageBestBackHits": 0.339396,
-            "averageBestTotalHits": 1.068752
-          },
-          "duelWins": {
-            "joy": 1121,
-            "kane": 1072,
-            "tie": 556
-          },
-          "firstPredictionFingerprint": "4281669c363a7eda8ada4d42278e4dc11c184f8de2bd57ec65e4d642285b2f8e",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 59,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.7741,
-            "averageBestBackHits": 0.335395,
-            "averageBestTotalHits": 1.109494
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.716988,
-            "averageBestBackHits": 0.340487,
-            "averageBestTotalHits": 1.057475
-          },
-          "duelWins": {
-            "joy": 1143,
-            "kane": 1038,
-            "tie": 568
-          },
-          "firstPredictionFingerprint": "e046f3abfb408e03f4e9b9310cac3a4a4334581ba3c35832bfa33898786bac7c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 60,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.780648,
-            "averageBestBackHits": 0.342306,
-            "averageBestTotalHits": 1.122954
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.723536,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.068025
-          },
-          "duelWins": {
-            "joy": 1148,
-            "kane": 1038,
-            "tie": 563
-          },
-          "firstPredictionFingerprint": "e40a1900a68856456751058932918f783d1fa2345ec64daef7a174cbc8106a17",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 61,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.761368,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.096399
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.720262,
-            "averageBestBackHits": 0.337577,
-            "averageBestTotalHits": 1.057839
-          },
-          "duelWins": {
-            "joy": 1119,
-            "kane": 1066,
-            "tie": 564
-          },
-          "firstPredictionFingerprint": "dfb19ff8d3bab64ec259b45151a3f8aed0b1d4ac7771f29fd7e182e0b8f24f2c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 62,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.783921,
-            "averageBestBackHits": 0.339396,
-            "averageBestTotalHits": 1.123318
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.686795,
-            "averageBestBackHits": 0.345944,
-            "averageBestTotalHits": 1.032739
-          },
-          "duelWins": {
-            "joy": 1191,
-            "kane": 1015,
-            "tie": 543
-          },
-          "firstPredictionFingerprint": "4f40efe3743fb15c3dea55f1e017bbe6f8c47f50ddd6532e8621c776840edc0e",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 63,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.731539,
-            "averageBestBackHits": 0.33976,
-            "averageBestTotalHits": 1.071299
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.703165,
-            "averageBestBackHits": 0.342306,
-            "averageBestTotalHits": 1.045471
-          },
-          "duelWins": {
-            "joy": 1135,
-            "kane": 1062,
-            "tie": 552
-          },
-          "firstPredictionFingerprint": "00aab9688424f46a98611db42cada99e02bae763a756b4b0c049c17ff5d65478",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 64,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.76064,
-            "averageBestBackHits": 0.351037,
-            "averageBestTotalHits": 1.111677
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.699163,
-            "averageBestBackHits": 0.346308,
-            "averageBestTotalHits": 1.045471
-          },
-          "duelWins": {
-            "joy": 1159,
-            "kane": 1022,
-            "tie": 568
-          },
-          "firstPredictionFingerprint": "6c8fdbdf5a977d7dc29520e061daaade65cdf8616c198e4ed5c9b365c6bcbb90",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 65,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.776646,
-            "averageBestBackHits": 0.331757,
-            "averageBestTotalHits": 1.108403
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.730084,
-            "averageBestBackHits": 0.329938,
-            "averageBestTotalHits": 1.060022
-          },
-          "duelWins": {
-            "joy": 1103,
-            "kane": 1048,
-            "tie": 598
-          },
-          "firstPredictionFingerprint": "fc04d7cc02b7e98c200e2544aba48572b472c47cd3e35e9e5f481ba3f9b4ff96",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 66,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.780284,
-            "averageBestBackHits": 0.347035,
-            "averageBestTotalHits": 1.127319
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.713714,
-            "averageBestBackHits": 0.318298,
-            "averageBestTotalHits": 1.032012
-          },
-          "duelWins": {
-            "joy": 1149,
-            "kane": 1021,
-            "tie": 579
-          },
-          "firstPredictionFingerprint": "b55c74ba8582713ff26ad89cf30d222641fb83fd1d287a66d12816e49c09b06c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 67,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.753729,
-            "averageBestBackHits": 0.340487,
-            "averageBestTotalHits": 1.094216
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.698072,
-            "averageBestBackHits": 0.343034,
-            "averageBestTotalHits": 1.041106
-          },
-          "duelWins": {
-            "joy": 1150,
-            "kane": 1049,
-            "tie": 550
-          },
-          "firstPredictionFingerprint": "9394bc920da0a1e61a3f794558f6786c839c7eae40a16e11e089bf9ea0f0b3f1",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 68,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.755911,
-            "averageBestBackHits": 0.336486,
-            "averageBestTotalHits": 1.092397
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.702437,
-            "averageBestBackHits": 0.353219,
-            "averageBestTotalHits": 1.055657
-          },
-          "duelWins": {
-            "joy": 1149,
-            "kane": 1026,
-            "tie": 574
-          },
-          "firstPredictionFingerprint": "1be3b3eeef103516756af54d8770f561e432d28285fe24c767082a92b9da9973",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 69,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.756275,
-            "averageBestBackHits": 0.344853,
-            "averageBestTotalHits": 1.101128
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.71044,
-            "averageBestBackHits": 0.330666,
-            "averageBestTotalHits": 1.041106
-          },
-          "duelWins": {
-            "joy": 1141,
-            "kane": 1034,
-            "tie": 574
-          },
-          "firstPredictionFingerprint": "09482a1a3eed5aea67fcdee7ccd2385df34f49dce21f76b515e8d9a0ecdccb4e",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 70,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.780284,
-            "averageBestBackHits": 0.31757,
-            "averageBestTotalHits": 1.097854
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.720626,
-            "averageBestBackHits": 0.329211,
-            "averageBestTotalHits": 1.049836
-          },
-          "duelWins": {
-            "joy": 1139,
-            "kane": 1059,
-            "tie": 551
-          },
-          "firstPredictionFingerprint": "57466c68c82fbbbb3e53743b57ce69426f9822892d1d1bde2066c1debc3245ea",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 71,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.739178,
-            "averageBestBackHits": 0.324482,
-            "averageBestTotalHits": 1.06366
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.72972,
-            "averageBestBackHits": 0.325209,
-            "averageBestTotalHits": 1.054929
-          },
-          "duelWins": {
-            "joy": 1117,
-            "kane": 1079,
-            "tie": 553
-          },
-          "firstPredictionFingerprint": "f0c0f74262e941b5ccb965e632da73de66a88c8bc5226c30005b49e31cab83b9",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 72,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.758458,
-            "averageBestBackHits": 0.344489,
-            "averageBestTotalHits": 1.102947
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.719171,
-            "averageBestBackHits": 0.352128,
-            "averageBestTotalHits": 1.071299
-          },
-          "duelWins": {
-            "joy": 1116,
-            "kane": 1088,
-            "tie": 545
-          },
-          "firstPredictionFingerprint": "b48a2b30c18a31fae2e4d8421cac413dfbbaf057457288d5e5fa75f1fcc235f1",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 73,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762459,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.09749
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.731903,
-            "averageBestBackHits": 0.328119,
-            "averageBestTotalHits": 1.060022
-          },
-          "duelWins": {
-            "joy": 1129,
-            "kane": 1081,
-            "tie": 539
-          },
-          "firstPredictionFingerprint": "31a5f42174918ad66a7537b9abff8a4d42432316b156fcdcb289f09c58f77414",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 74,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762823,
-            "averageBestBackHits": 0.343034,
-            "averageBestTotalHits": 1.105857
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.732266,
-            "averageBestBackHits": 0.329574,
-            "averageBestTotalHits": 1.061841
-          },
-          "duelWins": {
-            "joy": 1133,
-            "kane": 1055,
-            "tie": 561
-          },
-          "firstPredictionFingerprint": "4e729ba554f08ac2a4ba1d3814133481b8de2f6d40cce8cea28d9df7f3f29d69",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 75,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.765005,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.101855
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.725718,
-            "averageBestBackHits": 0.34267,
-            "averageBestTotalHits": 1.068389
-          },
-          "duelWins": {
-            "joy": 1137,
-            "kane": 1055,
-            "tie": 557
-          },
-          "firstPredictionFingerprint": "f9e5837bfeb917429df66197634c4af2ae829da5aeff194ecae1f749a056d96c",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 76,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.758821,
-            "averageBestBackHits": 0.337941,
-            "averageBestTotalHits": 1.096762
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.734813,
-            "averageBestBackHits": 0.334303,
-            "averageBestTotalHits": 1.069116
-          },
-          "duelWins": {
-            "joy": 1129,
-            "kane": 1058,
-            "tie": 562
-          },
-          "firstPredictionFingerprint": "70a954145baf998f39e2a12ad7f6d0500e7c3eab003edccd8751114b345c541e",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 77,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.753001,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.088032
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.718443,
-            "averageBestBackHits": 0.339032,
-            "averageBestTotalHits": 1.057475
-          },
-          "duelWins": {
-            "joy": 1140,
-            "kane": 1043,
-            "tie": 566
-          },
-          "firstPredictionFingerprint": "e9daa926544f97fec643e700837518fb1bdcbc7a05fcb812e63e203840911fae",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 78,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764278,
-            "averageBestBackHits": 0.337214,
-            "averageBestTotalHits": 1.101491
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.740633,
-            "averageBestBackHits": 0.350673,
-            "averageBestTotalHits": 1.091306
-          },
-          "duelWins": {
-            "joy": 1132,
-            "kane": 1094,
-            "tie": 523
-          },
-          "firstPredictionFingerprint": "b7216ab559f46d3c8c10b9eee856d60c80101513c73440f6e76cb27ee99b6dd7",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 79,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.766824,
-            "averageBestBackHits": 0.319025,
-            "averageBestTotalHits": 1.085849
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.732266,
-            "averageBestBackHits": 0.331393,
-            "averageBestTotalHits": 1.06366
-          },
-          "duelWins": {
-            "joy": 1117,
-            "kane": 1054,
-            "tie": 578
-          },
-          "firstPredictionFingerprint": "0004542d0bad4a26db9f8b9250c71b9acab7e8952ce3f32719f5005e8fb5b1b4",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 80,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.765733,
-            "averageBestBackHits": 0.333576,
-            "averageBestTotalHits": 1.099309
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.712259,
-            "averageBestBackHits": 0.346672,
-            "averageBestTotalHits": 1.058931
-          },
-          "duelWins": {
-            "joy": 1145,
-            "kane": 1060,
-            "tie": 544
-          },
-          "firstPredictionFingerprint": "05bd53366049f8aec4b03607b886cb05acf13fad12fc68137f425961da5dc159",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 81,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.775191,
-            "averageBestBackHits": 0.333576,
-            "averageBestTotalHits": 1.108767
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.704984,
-            "averageBestBackHits": 0.352856,
-            "averageBestTotalHits": 1.057839
-          },
-          "duelWins": {
-            "joy": 1153,
-            "kane": 1040,
-            "tie": 556
-          },
-          "firstPredictionFingerprint": "573615f502a7a043824247ad0f68331764cbe89eca5dd8cb8359610de0fb1a22",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 82,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.761368,
-            "averageBestBackHits": 0.341579,
-            "averageBestTotalHits": 1.102947
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.705347,
-            "averageBestBackHits": 0.337941,
-            "averageBestTotalHits": 1.043288
-          },
-          "duelWins": {
-            "joy": 1130,
-            "kane": 1039,
-            "tie": 580
-          },
-          "firstPredictionFingerprint": "61871e55502c154c4ea63667881247d5e3b80790f8936ab673cccbc2272fa5ec",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 83,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764642,
-            "averageBestBackHits": 0.33976,
-            "averageBestTotalHits": 1.104402
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.716624,
-            "averageBestBackHits": 0.330666,
-            "averageBestTotalHits": 1.04729
-          },
-          "duelWins": {
-            "joy": 1124,
-            "kane": 1066,
-            "tie": 559
-          },
-          "firstPredictionFingerprint": "90eff55a4ba8d3824d4244fca9e6a710459908f1cac2903e32686ae0a5f82075",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 84,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762459,
-            "averageBestBackHits": 0.347763,
-            "averageBestTotalHits": 1.110222
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.719898,
-            "averageBestBackHits": 0.345944,
-            "averageBestTotalHits": 1.065842
-          },
-          "duelWins": {
-            "joy": 1147,
-            "kane": 1045,
-            "tie": 557
-          },
-          "firstPredictionFingerprint": "9b42136a698164280f971fc56f0771351029833317581f168b4a2ac8823b681d",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 85,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.755547,
-            "averageBestBackHits": 0.327756,
-            "averageBestTotalHits": 1.083303
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.703892,
-            "averageBestBackHits": 0.329938,
-            "averageBestTotalHits": 1.03383
-          },
-          "duelWins": {
-            "joy": 1160,
-            "kane": 1014,
-            "tie": 575
-          },
-          "firstPredictionFingerprint": "06c97fa69b61d0ed2160bf88a649527814e6f6d83f58ed6d5449f14a9d742979",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 86,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.763187,
-            "averageBestBackHits": 0.347035,
-            "averageBestTotalHits": 1.110222
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.720626,
-            "averageBestBackHits": 0.339396,
-            "averageBestTotalHits": 1.060022
-          },
-          "duelWins": {
-            "joy": 1133,
-            "kane": 1083,
-            "tie": 533
-          },
-          "firstPredictionFingerprint": "5be42c624ffc12e442ef885a7068edb34816ec3a19331c50774a324b1a942a8f",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 87,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.773736,
-            "averageBestBackHits": 0.324118,
-            "averageBestTotalHits": 1.097854
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.721353,
-            "averageBestBackHits": 0.33685,
-            "averageBestTotalHits": 1.058203
-          },
-          "duelWins": {
-            "joy": 1162,
-            "kane": 1082,
-            "tie": 505
-          },
-          "firstPredictionFingerprint": "c8505da627f523020153b79b582239b01c3cf15d7aa8846538a7dda8e925c19d",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 88,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.784285,
-            "averageBestBackHits": 0.335395,
-            "averageBestTotalHits": 1.11968
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.718443,
-            "averageBestBackHits": 0.332485,
-            "averageBestTotalHits": 1.050928
-          },
-          "duelWins": {
-            "joy": 1159,
-            "kane": 1050,
-            "tie": 540
-          },
-          "firstPredictionFingerprint": "401d2f07b466b3988f9c7cd068661a44b99a887ccb7cb2d746da1977489089aa",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 89,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.777737,
-            "averageBestBackHits": 0.337577,
-            "averageBestTotalHits": 1.115315
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.724263,
-            "averageBestBackHits": 0.328119,
-            "averageBestTotalHits": 1.052383
-          },
-          "duelWins": {
-            "joy": 1127,
-            "kane": 1025,
-            "tie": 597
-          },
-          "firstPredictionFingerprint": "54365e11a2afcaa6436ed009633531c98221be2bf82c8b291c80c0d7ee8a8cef",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 90,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.759185,
-            "averageBestBackHits": 0.333576,
-            "averageBestTotalHits": 1.092761
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.742816,
-            "averageBestBackHits": 0.347035,
-            "averageBestTotalHits": 1.089851
-          },
-          "duelWins": {
-            "joy": 1111,
-            "kane": 1107,
-            "tie": 531
-          },
-          "firstPredictionFingerprint": "b9e09521049e129d5fc57dae5694179394777a53c3cf82e345e77f195815203f",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 91,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.764642,
-            "averageBestBackHits": 0.337214,
-            "averageBestTotalHits": 1.101855
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.707166,
-            "averageBestBackHits": 0.336122,
-            "averageBestTotalHits": 1.043288
-          },
-          "duelWins": {
-            "joy": 1142,
-            "kane": 1024,
-            "tie": 583
-          },
-          "firstPredictionFingerprint": "aef9506d9fe8bd312222d31911cccab4ea436cd82689d86d0e81cd75f31f3ddb",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 92,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.757003,
-            "averageBestBackHits": 0.335031,
-            "averageBestTotalHits": 1.092033
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.699891,
-            "averageBestBackHits": 0.344125,
-            "averageBestTotalHits": 1.044016
-          },
-          "duelWins": {
-            "joy": 1127,
-            "kane": 1031,
-            "tie": 591
-          },
-          "firstPredictionFingerprint": "3205ad0e5d4fbae9292d2783b67666aa7677afc119e49fe3cf78fbeb78bf0161",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 93,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.768279,
-            "averageBestBackHits": 0.319389,
-            "averageBestTotalHits": 1.087668
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.708258,
-            "averageBestBackHits": 0.342306,
-            "averageBestTotalHits": 1.050564
-          },
-          "duelWins": {
-            "joy": 1127,
-            "kane": 1059,
-            "tie": 563
-          },
-          "firstPredictionFingerprint": "0626d73d711ed26d03d03b024d474e1aacb03666ab9779d100030c01b64409d7",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 94,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.773008,
-            "averageBestBackHits": 0.336486,
-            "averageBestTotalHits": 1.109494
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.701346,
-            "averageBestBackHits": 0.345216,
-            "averageBestTotalHits": 1.046562
-          },
-          "duelWins": {
-            "joy": 1143,
-            "kane": 1067,
-            "tie": 539
-          },
-          "firstPredictionFingerprint": "96cd47c67b3a23757abba1566657945f0eb40fb6fcf6997ce1507f7438448cda",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 95,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.748272,
-            "averageBestBackHits": 0.338669,
-            "averageBestTotalHits": 1.086941
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.73554,
-            "averageBestBackHits": 0.321935,
-            "averageBestTotalHits": 1.057475
-          },
-          "duelWins": {
-            "joy": 1110,
-            "kane": 1070,
-            "tie": 569
-          },
-          "firstPredictionFingerprint": "8f5d2c8e801846217c95d3051e7a098e8819687ceea5858c2a65e0f1d0f3b4fd",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 96,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.787195,
-            "averageBestBackHits": 0.337941,
-            "averageBestTotalHits": 1.125136
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.728992,
-            "averageBestBackHits": 0.343034,
-            "averageBestTotalHits": 1.072026
-          },
-          "duelWins": {
-            "joy": 1149,
-            "kane": 1057,
-            "tie": 543
-          },
-          "firstPredictionFingerprint": "e4be127a68ec6cfbe011dc5adb92d1a09b8e2bfa8fee041675ec701ecf44fccc",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 97,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.746089,
-            "averageBestBackHits": 0.338669,
-            "averageBestTotalHits": 1.084758
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.703165,
-            "averageBestBackHits": 0.337941,
-            "averageBestTotalHits": 1.041106
-          },
-          "duelWins": {
-            "joy": 1103,
-            "kane": 1048,
-            "tie": 598
-          },
-          "firstPredictionFingerprint": "72482af07e7ba8f759b7bf321172ced8c00174d2f0f2dbec178c37aeecbffa30",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 98,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.773372,
-            "averageBestBackHits": 0.321208,
-            "averageBestTotalHits": 1.09458
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.718079,
-            "averageBestBackHits": 0.346672,
-            "averageBestTotalHits": 1.064751
-          },
-          "duelWins": {
-            "joy": 1120,
-            "kane": 1065,
-            "tie": 564
-          },
-          "firstPredictionFingerprint": "2706b0b692104418876827ea09865e5973402d25c0651c476070ae5fe208cf43",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 99,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.762459,
-            "averageBestBackHits": 0.324845,
-            "averageBestTotalHits": 1.087304
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.717352,
-            "averageBestBackHits": 0.332121,
-            "averageBestTotalHits": 1.049473
-          },
-          "duelWins": {
-            "joy": 1121,
-            "kane": 1056,
-            "tie": 572
-          },
-          "firstPredictionFingerprint": "64b591a5b4739d40a2db57784029ddcf03c79436eb4b5d5b840b2fc90f26eda5",
-          "fullReplayAuditRowsValidated": 2749
-        },
-        {
-          "simulationId": 100,
-          "drawsEvaluated": 2749,
-          "joy": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.755547,
-            "averageBestBackHits": 0.344853,
-            "averageBestTotalHits": 1.1004
-          },
-          "kane": {
-            "draws": 2749,
-            "averageBestFrontHits": 0.690797,
-            "averageBestBackHits": 0.338669,
-            "averageBestTotalHits": 1.029465
-          },
-          "duelWins": {
-            "joy": 1132,
-            "kane": 1053,
-            "tie": 564
-          },
-          "firstPredictionFingerprint": "7bf869e3bae033e42f6c47d6b67d924527c24fd6f621f2374fac2e628cfa8530",
           "fullReplayAuditRowsValidated": 2749
         }
       ],
