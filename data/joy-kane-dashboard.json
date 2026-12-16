@@ -1,13 +1,13 @@
 {
   "modelVersion": "v2.0-quantum-chronological",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-12-16T03:19:46.914256+00:00",
+  "generatedAt": "2026-12-16T03:29:02.077036+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
     "requiredCycleCount": 100,
-    "packageStatus": "invalid",
-    "batchId": null,
+    "packageStatus": "ready",
+    "batchId": "49708507484-1",
     "waitingForIssue": "26144",
     "lastScoredIssue": "26143",
     "publicationCutoff": "2026-12-16T21:00:00+08:00",
@@ -17,8 +17,45 @@
     "reason": "Waiting for the actual result before another prediction can be issued."
   },
   "trainedBatch": {
-    "status": "invalid",
-    "reason": "Waiting for a complete approved ensemble package matching the current archive."
+    "id": "49708507484-1",
+    "seed": "49708507484-1",
+    "status": "ready",
+    "cycleCount": 100,
+    "completedCycles": 100,
+    "selectedCycle": null,
+    "selectionPolicy": "all_100_bounded_probability_ensemble",
+    "reason": "Approved 100-checkpoint ensembles match the archive.",
+    "packageId": "f80fbb909fe02127c447944a6ef62b8f1360319520a1ff2abd474f8032af75dc",
+    "modelVersion": "v3.0-quantum-ensemble",
+    "engineVersion": "quantum-chronological-ensemble-v3",
+    "engineDigest": "f761bfad5f84f8b7756bc29fba0b4edcc79584055d71bce540b0b9e82d1b80bd",
+    "generatedAt": "2026-12-16T03:27:53.375377+00:00",
+    "archive": {
+      "sha256": "b7bc009ec923a3c301ccf5008b2a4e3493f7cb43f1c0b057bf88570ae8fbbbad",
+      "validDrawCount": 2961,
+      "lastIssue": "26143",
+      "lastDate": "2026-12-14"
+    },
+    "agents": {
+      "joy": {
+        "name": "joy",
+        "modelVersion": "v3.0-quantum-ensemble",
+        "modelFamily": "quantum-circuit-born-machine",
+        "backend": "classical_statevector",
+        "observations": 2961,
+        "checkpointCount": 100,
+        "baseEngineDigest": "9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23"
+      },
+      "kane": {
+        "name": "kane",
+        "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
+        "modelFamily": "split-step-quantum-walk",
+        "backend": "classical_statevector",
+        "observations": 2961,
+        "checkpointCount": 100,
+        "baseEngineDigest": "7f5b4624cfeeceba53de16a9a02f64b924807e528007faf680c66346e02f71a5"
+      }
+    }
   },
   "dataCoverage": {
     "latestIssue": "26143",
@@ -31,10 +68,10 @@
       "latestDate": "2026-12-14",
       "expectedNextIssue": "26144",
       "expectedNextDate": "2026-12-16",
-      "checkedAt": "2026-12-16T11:16:20+08:00",
+      "checkedAt": "2026-12-16T11:28:27+08:00",
       "addedDraws": 0,
       "sourceErrors": [
-        "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: <urlopen error timed out>"
+        "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
       ],
       "blockingReasons": [],
       "scheduleNote": "Regular Mon/Wed/Sat schedule; holidays may require verified review."
