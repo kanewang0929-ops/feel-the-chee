@@ -44,6 +44,7 @@ def approval(data):
                 "baseEngines": BASE_ENGINES, "comparisonDigest": protocol.digest(report),
                 "ensembleSourceDigest": _file_hash(Path(v3.__file__)),
                 "mixedSourceDigest": _file_hash(Path(mixed.__file__)),
+                "publicationSourceDigest": _file_hash(Path(__file__)),
                 "evaluationScope": "historical_only_no_prospective_superiority_claim"}
     if record != expected or report.get("experimentId") != mixed.EXPERIMENT or report.get("completedCycles") != 100:
         raise ValueError("Approved Phase 7 evidence or engine fingerprint mismatch.")
@@ -109,8 +110,9 @@ def package_status(path, draws, record):
         validate_package(package, draws, record)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
         return None, {"status": "invalid", "reason": str(error)}
-    return package, {"status": "ready", "reason": "Approved 100-checkpoint ensembles match the archive.",
-                     "packageId": protocol.digest(package), **package["batch"],
+    return package, {**package["batch"], "status": "ready",
+                     "reason": "Approved 100-checkpoint ensembles match the archive.",
+                     "packageId": protocol.digest(package),
                      "modelVersion": package["modelVersion"], "engineVersion": ENGINE_VERSION,
                      "engineDigest": package["engineDigest"], "generatedAt": package["generatedAt"],
                      "archive": package["archive"], "agents": {

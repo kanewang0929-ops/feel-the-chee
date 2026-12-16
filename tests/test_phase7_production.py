@@ -69,6 +69,8 @@ class ProductionPhase7Tests(unittest.TestCase):
                 write_json(d/"draws.json",{"draws":self.rows})
                 second = live.run_live(d,d/"package.json",now=test_clock(self.rows))
                 self.assertEqual(second["predictionGate"]["status"],"prediction_locked")
+                self.assertEqual(second["trainedBatch"]["status"], "ready")
+                self.assertEqual(second["predictionGate"]["packageStatus"], "ready")
                 self.assertEqual(second["summary"]["drawsEvaluated"],1)
                 self.assertTrue((d/live.LEDGER_NAME).read_bytes().startswith(old_prefix))
                 new = read_json(d/live.LOCK_NAME)

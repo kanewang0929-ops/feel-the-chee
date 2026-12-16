@@ -1,6 +1,6 @@
 # Phase 7 approved production rollout (2026-12-16)
 
-Explicit user approval is recorded in `data/phase7-production-approval.json`, bound to the all-100 review evidence and exact simulation/ensemble source fingerprints. The mixed historical comparison remains immutable as a review snapshot; it is not prospective evidence.
+Explicit user approval is recorded in `data/phase7-production-approval.json`, bound to the all-100 review evidence and exact simulation, ensemble and publication-wrapper source fingerprints. The mixed historical comparison remains immutable as a review snapshot; it is not prospective evidence.
 
 - Joy: `v3.0-quantum-ensemble`, using the current base Born family.
 - Kane: `v2.0-quantum-chronological+v3.0-quantum-ensemble`, using the original archived walk engine `7f5b4624`.
