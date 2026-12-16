@@ -1,0 +1,43 @@
+name: Phase 7 — isolated quantum research
+on:
+  pull_request:
+    paths:
+      - 'scripts/quantum_v3.py'
+      - 'scripts/phase7_mixed*.py'
+      - 'research_engines/**'
+      - 'tests/test_quantum_v3.py'
+      - 'tests/test_phase7*.js'
+      - 'tests/test_phase7_mixed.py'
+      - 'phase7.html'
+      - 'assets/phase7*'
+      - '.github/workflows/phase7-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.js
+      - name: Replay exact production seed with mixed candidate
+        run: |
+          python -m scripts.phase7_mixed --archive data/draws.json \
+            --baseline data/quantum-v3-report.json --evaluation data/joy-kane-live-evaluation.json \
+            --output-dir phase7-artifacts --workers 2
+          python -m scripts.phase7_mixed_memory --previous data/quantum-v3-mixed-fixed-memory.json \
+            --mixed phase7-artifacts/mixed-comparison.json --output phase7-artifacts/mixed-memory.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phase7-mixed-research-evidence
+          path: phase7-artifacts/
+          retention-days: 30

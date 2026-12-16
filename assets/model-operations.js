@@ -86,8 +86,8 @@
     $("kaneTrainingCard").innerHTML=agentCard(agents.kane,active);
     $("batchPackageStatus").textContent=String(batch.status||"missing").toUpperCase();
     $("batchPackageSummary").innerHTML=row("Batch ID",batch.id||"—")+row("Package ID",batch.packageId||"—")+
-      row("Completed cycles",batchReady?count(batch.completedCycles):"—")+row("Selected cycle",batchReady?count(batch.selectedCycle):"—")+
-      row("Selection rule",batchReady?"Fixed final cycle; no best-score selection":"—")+
+      row("Completed cycles",batchReady?count(batch.completedCycles):"—")+row("Selected cycle",batchReady?(batch.selectionPolicy==="all_100_bounded_probability_ensemble"?"100 / 100":count(batch.selectedCycle)):"—")+
+      row("Selection rule",batchReady?(batch.selectionPolicy==="all_100_bounded_probability_ensemble"?"全部100个检查点自适应集成，不挑选种子":"Fixed final cycle; no best-score selection"):"—")+
       row("Archive through",(batch.archive||{}).lastDate||"—")+row("开奖同步状态",({current:"已更新",overdue:"结果逾期",blocked:"已阻止"})[((dashboard.dataCoverage||{}).syncHealth||{}).status]||"未记录")+
       (batchReady?row("Joy batch model",family(batchAgents.joy||{}))+row("Kane batch model",family(batchAgents.kane||{})):row("Package status",batch.reason||"Awaiting a complete qualifying batch"));
     $("deployVersion").textContent=active?(dashboard.modelVersion||state.modelVersion||"Not recorded"):"No current ticket";
@@ -96,7 +96,7 @@
     $("deployLockDate").textContent=active?"Target draw "+lock.date+" · locked "+date(lock.lockedAt):"Next ticket has not been issued";
     $("deploymentUpdated").textContent="Publication updated "+date(state.generatedAt||dashboard.generatedAt);
     $("candidateStatus").textContent=String(batch.status||"missing").toUpperCase();
-    $("candidateDetail").textContent=batchReady?"Batch "+batch.id+" · cycle "+batch.selectedCycle:"No eligible complete batch";
+    $("candidateDetail").textContent=batchReady?"Batch "+batch.id+" · "+(batch.selectionPolicy==="all_100_bounded_probability_ensemble"?"100/100 检查点":"cycle "+batch.selectedCycle):"No eligible complete batch";
     var labels={awaiting_result:"Awaiting actual draw",awaiting_batch:"Awaiting 100-cycle batch",prediction_locked:"Next prediction locked",blocked:"Publication blocked",legacy_snapshot:"Legacy sealed snapshot"};
     $("gateStatus").textContent=labels[status]||"Unknown publication state";
     $("gateDetail").textContent=gate.reason||"Existing sealed tickets retain their original model provenance.";
@@ -227,6 +227,16 @@
     if(!control||control.schemaVersion!==1||control.automaticPromotion!==false||!control.trial||!control.selectedVersions){
       $("releaseReviewStatus").textContent="UNAVAILABLE";
       $("releaseReviewMeta").textContent="No verified release-control record published.";
+      return;
+    }
+    var phase7=dashboard.phase7Release;
+    if(phase7&&phase7.status==="approved"){
+      $("releaseReviewStatus").textContent="已人工批准";
+      $("releaseReviewMeta").textContent="阶段7 · 两个家族各100个检查点 · 下次符合条件的封存生效；原封存不变。";
+      $("releaseReviewCards").innerHTML=["joy","kane"].map(function(n){
+        return "<div class='panel'><h3>"+esc(n.toUpperCase())+"</h3>"+row("下一次封存获准使用的版本",phase7.versions[n])+row("基础引擎",phase7.baseEngines[n].slice(0,8))+row("完整历史回放轮数","100 / 100")+"</div>";
+      }).join("");
+      $("releaseReviewHistory").innerHTML=row("自动晋级","已禁用")+row("批准日期",phase7.approvalDate)+row("实验范围","仅历史回放；独立真实开奖继续验证")+"<a href='./phase7.html'>查看阶段7比较与解释</a>";
       return;
     }
     $("releaseReviewStatus").textContent=String(control.status||"unknown").replace(/_/g," ").toUpperCase();

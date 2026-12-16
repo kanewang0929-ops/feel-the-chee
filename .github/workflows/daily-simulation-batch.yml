@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths:
       - "scripts/run_simulation_batch.py"
+      - "scripts/phase7_production.py"
+      - "scripts/phase7_mixed.py"
+      - "scripts/quantum_v3.py"
+      - "data/phase7-production-approval.json"
       - "scripts/quantum_models.py"
       - "scripts/experiment_control.py"
       - "scripts/quantum_protocol.py"
@@ -78,7 +82,11 @@ jobs:
         env:
           DUEL_BATCH_SEED: "${{ github.run_id }}-${{ github.run_attempt }}"
         run: |
-          SIMULATION_SOURCE_COMMIT="$(git rev-parse HEAD)" python scripts/run_simulation_batch.py --count 100 --batch-seed "$DUEL_BATCH_SEED" --output-dir simulation-artifacts
+          git fetch origin simulation-data
+          if git cat-file -e origin/simulation-data:data/phase7-production-memory.json 2>/dev/null; then
+            git show origin/simulation-data:data/phase7-production-memory.json > /tmp/phase7-production-memory.json
+          fi
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 SIMULATION_SOURCE_COMMIT="$(git rev-parse HEAD)" python -m scripts.phase7_production --workers 2 --batch-seed "$DUEL_BATCH_SEED" --memory /tmp/phase7-production-memory.json --output-dir simulation-artifacts
       - name: Read previous dashboard history
         if: always() && steps.checkout.outcome == 'success'
         shell: bash
@@ -113,13 +121,15 @@ jobs:
           cp /tmp/simulation-dashboard-history-next.json /tmp/simulation-data/data/simulation-dashboard-history.json
           if test "$BATCH_OUTCOME" = success; then
             test -f simulation-artifacts/joy-kane-batch-models.json
+            test -f simulation-artifacts/phase7-production-memory.json
+            cp simulation-artifacts/phase7-production-memory.json /tmp/simulation-data/data/phase7-production-memory.json
             cp simulation-artifacts/joy-kane-batch-models.json /tmp/simulation-data/data/joy-kane-batch-models.json
           fi
           cd /tmp/simulation-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/simulation-dashboard-history.json
-          if test "$BATCH_OUTCOME" = success; then git add data/joy-kane-batch-models.json; fi
+          if test "$BATCH_OUTCOME" = success; then git add data/joy-kane-batch-models.json data/phase7-production-memory.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish completed quantum cycles and batch evidence $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
           git pull --rebase origin simulation-data

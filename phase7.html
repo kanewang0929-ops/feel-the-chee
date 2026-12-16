@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quantum V3.0 的100轮历史模拟研究，包含已批准的生产配置与原始历史评审证据。">
+<title>Quantum V3.0 · 阶段7研究评审</title>
+<link rel="stylesheet" href="./assets/phase7.css">
+<script src="./assets/phase7.js" defer></script>
+<script src="./assets/phase7-mixed.js" defer></script>
+<script src="./assets/phase7-approval.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header><a href="https://feel-the-chee.onrender.com/simulation.html">← 返回现役模型运行中心</a><span class="brand">FEEL THE CHEE</span></header>
+  <section class="hero">
+    <div><p class="eyebrow">阶段7 · Quantum V3.0</p><h1>混合模型 · 获准发布</h1><p>Joy 和 Kane 均采用全部100个检查点的自适应集成；Kane 保留已核验的历史引擎 7f5b4624。两者遵循相同的100轮逐期学习机制，现有封存号码与累计真实成绩保持不变；新配置仅用于下一次符合条件的封存。</p></div>
+    <div class="badge" id="approval">已批准 · 等待符合条件的封存</div>
+  </section>
+  <section class="metrics" aria-label="研究范围">
+    <article><p>完成回放</p><strong id="cycles">—</strong><small>所有100轮均必须完成</small></article>
+    <article><p>每轮训练期数</p><strong id="draws">—</strong><small id="archive">等待研究数据</small></article>
+    <article><p>核验评分期数</p><strong id="scored">—</strong><small>前200期仅预热，不计分</small></article>
+    <article><p>原始实验记忆</p><strong id="memory">—</strong><small>哈希链保留各批次证据</small></article>
+  </section>
+  <p id="releaseLive" role="status" aria-live="polite">正在核验批准配置及正式封存状态…</p>
+  <p id="status" role="status" aria-live="polite">正在核验研究报告…</p>
+  <section class="panel mixed" aria-labelledby="mixedHeading">
+    <p class="eyebrow">已获准的模型组合</p><h2 id="mixedHeading">Joy V3.0 × Kane V2.0 原引擎 + 100轮集成</h2>
+    <p id="mixedStatus" role="status" aria-live="polite">正在读取混合模型比较证据…</p>
+    <div class="families">
+      <article class="route-card"><p class="eyebrow">JOY · V3.0</p><h3>V3.0 自适应量子集成</h3><p>100个检查点，各自按历史顺序学习；使用有上下限的自适应权重融合概率。</p><div id="mixedJoy" class="route-result">—</div></article>
+      <article class="route-card kane"><p class="eyebrow">KANE · V2.0 + V3.0</p><h3>V2.0 原引擎 + 自适应集成</h3><p><code>7f5b4624</code> 历史引擎源代码已冻结；全部100个检查点参与 V3.0 集成权重计算，保留原分步量子游走家族。</p><div id="mixedKane" class="route-result">—</div></article>
+    </div>
+    <p id="mixedMemory" class="metric-foot">等待核验追加实验记忆…</p>
+    <h3 class="subheading">已批准组合对原生产算法 · 同期历史回放</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="混合模型与现役对比"><table><thead><tr><th>模型</th><th>方法</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>对现役命中差值</th><th>对现役 NLL 差值</th></tr></thead><tbody id="mixedComparison"></tbody></table></div>
+    <details><summary>Kane 的原引擎与100轮集成有何区别？</summary><p>7f5b4624 是曾用于真实封存预测的完整引擎指纹前缀。档案中的源代码重新计算后与完整指纹一致；V2.0 的单周期训练及采样公式和现役基础算法相同。在同一批100轮、相同随机种子和数据库上，Kane 使用全部100轮的概率分布及相同的受控自适应权重，不根据历史命中选择种子。V2.0 是基础引擎版本，V3.0 是集成层版本。旧引擎近期两期成绩较高并不构成稳定优势证据。</p></details>
+    <h3 class="subheading">Kane · 已封存真实开奖的版本对比（与回放分开）</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Kane真实开奖版本对比"><table><thead><tr><th>版本指纹</th><th>已评分期数</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>期次</th></tr></thead><tbody id="mixedCohorts"></tbody></table></div>
+    <p class="warning">真实样本非常少，而且版本覆盖不同期次。此处仅展示原始累计账本，不是配对验证或升级依据。本次配置已获明确人工批准；历史研究不构成未来表现证明。</p>
+    <div class="links"><a href="./data/quantum-v3-mixed-comparison.json">混合模型比较 JSON</a><a href="./data/quantum-v3-mixed-memory.json">实验记忆（追加）JSON</a></div>
+  </section>
+  <section class="panel">
+    <h2>阶段7原始集成实验 · 历史逐期对比</h2><p>所有方法在相同开奖期次、相同评分规则下比较。V2 使用升级前生产算法与固定第100轮；V3 使用全部100轮的概率分布。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="历史对比表"><table><thead><tr><th>模型</th><th>方法</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>与随机期望差值</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    <details><summary>平均命中与 NLL 的含义</summary><p>每期仅一组号码，得分为前区和后区命中数之和，最高7分。公平独立随机选号期望为1.047619。NLL 是实际无序组合概率的负自然对数，越低表示历史概率分布给实际结果的概率越高；公平均匀概率的 NLL 为16.880102。实际抽取随机参考的命中会围绕期望波动。</p></details>
+    <details><summary>固定权重与自适应权重的差异</summary><p>固定集成对100个检查点各分配1%。自适应集成保留50%均匀权重，剩下50%依据此前期次的平均 NLL 分配；单个检查点权重至少0.5%，损失调整范围受到限制。当期开奖结果只能影响下一期。</p></details>
+  </section>
+  <section class="panel">
+    <h2>获准组合 · 检查点权重分布</h2><p>每条柱代表一个独立回放检查点。Joy 与 Kane 均采用同样的受控自适应机制，各自独立使用全部100个检查点；不选择最高历史得分轮次。</p>
+    <div class="families">
+      <article><h3>Joy · 量子电路玻恩模型</h3><p id="joyWeights">—</p><div id="joyBars" class="bars" aria-label="Joy 100个检查点权重"></div></article>
+      <article><h3>Kane · 分步量子游走模型</h3><p id="kaneWeights">—</p><div id="kaneBars" class="bars kane" aria-label="Kane 100个检查点权重"></div></article>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>生产保护与评审边界</h2>
+    <dl class="verification"><div><dt>现役封存预测</dt><dd id="sealed">—</dd></div><div><dt>真实开奖累计成绩（原有账本快照）</dt><dd id="history">—</dd></div><div><dt>晋级状态</dt><dd id="approvalStatus">已批准 · 不自动晋级</dd></div></dl>
+    <p>原始研究报告属于未批准晋级的历史快照。此次获得人工批准后，下一次正式预测需要与最新开奖数据库完全匹配的100轮模型包；不会修改任何已封存预测，也不会重置累计成绩。真实开奖将继续按原始版本分别评分。</p>
+    <p class="warning">历史回放不是独立的未来验证；量子模型由经典计算机模拟。公平独立的彩票开奖不能保证预测准确或获利。</p>
+    <div class="links"><a href="./data/quantum-v3-report.json">研究报告 JSON</a><a href="./data/quantum-v3-experiment-memory.json">实验记忆 JSON</a></div>
+  </section>
+</main>
+</body>
+</html>

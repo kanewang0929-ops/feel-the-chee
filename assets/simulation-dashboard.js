@@ -20,8 +20,9 @@
   var esc = function (value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]; }); };
   var metric = function (batch, agent, key) { return batch && batch[agent] && batch[agent][key] ? batch[agent][key].mean : null; };
   var batchDate = function (batch) { return batch.startedAt || batch.finishedAt || ""; };
-  var currentEngine = function (batch) { return batch && batch.engineVersion === CURRENT_ENGINE; };
-  var engineLabel = function (batch) { return currentEngine(batch) ? "Quantum v2" : !batch.engineVersion || /v1$/.test(batch.engineVersion) ? "Legacy adaptive" : "Legacy / other: " + String(batch.modelVersion || batch.engineVersion); };
+  var ensembleEngine = function(batch){return batch&&batch.engineVersion==="quantum-chronological-ensemble-v3";};
+  var currentEngine = function (batch) { return batch && (batch.engineVersion === CURRENT_ENGINE||ensembleEngine(batch)); };
+  var engineLabel = function (batch) { return ensembleEngine(batch)?"Joy V3.0 / Kane V2.0 + V3.0 全100轮":currentEngine(batch) ? "Quantum v2" : !batch.engineVersion || /v1$/.test(batch.engineVersion) ? "Legacy adaptive" : "Legacy / other: " + String(batch.modelVersion || batch.engineVersion); };
   function archiveStatus(date, status) {
     var node = $("batchArchiveDate");
     if (node) { node.textContent = date || status; node.dataset.archiveDate = date || ""; node.dataset.state = status; }
@@ -55,6 +56,14 @@
   function renderAgents(batch) {
     if (!batch || batch.status !== "completed" || !batch.joy || !batch.kane) { $("agentScores").innerHTML = "<div class='empty-state'>No completed batch averages are available yet.</div>"; return; }
     if (!currentEngine(batch)) { $("agentScores").innerHTML = "<div class='empty-state'>The latest published batch uses " + esc(engineLabel(batch)) + ". Its historical scores remain in the table below. Quantum v2 results have not been published for this batch.</div>"; return; }
+    if(ensembleEngine(batch)){
+      var evidence=batch.ensembleComparison;
+      if(!evidence||evidence.completedCycles!==100){$("agentScores").textContent="未读取到完整100轮集成比较证据";return;}
+      $("agentScores").innerHTML=["joy","kane"].map(function(n){
+        var a=evidence.agents[n].ensemble;
+        return "<div class='agent-score'><div class='agent-score-head'><span class='agent-name'>"+n.toUpperCase()+" · 全100轮</span><strong class='agent-score-number'>"+fmt(a.meanHits,4)+"</strong></div><p>历史平均命中 · NLL "+fmt(a.meanNll,6)+"</p><p>公平随机期望 "+fmt(evidence.fairReference.meanHits,6)+" · NLL "+fmt(evidence.fairReference.meanNll,6)+"</p><p>历史回放，不是未来准确率。</p></div>";
+      }).join("");return;
+    }
     function card(name, agent, colorClass) {
       var total = metric(batch, agent, "averageBestTotalHits"), front = metric(batch, agent, "averageBestFrontHits"), back = metric(batch, agent, "averageBestBackHits");
       if (total == null || total === "" || !Number.isFinite(Number(total))) return "<div class='agent-score'><div class='agent-name'>" + name + "</div><p class='caveat'>Score was not recorded for this batch.</p></div>";
@@ -68,7 +77,8 @@
     $("agentScores").innerHTML = card("JOY", "joy", "joy-fill") + card("KANE", "kane", "kane-fill");
   }
   function renderChart(batches) {
-    var rows = (batches || []).filter(function (b) { return currentEngine(b) && b.status === "completed" && ["joy", "kane"].every(function (agent) { var value = metric(b, agent, "averageBestTotalHits"); return value != null && value !== "" && Number.isFinite(Number(value)); }); }).slice(0, 12).reverse();
+    var wanted=(batches||[]).some(function(b){return ensembleEngine(b)&&b.status==="completed";})?"quantum-chronological-ensemble-v3":CURRENT_ENGINE;
+    var rows = (batches || []).filter(function (b) { return b.engineVersion===wanted && b.status === "completed" && ["joy", "kane"].every(function (agent) { var value = metric(b, agent, "averageBestTotalHits"); return value != null && value !== "" && Number.isFinite(Number(value)); }); }).slice(0, 12).reverse();
     if (!rows.length) { $("historyChart").innerHTML = "<div class='empty-state'>Quantum v2 scores will appear after a complete 100-cycle batch is published. Legacy results remain in the table.</div>"; return; }
     var values = [];
     rows.forEach(function (b) { values.push(metric(b, "joy", "averageBestTotalHits")); values.push(metric(b, "kane", "averageBestTotalHits")); });
@@ -100,7 +110,7 @@
         "<td>" + esc(fmtInt(b.simulationCount)) + "</td><td>" + esc(fmt(metric(b, "joy", "averageBestTotalHits"), 4)) + "</td><td>" + esc(fmt(metric(b, "kane", "averageBestTotalHits"), 4)) + "</td><td>" + esc(fmtDuration(b.durationSeconds)) + "</td>" +
         "<td>" + (b.workflowRunUrl ? "<a class='run-link' href='" + esc(b.workflowRunUrl) + "' target='_blank' rel='noopener'>Logs ↗</a>" : "") + "</td></tr>";
     }).join("");
-    $("historyMeta").textContent = "Showing " + rows.length + " recent batches with their engine labels. The chart includes Quantum v2 only; legacy scores do not evaluate the new models.";
+    $("historyMeta").textContent = "Showing " + rows.length + " recent batches with their engine labels. 图表只显示最新引擎家族的单轮历史分数均值；旧版和阶段7不混合。阶段7实际集成结果在上方独立显示。";
   }
 
   function renderCycleHistory(batches) {
@@ -112,7 +122,7 @@
       $("cycleHistoryMeta").textContent=engineLabel(batch)+" · "+fmtDate(batchDate(batch))+" · "+batch.batchId+" · archive through "+((batch.dateRange||{}).latest||"not recorded");
       $("cycleHistoryRows").innerHTML=rows.map(function(s){
         function scores(a){return ["averageBestFrontHits","averageBestBackHits","averageBestTotalHits"].map(function(key){return "<td>"+esc(fmt((s[a]||{})[key],4))+"</td>";}).join("");}
-        var chosen=currentEngine(batch)&&Number(s.simulationId)===Number(batch.selectedCycle);
+        var chosen=ensembleEngine(batch)||(currentEngine(batch)&&Number(s.simulationId)===Number(batch.selectedCycle));
         return "<tr><td>"+esc("#"+String(s.simulationId).padStart(3,"0")+(chosen?" · checkpoint":""))+"</td>"+scores("joy")+scores("kane")+"<td>"+esc(fmtInt(s.drawsEvaluated))+"</td></tr>";
       }).join("");
     }
