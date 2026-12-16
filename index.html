@@ -10,6 +10,7 @@
 <meta name="description" content="Joy 与 Kane 的逐期预测、封存状态、历史开奖与模型实验记录。">
 <link rel="stylesheet" href="./assets/style.css?v=20261126-review1">
 <link rel="stylesheet" href="./assets/ui-help-zh.css?v=20261201-1">
+<link rel="stylesheet" href="./assets/generator.css?v=20261216-1">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -28,6 +29,7 @@
   <nav class="tabs" aria-label="主要导航">
     <div class="page-tabs" role="tablist" aria-label="实验室页面">
       <button id="tab-prediction" class="tab active" role="tab" aria-selected="true" aria-controls="prediction" data-page="prediction">预测中心</button>
+      <button id="tab-generator" class="tab" role="tab" aria-selected="false" aria-controls="generator" tabindex="-1" data-page="generator">排除选号</button>
       <button id="tab-admin" class="tab" role="tab" aria-selected="false" aria-controls="admin" tabindex="-1" data-page="admin">历史开奖</button>
     </div>
     <a class="tab ops-link" href="./simulation.html">模型运行中心 <span aria-hidden="true">↗</span></a>
@@ -70,7 +72,51 @@
         </div>
 
       </div>
-      <p class="prediction-note">仅发布 Joy 与 Kane 的封存预测。量子模型在普通计算机上模拟；历史命中表现不代表下一期中奖概率。<a href="./simulation.html">查看评估方法与运行记录 →</a></p>
+      <p class="prediction-note">正式预测仅发布 Joy 与 Kane 的封存号码；排除选号是独立的随机工具。量子模型在普通计算机上模拟；历史命中表现不代表下一期中奖概率。<a href="./simulation.html">查看评估方法与运行记录 →</a></p>
+    </section>
+
+    <section id="generator" class="page" role="tabpanel" aria-labelledby="tab-generator" hidden>
+      <div class="card generator-card">
+        <div class="section-head generator-head">
+          <div>
+            <h2>排除选号生成器</h2>
+            <div class="muted">点击不想要的号码将其排除。系统同时排除 Joy 与 Kane 当前同一期封存预测中的号码，再从剩余号码中随机抽取前区 5 个、后区 2 个。</div>
+          </div>
+          <button id="generatorRefresh" class="btn secondary" type="button">刷新封存号码</button>
+        </div>
+        <div id="generatorSourceStatus" class="generator-source-status" role="status" aria-live="polite">正在读取当前封存预测…</div>
+        <div id="generatorSources" class="generator-sources" aria-label="自动排除来源"></div>
+        <div class="generator-legend" aria-label="号码状态">
+          <span><i class="generator-key available"></i>可用</span>
+          <span><i class="generator-key manual"></i>手动排除</span>
+          <span><i class="generator-key automatic"></i>自动排除（J = Joy、K = Kane）</span>
+        </div>
+        <div class="generator-areas">
+          <fieldset class="generator-area">
+            <legend>前区 <span>01–35 · 抽取 5 个</span></legend>
+            <div id="generatorFront" class="generator-grid front" aria-label="前区排除号码"></div>
+            <p id="generatorFrontCount" class="generator-pool-count"></p>
+          </fieldset>
+          <fieldset class="generator-area">
+            <legend>后区 <span>01–12 · 抽取 2 个</span></legend>
+            <div id="generatorBack" class="generator-grid back" aria-label="后区排除号码"></div>
+            <p id="generatorBackCount" class="generator-pool-count"></p>
+          </fieldset>
+        </div>
+        <div class="generator-actions">
+          <button id="generatorReset" class="btn secondary" type="button">清除手动排除</button>
+          <button id="generatorSubmit" class="btn generator-generate" type="button" disabled>随机生成一组</button>
+        </div>
+        <p id="generatorEligibility" class="generator-eligibility" aria-live="polite"></p>
+        <div class="generator-output forecast">
+          <div class="generator-result-head"><h3>生成结果</h3><span class="score">独立随机选号</span></div>
+          <div id="generatorResult" role="status" aria-live="polite">请选择需要排除的号码，再点击生成。</div>
+        </div>
+        <details class="generator-hint"><summary>排除规则与概率说明</summary>
+          <p>前区和后区分别计算。同一个号码被多方排除时只计一次；自动排除不可手动取消。清除手动排除不会恢复 Joy 或 Kane 的号码。每次生成前重新核验封存预测；两组预测缺失、失效或剩余号码不足时不会生成。</p>
+          <p>此工具不修改正式预测、实验模型、训练数据或累计得分。排除号码仅限制抽样范围，不会改变任何合法组合在公平独立开奖中的中奖概率。手动选择仅在当前页面会话内保留。</p>
+        </details>
+      </div>
     </section>
 
     <section id="admin" class="page" role="tabpanel" aria-labelledby="tab-admin" hidden>
@@ -130,6 +176,7 @@
 
 <script src="./assets/app.js?v=20261126-quantum-v2"></script>
 <script src="./assets/joy-kane.js?v=20261126-quantum-v2"></script>
+<script src="./assets/generator.js?v=20261216-1"></script>
 <script src="./assets/ui-help-zh.js?v=20261201-1"></script>
 </body>
 </html>
