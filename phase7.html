@@ -13,7 +13,7 @@
 <main class="shell">
   <header><a href="https://feel-the-chee.onrender.com/simulation.html">← 返回现役模型运行中心</a><span class="brand">FEEL THE CHEE</span></header>
   <section class="hero">
-    <div><p class="eyebrow">阶段7 · Quantum V3.0</p><h1>混合模型 · 晋级前评审</h1><p>Joy 升级至 V3.0 自适应集成；Kane 恢复至已核验历史引擎 7f5b4624。两者遵循相同的100轮逐期学习机制，现役生产模型及封存号码保持不变。</p></div>
+    <div><p class="eyebrow">阶段7 · Quantum V3.0</p><h1>混合模型 · 晋级前评审</h1><p>Joy 和 Kane 均采用全部100个检查点的自适应集成；Kane 保留已核验的历史引擎 7f5b4624。两者遵循相同的100轮逐期学习机制，现役生产模型及封存号码保持不变。</p></div>
     <div class="badge" id="approval">研究专用 · 未批准晋级</div>
   </section>
   <section class="metrics" aria-label="研究范围">
@@ -24,16 +24,16 @@
   </section>
   <p id="status" role="status" aria-live="polite">正在核验研究报告…</p>
   <section class="panel mixed" aria-labelledby="mixedHeading">
-    <p class="eyebrow">本次拟采用的模型组合</p><h2 id="mixedHeading">Joy V3.0 × Kane V2.0</h2>
+    <p class="eyebrow">本次拟采用的模型组合</p><h2 id="mixedHeading">Joy V3.0 × Kane V2.0 原引擎 + 100轮集成</h2>
     <p id="mixedStatus" role="status" aria-live="polite">正在读取混合模型比较证据…</p>
     <div class="families">
       <article class="route-card"><p class="eyebrow">JOY · 拟升级</p><h3>V3.0 自适应量子集成</h3><p>100个检查点，各自按历史顺序学习；使用有上下限的自适应权重融合概率。</p><div id="mixedJoy" class="route-result">—</div></article>
-      <article class="route-card kane"><p class="eyebrow">KANE · 拟恢复</p><h3>V2.0 量子逐期模型</h3><p><code>7f5b4624</code> 历史引擎源代码已冻结；每轮采用相同的逐期学习机制，固定使用第100轮，不使用集成替代。</p><div id="mixedKane" class="route-result">—</div></article>
+      <article class="route-card kane"><p class="eyebrow">KANE · 拟集成</p><h3>V2.0 原引擎 + 自适应集成</h3><p><code>7f5b4624</code> 历史引擎源代码已冻结；全部100个检查点参与 V3.0 集成权重计算，保留原分步量子游走家族。</p><div id="mixedKane" class="route-result">—</div></article>
     </div>
     <p id="mixedMemory" class="metric-foot">等待核验追加实验记忆…</p>
     <h3 class="subheading">本次候选对现役算法 · 同期历史回放</h3>
     <div class="scroll" role="region" tabindex="0" aria-label="混合模型与现役对比"><table><thead><tr><th>模型</th><th>方法</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>对现役命中差值</th><th>对现役 NLL 差值</th></tr></thead><tbody id="mixedComparison"></tbody></table></div>
-    <details><summary>为何 Kane 恢复旧引擎而不是自动选最优轮次？</summary><p>7f5b4624 是曾用于真实封存预测的完整引擎指纹前缀。档案中的源代码重新计算后与完整指纹一致；V2.0 的单周期训练及采样公式和现役基础算法相同。在同一批100轮、相同随机种子和数据库上，Kane 预先固定第100轮，不根据历史命中选择种子。旧引擎近期两期成绩较高并不构成稳定优势证据。</p></details>
+    <details><summary>Kane 的原引擎与100轮集成有何区别？</summary><p>7f5b4624 是曾用于真实封存预测的完整引擎指纹前缀。档案中的源代码重新计算后与完整指纹一致；V2.0 的单周期训练及采样公式和现役基础算法相同。在同一批100轮、相同随机种子和数据库上，Kane 使用全部100轮的概率分布及相同的受控自适应权重，不根据历史命中选择种子。V2.0 是基础引擎版本，V3.0 是集成层版本。旧引擎近期两期成绩较高并不构成稳定优势证据。</p></details>
     <h3 class="subheading">Kane · 已封存真实开奖的版本对比（与回放分开）</h3>
     <div class="scroll" role="region" tabindex="0" aria-label="Kane真实开奖版本对比"><table><thead><tr><th>版本指纹</th><th>已评分期数</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>期次</th></tr></thead><tbody id="mixedCohorts"></tbody></table></div>
     <p class="warning">真实样本非常少，而且版本覆盖不同期次。此处仅展示原始累计账本，不是配对验证或升级依据。当前组合仅供评审，未经明确批准不切换正式预测。</p>
@@ -46,7 +46,7 @@
     <details><summary>固定权重与自适应权重的差异</summary><p>固定集成对100个检查点各分配1%。自适应集成保留50%均匀权重，剩下50%依据此前期次的平均 NLL 分配；单个检查点权重至少0.5%，损失调整范围受到限制。当期开奖结果只能影响下一期。</p></details>
   </section>
   <section class="panel">
-    <h2>原始集成实验 · 检查点权重分布</h2><p>每条柱代表一个独立回放检查点。Joy 的拟采用结构是自适应集成；Kane 的下图仅用于原实验比较，拟采用 V2.0 实际固定第100轮。</p>
+    <h2>拟采用组合 · 检查点权重分布</h2><p>每条柱代表一个独立回放检查点。Joy 与 Kane 均采用同样的受控自适应机制，各自独立使用全部100个检查点；不选择最高历史得分轮次。</p>
     <div class="families">
       <article><h3>Joy · 量子电路玻恩模型</h3><p id="joyWeights">—</p><div id="joyBars" class="bars" aria-label="Joy 100个检查点权重"></div></article>
       <article><h3>Kane · 分步量子游走模型</h3><p id="kaneWeights">—</p><div id="kaneBars" class="bars kane" aria-label="Kane 100个检查点权重"></div></article>

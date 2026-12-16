@@ -2,8 +2,8 @@
 
 The archived original source is fingerprinted before any training. 100 full
 independent chronological cycles use the same batch seed, production ticket
-stream, and bounded SPSA mechanics for both model families. Joy ensembles
-all 100; Kane preserves V2's fixed final cycle. Not a live publication module.
+stream, and bounded SPSA mechanics for both model families. Both agents ensemble
+all 100; Kane retains its archived V2 base engine. Not a live publication module.
 """
 from __future__ import annotations
 
@@ -23,7 +23,8 @@ from research_engines.legacy_7f5b4624.scripts import quantum_protocol as legacy_
 
 LEGACY_ENGINE = "7f5b4624cfeeceba53de16a9a02f64b924807e528007faf680c66346e02f71a5"
 LEGACY_COMMIT = "685060667710738db217a09b7b89c6b4b7923f75"
-ROUTES = {"joy": "ensemble", "kane": "production"}
+ROUTES = {"joy": "ensemble", "kane": "ensemble"}
+EXPERIMENT = "phase7-mixed-all100"
 FAMILIES = {"joy": current, "kane": legacy}
 
 
@@ -71,57 +72,59 @@ def _worker(args):
     return mixed_cycle(*args)
 
 
-def build_candidate(research, report):
-    """Research state package; only these routes define the proposed pair."""
-    if len(research.checkpoints) != 100 or report["completedCycles"] != 100:
+def build_candidate(checkpoints, report):
+    """Research state package, with distinct 100-checkpoint ensembles."""
+    if len(checkpoints) != 100 or report["completedCycles"] != 100:
         raise ValueError("Require all 100 cycles")
-    return {
-        "schemaVersion": 1, "status": "review_only", "automaticPromotion": False,
-        "archive": report["archive"], "batchId": report["batchId"],
-        "engineDigest": report["productionEngineDigest"],
-        "agents": {
-            "joy": {"version": v3.VERSION, "family": current.MODEL_FAMILIES["joy"],
-                    "route": ROUTES["joy"], "weights": report["final"]["joy"]["weights"],
-                    "states": [cp["agents"]["joy"] for cp in research.checkpoints],
-                    "stateHashes": report["final"]["joy"]["checkpointHashes"]},
-            "kane": {"version": legacy.MODEL_VERSION, "family": legacy.MODEL_FAMILIES["kane"],
-                     "route": ROUTES["kane"], "engineDigest": LEGACY_ENGINE,
-                     "sourceCommit": LEGACY_COMMIT, "selectedCycle": 100,
-                     "state": research.checkpoints[-1]["agents"]["kane"],
-                     "stateHash": research.checkpoints[-1]["modelHashes"]["kane"]},
-        },
-    }
+    agents = {}
+    for name in protocol.AGENTS:
+        model = FAMILIES[name]
+        agents[name] = {
+            "version": v3.VERSION if name == "joy" else legacy.MODEL_VERSION,
+            "ensembleVersion": v3.VERSION, "baseVersion": model.MODEL_VERSION,
+            "family": model.MODEL_FAMILIES[name], "route": ROUTES[name],
+            "checkpointCount": 100, "weights": report["final"][name]["weights"],
+            "states": [cp["agents"][name] for cp in checkpoints],
+            "stateHashes": report["final"][name]["checkpointHashes"],
+            "engineDigest": LEGACY_ENGINE if name == "kane" else report["productionEngineDigest"],
+        }
+    agents["kane"]["sourceCommit"] = LEGACY_COMMIT
+    return {"schemaVersion": 2, "status": "review_only", "automaticPromotion": False,
+            "archive": report["archive"], "batchId": report["batchId"],
+            "engineDigest": report["productionEngineDigest"], "agents": agents}
 
 
 def candidate_probabilities(package):
-    """Validated inference route for offline research only, with no live writes."""
+    """Both families use all 100 validated states; never touch live records."""
     verify_engines()
-    if (package["status"] != "review_only" or package["automaticPromotion"] is not False
+    if (package.get("schemaVersion") != 2 or package["status"] != "review_only"
+            or package["automaticPromotion"] is not False
             or package["engineDigest"] != protocol.engine_digest()
             or set(package["agents"]) != set(protocol.AGENTS)):
         raise ValueError("Invalid mixed research package")
-    j, k = (package["agents"][n] for n in protocol.AGENTS)
     expected = package["archive"]["validDrawCount"]
-    if (j["version"] != v3.VERSION or j["family"] != current.MODEL_FAMILIES["joy"] or j["route"] != "ensemble"
-            or k["version"] != legacy.MODEL_VERSION or k["family"] != legacy.MODEL_FAMILIES["kane"]
-            or k["route"] != "production" or k["selectedCycle"] != 100
-            or k["engineDigest"] != LEGACY_ENGINE or k["sourceCommit"] != LEGACY_COMMIT
-            or len(j["states"]) != 100 or len(j["stateHashes"]) != 100):
-        raise ValueError("Unexpected family routing")
-    for i, state in enumerate(j["states"], 1):
-        current.validate_state(state)
-        if (state["name"] != "joy" or state["modelVersion"] != current.MODEL_VERSION
-                or state["observations"] != expected or protocol.digest(state) != j["stateHashes"][i-1]
-                or state["seed"] != current.initial_state("joy", seed_for(package["batchId"], i))["seed"]):
-            raise ValueError("Invalid Joy checkpoint")
-    s = k["state"]
-    legacy.validate_state(s)
-    if (s["name"] != "kane" or s["observations"] != expected or protocol.digest(s) != k["stateHash"]
-            or s["seed"] != legacy.initial_state("kane", seed_for(package["batchId"], 100))["seed"]):
-        raise ValueError("Invalid Kane final checkpoint")
-    joy = v3.average({a: [current.distribution(s, a) for s in j["states"]] for a in current.AREAS}, j["weights"])
-    kane = {a: legacy.distribution(s, a) for a in legacy.AREAS}
-    return {"joy": joy, "kane": kane}
+    result = {}
+    for name in protocol.AGENTS:
+        item, model = package["agents"][name], FAMILIES[name]
+        expected_version = v3.VERSION if name == "joy" else legacy.MODEL_VERSION
+        expected_engine = LEGACY_ENGINE if name == "kane" else package["engineDigest"]
+        if (item["version"] != expected_version or item.get("ensembleVersion") != v3.VERSION
+                or item.get("baseVersion") != model.MODEL_VERSION
+                or item["family"] != model.MODEL_FAMILIES[name] or item["route"] != "ensemble"
+                or item.get("checkpointCount") != 100 or item.get("engineDigest") != expected_engine
+                or "selectedCycle" in item or "state" in item or "stateHash" in item
+                or len(item["states"]) != 100 or len(item["stateHashes"]) != 100
+                or (name == "kane" and item.get("sourceCommit") != LEGACY_COMMIT)):
+            raise ValueError("Unexpected family routing")
+        for i, state in enumerate(item["states"], 1):
+            model.validate_state(state)
+            if (state["name"] != name or state["modelVersion"] != model.MODEL_VERSION
+                    or state["observations"] != expected or protocol.digest(state) != item["stateHashes"][i-1]
+                    or state["seed"] != model.initial_state(name, seed_for(package["batchId"], i))["seed"]):
+                raise ValueError("Invalid family checkpoint")
+        result[name] = v3.average({a: [model.distribution(s, a) for s in item["states"]]
+                                   for a in model.AREAS}, item["weights"])
+    return result
 
 
 def cohort_snapshot(evaluation):
@@ -160,36 +163,88 @@ def run(archive_path, output, batch_seed, *, baseline, evaluation, workers=1):
     if protocol.engine_digest() != engine:
         raise ValueError("Production engine changed during review replay")
     result = research.finish(archive, engine, evaluation=evaluation)
-    candidate = build_candidate(research, result)
+    return write_review(output, research.checkpoints, research.rows, result, baseline, evaluation,
+                        evidence_mode="fresh_full_replay")
+
+
+def write_review(output, checkpoints, trace, result, baseline, evaluation, *, evidence_mode):
+    """Assemble a new selection from the complete, already-produced evidence."""
+    if (result["archive"] != baseline["archive"] or evaluation["archive"] != result["archive"]
+            or result["batchId"] != baseline["batchId"]
+            or result["productionEngineDigest"] != protocol.engine_digest()
+            or result["completedCycles"] != 100 or len(checkpoints) != 100
+            or len(trace) != result["scoredDraws"]
+            or protocol.digest(checkpoints) != result["checkpointsDigest"]
+            or protocol.digest(trace) != result["traceDigest"]):
+        raise ValueError("Incomplete or mismatched replay evidence")
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("Use a new empty research output directory")
+    for i, cp in enumerate(checkpoints, 1):
+        if cp["cycle"] != i or cp["seed"] != seed_for(result["batchId"], i):
+            raise ValueError("Invalid checkpoint chronology")
+    for i, row in enumerate(trace, result["warmupDraws"]):
+        if row["trainingDrawCount"] != i or protocol.digest(row["forecast"]) != row["forecastHash"]:
+            raise ValueError("Invalid forecast trace")
+    # Independently check the reported score totals against the immutable trace.
+    for name in protocol.AGENTS:
+        for role in v3.ROLES:
+            scores = result["agents"][name][role]
+            if (sum(row["scores"][name][role]["hits"] for row in trace) != scores["totalHits"]
+                    or not np.isclose(sum(row["scores"][name][role]["nll"] for row in trace)
+                                      / len(trace), scores["meanNll"], rtol=1e-12, atol=1e-12)):
+                raise ValueError("Replay scores mismatch")
+    candidate = build_candidate(checkpoints, result)
     probabilities = candidate_probabilities(candidate)
+    for name in protocol.AGENTS:
+        for a in current.AREAS:
+            if not np.allclose(probabilities[name][a], result["final"][name]["probabilities"][a],
+                               rtol=1e-12, atol=1e-12):
+                raise ValueError("Final ensemble probability mismatch")
     rows = []
     for name, role in ROUTES.items():
         a, b = result["agents"][name][role], baseline["agents"][name]["production"]
-        rows.append({"agent": name, "version": candidate["agents"][name]["version"], "role": role,
-                     "engineDigest": LEGACY_ENGINE if name == "kane" else engine,
-                     "family": candidate["agents"][name]["family"], "candidate": a, "currentProduction": b,
+        item = candidate["agents"][name]
+        rows.append({"agent": name, "version": item["version"], "role": role,
+                     "ensembleVersion": item["ensembleVersion"], "baseVersion": item["baseVersion"],
+                     "checkpointCount": item["checkpointCount"], "engineDigest": item["engineDigest"],
+                     "family": item["family"], "candidate": a, "currentProduction": b,
                      "equalEnsemble": result["agents"][name]["equalEnsemble"],
                      "sampledRandom": result["agents"][name]["random"],
+                     "weightRange": [min(item["weights"]), max(item["weights"])],
                      "deltaMeanHits": a["meanHits"]-b["meanHits"], "deltaMeanNll": a["meanNll"]-b["meanNll"]})
-    # The original Phase 7 report and memory are deliberately not modified.
-    report = {"schemaVersion": 1, "status": "review_only", "automaticPromotion": False,
-              "approvalRequired": True, "batchId": batch_seed, "archive": archive,
+    report = {"schemaVersion": 2, "experimentId": EXPERIMENT,
+              "status": "review_only", "automaticPromotion": False,
+              "approvalRequired": True, "batchId": result["batchId"], "archive": result["archive"],
               "completedCycles": result["completedCycles"], "scoredDraws": result["scoredDraws"],
               "warmupDraws": result["warmupDraws"], "fairReference": result["fairReference"],
-              "productionEngineDigest": engine, "legacyEngineDigest": LEGACY_ENGINE,
+              "productionEngineDigest": result["productionEngineDigest"], "legacyEngineDigest": LEGACY_ENGINE,
               "legacySourceCommit": LEGACY_COMMIT, "mixedResearchDigest": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "phase7ReportDigest": protocol.digest(baseline), "routes": rows,
               "legacyLiveCohorts": cohort_snapshot(evaluation),
               "liveHistorySnapshot": result["liveHistorySnapshot"], "traceDigest": result["traceDigest"],
               "checkpointsDigest": result["checkpointsDigest"], "candidateDigest": protocol.digest(candidate),
-              "candidateProbabilityDigest": protocol.digest(probabilities),
+              "candidateProbabilityDigest": protocol.digest(probabilities), "evidenceMode": evidence_mode,
               "scope": "historical_research_not_prospective_evidence"}
     output.mkdir(parents=True, exist_ok=True)
     v3.write_atomic(output / "candidate.json", candidate)
-    v3.write_atomic(output / "checkpoints.json", research.checkpoints)
-    v3.write_atomic(output / "trace.json", research.rows)
+    v3.write_atomic(output / "checkpoints.json", checkpoints)
+    v3.write_atomic(output / "trace.json", trace)
     v3.write_atomic(output / "mixed-comparison.json", report)
     return report
+
+
+def rebuild_verified(output, baseline, prior, checkpoints, trace, evaluation):
+    """Reuse the archived-engine replay already matched against Phase 7."""
+    verify_engines()
+    if (prior["legacyEngineDigest"] != LEGACY_ENGINE or prior["legacySourceCommit"] != LEGACY_COMMIT
+            or prior["phase7ReportDigest"] != protocol.digest(baseline)
+            or prior["checkpointsDigest"] != baseline["checkpointsDigest"]
+            or prior["traceDigest"] != baseline["traceDigest"]
+            or prior["archive"] != baseline["archive"] or prior["batchId"] != baseline["batchId"]
+            or prior["completedCycles"] != 100 or prior["status"] != "review_only"):
+        raise ValueError("Prior archived-engine replay does not match baseline evidence")
+    return write_review(output, checkpoints, trace, baseline, baseline, evaluation,
+                        evidence_mode="reused_verified_matched_replay")
 
 
 def main():

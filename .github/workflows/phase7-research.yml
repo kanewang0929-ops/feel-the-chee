@@ -33,7 +33,7 @@ jobs:
           python -m scripts.phase7_mixed --archive data/draws.json \
             --baseline data/quantum-v3-report.json --evaluation data/joy-kane-live-evaluation.json \
             --output-dir phase7-artifacts --workers 2
-          python -m scripts.phase7_mixed_memory --previous data/quantum-v3-experiment-memory.json \
+          python -m scripts.phase7_mixed_memory --previous data/quantum-v3-mixed-fixed-memory.json \
             --mixed phase7-artifacts/mixed-comparison.json --output phase7-artifacts/mixed-memory.json
       - uses: actions/upload-artifact@v4
         if: success()

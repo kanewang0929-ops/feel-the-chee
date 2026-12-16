@@ -9,14 +9,15 @@
    body.append(tr);
  }
  function render(r,memory){
-   if(r.status!=="review_only"||r.automaticPromotion!==false||r.approvalRequired!==true
+   if(r.schemaVersion!==2||r.experimentId!=="phase7-mixed-all100"||r.status!=="review_only"||r.automaticPromotion!==false||r.approvalRequired!==true
      ||r.completedCycles!==100||r.legacyEngineDigest!==expectedEngine
      ||!Array.isArray(r.routes)||r.routes.length!==2)throw Error("无效候选证据");
    const [j,k]=r.routes;
    if(j.agent!=="joy"||j.role!=="ensemble"||j.version!=="v3.0-quantum-ensemble"
-     ||k.agent!=="kane"||k.role!=="production"||k.engineDigest!==expectedEngine
+     ||k.agent!=="kane"||k.role!=="ensemble"||k.engineDigest!==expectedEngine
      ||k.version!=="v2.0-quantum-chronological")throw Error("模型路由不一致");
    for(const route of r.routes){
+    if(route.checkpointCount!==100||route.ensembleVersion!=="v3.0-quantum-ensemble"||route.baseVersion!=="v2.0-quantum-chronological"||!Array.isArray(route.weightRange)||route.weightRange.length!==2||route.weightRange[0]<.005-1e-12)throw Error("缺少全部100个检查点");
     for(const field of ["candidate","currentProduction","equalEnsemble","sampledRandom"]){
      const row=route[field];if(![row.totalHits,row.meanHits,row.meanNll].every(Number.isFinite))throw Error("缺少核验成绩");
     }
@@ -26,15 +27,15 @@
    if(![r.fairReference.meanHits,r.fairReference.meanNll].every(Number.isFinite))throw Error("缺少理论基准");
    const last=memory?.at(-1), prior=memory?.at(-2);
    if(!Array.isArray(memory)||memory.length<2||last?.previousHash!==prior?.hash
-     ||last?.report?.batchId!=="phase7-mixed:"+r.batchId||last?.report?.candidateDigest!==r.candidateDigest
+     ||last?.report?.batchId!=="phase7-mixed-all100:"+r.batchId||last?.report?.candidateDigest!==r.candidateDigest
      ||last?.report?.traceDigest!==r.traceDigest)throw Error("缺少追加实验记忆");
    set("mixedMemory","实验记忆："+memory.length+" 条 · 原始实验保留，已追加本次混合研究");
    set("mixedStatus","已核验 "+r.completedCycles+" / 100 轮 · "+r.scoredDraws.toLocaleString("zh-CN")+" 期历史评分 · 未晋级");
    for(const route of r.routes){
     const n=route.agent==="joy"?"Joy":"Kane";
-    set("mixed"+n,fixed(route.candidate.meanHits)+" 平均命中 · NLL "+fixed(route.candidate.meanNll));
+    set("mixed"+n,fixed(route.candidate.meanHits)+" 平均命中 · NLL "+fixed(route.candidate.meanNll)+" · 100/100 检查点");
     const rows=[
-     [route.agent==="joy"?"拟采用 V3.0 自适应":"拟采用 V2.0 · 7f5b4624",route.candidate,"candidate"],
+     [route.agent==="joy"?"拟采用 V3.0 自适应":"拟采用 V2.0 · 7f5b4624 + V3.0 集成",route.candidate,"candidate"],
      ["现役 V2.0 · "+r.productionEngineDigest.slice(0,8),route.currentProduction,""],
      ["V3.0 等权集成（参考）",route.equalEnsemble,""],
      ["同随机流 · 均匀抽样",route.sampledRandom,"reference"]
@@ -44,7 +45,7 @@
    }
    tableRow($("mixedComparison"),["理论","公平随机期望","—",fixed(r.fairReference.meanHits),fixed(r.fairReference.meanNll),"—","—"],"reference");
    for(const c of r.legacyLiveCohorts){
-     const label=c.engineDigest.slice(0,8)+(c.engineDigest===expectedEngine?"（拟采用）":"（现役快照）");
+     const label=c.engineDigest.slice(0,8)+(c.engineDigest===expectedEngine?"（基础引擎旧记录）":"（现役快照）");
      tableRow($("mixedCohorts"),[label,c.scoredDraws,c.totalHits,fixed(c.meanHits),fixed(c.meanNll),c.issues.join("、")],c.engineDigest===expectedEngine?"candidate":"");
    }
  }
