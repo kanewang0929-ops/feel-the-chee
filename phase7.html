@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quantum V3.0 的100轮历史模拟研究，尚未获准晋级。">
+<title>Quantum V3.0 · 阶段7研究评审</title>
+<link rel="stylesheet" href="./assets/phase7.css">
+<script src="./assets/phase7.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header><a href="./simulation.html">← 返回模型运行中心</a><span class="brand">FEEL THE CHEE</span></header>
+  <section class="hero">
+    <div><p class="eyebrow">阶段7 · Quantum V3.0</p><h1>从100轮回放中学习</h1><p>分别汇集 Joy 与 Kane 的量子概率分布，以历史逐期损失调整权重。研究结果与正式预测、真实开奖累计成绩完全分离。</p></div>
+    <div class="badge" id="approval">研究专用 · 未批准晋级</div>
+  </section>
+  <section class="metrics" aria-label="研究范围">
+    <article><p>完成回放</p><strong id="cycles">—</strong><small>所有100轮均必须完成</small></article>
+    <article><p>每轮训练期数</p><strong id="draws">—</strong><small id="archive">等待研究数据</small></article>
+    <article><p>核验评分期数</p><strong id="scored">—</strong><small>前200期仅预热，不计分</small></article>
+    <article><p>实验记忆</p><strong id="memory">—</strong><small>哈希链保留各批次证据</small></article>
+  </section>
+  <p id="status" role="status" aria-live="polite">正在核验研究报告…</p>
+  <section class="panel">
+    <h2>历史逐期对比</h2><p>所有方法在相同开奖期次、相同评分规则下比较。V2 使用现役生产算法与固定第100轮；V3 使用全部100轮的概率分布。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="历史对比表"><table><thead><tr><th>模型</th><th>方法</th><th>累计命中</th><th>平均命中 ↑</th><th>平均 NLL ↓</th><th>与随机期望差值</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    <details><summary>平均命中与 NLL 的含义</summary><p>每期仅一组号码，得分为前区和后区命中数之和，最高7分。公平独立随机选号期望为1.047619。NLL 是实际无序组合概率的负自然对数，越低表示历史概率分布给实际结果的概率越高；公平均匀概率的 NLL 为16.880102。实际抽取随机参考的命中会围绕期望波动。</p></details>
+    <details><summary>固定权重与自适应权重的差异</summary><p>固定集成对100个检查点各分配1%。自适应集成保留50%均匀权重，剩下50%依据此前期次的平均 NLL 分配；单个检查点权重至少0.5%，损失调整范围受到限制。当期开奖结果只能影响下一期。</p></details>
+  </section>
+  <section class="panel">
+    <h2>最终检查点权重分布</h2><p>每条柱代表一个独立回放检查点。不同模型家族互不混合；所有检查点均有非零权重。</p>
+    <div class="families">
+      <article><h3>Joy · 量子电路玻恩模型</h3><p id="joyWeights">—</p><div id="joyBars" class="bars" aria-label="Joy 100个检查点权重"></div></article>
+      <article><h3>Kane · 分步量子游走模型</h3><p id="kaneWeights">—</p><div id="kaneBars" class="bars kane" aria-label="Kane 100个检查点权重"></div></article>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>生产保护与评审边界</h2>
+    <dl class="verification"><div><dt>现役封存预测</dt><dd id="sealed">—</dd></div><div><dt>真实开奖累计成绩（原有账本快照）</dt><dd id="history">—</dd></div><div><dt>晋级状态</dt><dd>未批准 · 不自动晋级</dd></div></dl>
+    <p>研究报告不提交正式预测，不回填真实历史开奖结果，不修改已封存预测，也不会重置累计成绩。即使历史回放优于其他方法，也须独立、事前封存的真实开奖验证和明确人工批准后，才能另行实施模型晋级。</p>
+    <p class="warning">历史回放不是独立的未来验证；量子模型由经典计算机模拟。公平独立的彩票开奖不能保证预测准确或获利。</p>
+    <div class="links"><a href="./data/quantum-v3-report.json">研究报告 JSON</a><a href="./data/quantum-v3-experiment-memory.json">实验记忆 JSON</a></div>
+  </section>
+</main>
+</body>
+</html>
