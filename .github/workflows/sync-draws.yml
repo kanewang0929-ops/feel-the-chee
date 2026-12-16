@@ -11,6 +11,8 @@ on:
       - "scripts/sync_draws.py"
       - "data/verified-draw-recoveries.json"
       - "scripts/joy_kane_live.py"
+      - "scripts/phase7_production.py"
+      - "data/phase7-production-approval.json"
       - "scripts/evaluate_live_predictions.py"
       - "scripts/retire_legacy_simulation_run.py"
       - "scripts/quantum_protocol.py"
@@ -71,9 +73,9 @@ jobs:
             git show origin/simulation-data:data/joy-kane-batch-models.json > /tmp/joy-kane-batch-models.json
           fi
       - name: Score sealed results and apply the next-prediction gate
-        run: python scripts/joy_kane_live.py --batch-models /tmp/joy-kane-batch-models.json
+        run: python -m scripts.joy_kane_live --batch-models /tmp/joy-kane-batch-models.json
       - name: Build read-only live evaluation from the verified ledger
-        run: python scripts/evaluate_live_predictions.py
+        run: python -m scripts.evaluate_live_predictions
       - name: Commit draw database, forecasts, agent states, and audit ledgers
         run: |
           git config user.name "feel-the-chee-learning-bot"
@@ -106,10 +108,11 @@ jobs:
           if python - <<'CHECK'
           import json
           from pathlib import Path
-          from scripts.quantum_protocol import load_archive, validate_package
+          from scripts.quantum_protocol import load_archive
+          from scripts.phase7_production import approval, validate_package
           try:
               package = json.loads(Path('/tmp/joy-kane-batch-models.json').read_text())
-              validate_package(package, load_archive(Path('data/draws.json')), require_experiment=True)
+              validate_package(package, load_archive(Path('data/draws.json')), approval(Path('data')))
           except (OSError, ValueError, KeyError, TypeError):
               raise SystemExit(1)
           CHECK

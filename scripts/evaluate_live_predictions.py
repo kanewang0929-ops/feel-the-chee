@@ -69,7 +69,10 @@ def current_identity() -> dict:
 
 def likelihood(lock: dict, name: str, actual: dict) -> float | None:
     agent = lock["agents"][name]
-    if agent["modelVersion"] not in models.SUPPORTED_VERSIONS:
+    is_ensemble = bool(lock.get("phase7Approval"))
+    if is_ensemble:
+        live.phase7.validate_lock(lock)
+    if not is_ensemble and agent["modelVersion"] not in models.SUPPORTED_VERSIONS:
         # Legacy weights and unknown future model families are not probabilities.
         return None
     state = agent.get("state")
@@ -87,7 +90,7 @@ def likelihood(lock: dict, name: str, actual: dict) -> float | None:
             raise ValueError("Invalid sealed quantum probability vector.")
         # Verify the distributions for the installed engine. Older engine
         # digests retain their original stored vectors without reinterpretation.
-        if lock.get("engineDigest") == protocol.engine_digest():
+        if not is_ensemble and lock.get("engineDigest") == protocol.engine_digest():
             models.validate_state(state)
             if state["name"] != name or state["observations"] != lock["trainingDrawCount"]:
                 raise ValueError("Quantum state provenance disagrees with the sealed prediction.")
@@ -106,7 +109,7 @@ def parameter_shift(previous: dict | None, current: dict, name: str) -> float | 
     This is not a gradient norm or a training trajectory: independently seeded
     replay batches can produce different parameters.
     """
-    if previous is None or identity(previous) != identity(current):
+    if previous is None or identity(previous) != identity(current) or current.get("phase7Approval"):
         return None
     a, b = (lock["agents"][name] for lock in (previous, current))
     if a["modelVersion"] not in models.SUPPORTED_VERSIONS:
@@ -167,6 +170,9 @@ def build_report(data_dir: Path) -> dict:
     control = dashboard.get("releaseControl") or {}
     if control.get("status") != "blocked" and set(control.get("selectedVersions", {})) == set(protocol.AGENTS):
         current["versions"] = control["selectedVersions"]
+    phase7 = dashboard.get("phase7Release") or {}
+    if phase7.get("status") == "approved":
+        current = {"engineDigest": phase7["engineDigest"], "versions": phase7["versions"]}
     groups = {}
     previous = {}
     def group_for(info: dict) -> dict:

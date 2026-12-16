@@ -30,13 +30,13 @@
      ||last?.report?.batchId!=="phase7-mixed-all100:"+r.batchId||last?.report?.candidateDigest!==r.candidateDigest
      ||last?.report?.traceDigest!==r.traceDigest)throw Error("缺少追加实验记忆");
    set("mixedMemory","实验记忆："+memory.length+" 条 · 原始实验保留，已追加本次混合研究");
-   set("mixedStatus","已核验 "+r.completedCycles+" / 100 轮 · "+r.scoredDraws.toLocaleString("zh-CN")+" 期历史评分 · 未晋级");
+   set("mixedStatus","已核验 "+r.completedCycles+" / 100 轮 · "+r.scoredDraws.toLocaleString("zh-CN")+" 期历史评分 · 原始评审快照");
    for(const route of r.routes){
     const n=route.agent==="joy"?"Joy":"Kane";
     set("mixed"+n,fixed(route.candidate.meanHits)+" 平均命中 · NLL "+fixed(route.candidate.meanNll)+" · 100/100 检查点");
     const rows=[
-     [route.agent==="joy"?"拟采用 V3.0 自适应":"拟采用 V2.0 · 7f5b4624 + V3.0 集成",route.candidate,"candidate"],
-     ["现役 V2.0 · "+r.productionEngineDigest.slice(0,8),route.currentProduction,""],
+     [route.agent==="joy"?"获准 V3.0 自适应":"获准 V2.0 · 7f5b4624 + V3.0 集成",route.candidate,"candidate"],
+     ["升级前 V2.0 · "+r.productionEngineDigest.slice(0,8),route.currentProduction,""],
      ["V3.0 等权集成（参考）",route.equalEnsemble,""],
      ["同随机流 · 均匀抽样",route.sampledRandom,"reference"]
     ];

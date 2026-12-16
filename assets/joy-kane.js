@@ -47,6 +47,7 @@ function agentLearningHtml(name,state={}){
     <div class="section-head"><div><h3>${title} · 当前封存模型</h3><div class="muted">${escapeText(label)} · ${escapeText(state.modelVersion||"未记录")}</div></div></div>
     <div class="weight-grid">
       <div class="weight"><span class="muted">训练观察数</span><strong>${observations}</strong></div>
+      ${state.checkpointCount===100?`<div class="weight"><span class="muted">集成检查点</span><strong>100 / 100</strong></div><div class="weight"><span class="muted">基础引擎</span><strong>${escapeText(state.baseEngineDigest.slice(0,8))}</strong></div>`:""}
       <div class="weight"><span class="muted">执行方式</span><strong>${escapeText(state.backend==="classical_statevector"?"经典计算机模拟":state.backend==="legacy_classical"?"既有经典模型":"未记录")}</strong></div>
     </div>
   </div>`;
@@ -56,13 +57,14 @@ function renderJoyKaneLearning(payload){
   const root=document.getElementById("joyKaneLearning");
   if(!root) return;
   const states=payload.agentStates||{}, batch=payload.trainedBatch||{};
+  const mixed=payload.phase7Release?.status==="approved";
   root.innerHTML=`<div class="section-head"><div>
     <h2>Joy & Kane · 100 轮历史学习</h2>
-    <div class="muted">100-simulation 指完整回放历史开奖记录 100 轮。每轮从独立初始状态开始，先预测、封存，再揭示结果、评分和更新。固定使用第 100 轮的最终状态生成后续预测。</div>
+    <div class="muted">100-simulation 指完整回放历史开奖记录 100 轮。每轮从独立初始状态开始，先预测、封存，再揭示结果、评分和更新。${mixed?"获准的 Joy V3.0 与 Kane V2.0（7f5b4624）+ V3.0 各使用全部100个检查点；旧封存号码保留原版本。":"固定使用第 100 轮的最终状态生成后续预测。"}</div>
   </div></div>
   <div class="duel-agent-grid">${agentLearningHtml("joy",states.joy)}${agentLearningHtml("kane",states.kane)}</div>
   <div class="log-list">
-    <div class="log"><div class="log-time">训练批次</div><div class="log-body">${escapeText(batch.status==="ready"?`${batch.id} · 已完成 ${batch.completedCycles} 轮 · 使用第 ${batch.selectedCycle} 轮`:"尚无符合条件的完整训练批次")}</div></div>
+    <div class="log"><div class="log-time">训练批次</div><div class="log-body">${escapeText(batch.status==="ready"?`${batch.id} · 已完成 ${batch.completedCycles} 轮 · ${batch.selectionPolicy==="all_100_bounded_probability_ensemble"?"使用全部100个检查点":"使用第 "+batch.selectedCycle+" 轮"}`:"尚无符合条件的完整训练批次")}</div></div>
     <div class="log"><div class="log-time">训练目标与评分</div><div class="log-body">只在仿真中揭示实际结果后，按无序整票的负对数似然更新参数。公开预测得分仍为前区命中数加后区命中数。</div></div>
     <div class="log"><div class="log-time">发布顺序</div><div class="log-body">核对当前封存预测与实际结果，记录比较，再等待包含该结果的完整 100 轮训练，最后生成并封存下一期号码。等待时不会生成替代号码。</div></div>
   </div>`;

@@ -96,6 +96,7 @@ def build_batch(summary: dict[str, Any] | None, *, status: str, run_id: str, run
             for row in rows
         ],
         "guardrails": summary.get("guardrails", {}) if summary else {},
+        "ensembleComparison": summary.get("ensembleComparison") if summary else None,
     }
 
 

@@ -19,10 +19,14 @@ if __package__:
     from . import quantum_models as models
     from . import quantum_protocol as protocol
     from . import experiment_control as experiment
+    from . import phase7_production as phase7
 else:
     import quantum_models as models
     import quantum_protocol as protocol
     import experiment_control as experiment
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts import phase7_production as phase7
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,6 +101,8 @@ def _validate_lock(lock: dict) -> None:
         if not isinstance(tickets, list) or len(tickets) != 1:
             raise ValueError("Each agent must have exactly one sealed ticket.")
         protocol.validate_ticket(tickets[0])
+    if lock.get("phase7Approval") is not None or lock.get("modelVersion") == phase7.v3.VERSION:
+        phase7.validate_lock(lock)
     experiment.validate_shadow(lock)
 
 
@@ -323,7 +329,7 @@ def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_bat
                             "modelFamily": None, "backend": None, "stateScope": "awaiting_batch"}
         agents[name]["duel"] = {"wins": wins[name], "losses": wins["kane" if name == "joy" else "joy"], "ties": wins["tie"]}
     version = (protocol.MODEL_VERSION if active.get("modelVersion") == protocol.MODEL_VERSION else "legacy-locked-prediction") if active else "awaiting-batch"
-    if active and active.get("shadow"):
+    if active and (active.get("shadow") or active.get("phase7Approval")):
         versions = [active["agents"][name]["modelVersion"] for name in protocol.AGENTS]
         if len(set(versions)) == 1:
             version = versions[0]
@@ -354,9 +360,11 @@ def _export(data: Path, draws: list[dict], ledger: dict, gate: dict, trained_bat
     if control is not None:
         control["pendingShadowIssue"] = active["issue"] if active and active.get("shadow") else None
         common["releaseControl"] = control
+    if control and control.get("phase7Release"):
+        common["phase7Release"] = control["phase7Release"]
     state = {**common, "agents": agents, "trainingPolicy": "Only the 100-cycle chronological batch updates model parameters."}
     dashboard = {**common, "method": {"training": {"kind": "batch_only", "cycleCount": 100,
-                    "selectionPolicy": "fixed_final_cycle", "liveTrainingEnabled": False},
+                    "selectionPolicy": phase7.SELECTION if control and control.get("phase7Release") else "fixed_final_cycle", "liveTrainingEnabled": False},
                     "predictionLedger": "data/" + LEDGER_NAME, "resultLedger": "data/" + LEDGER_NAME,
                     "auditFile": "data/joy-kane-audit.json", "scoreDefinition": summary["scoreDefinition"]},
                  "summary": summary, "nextForecast": next_forecast, "agentStates": agents,
@@ -421,9 +429,26 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
                 _append_event(handle, events, {"eventType": "no_prior_prediction", "actual": actual,
                               "reason": "No prediction was sealed before this draw became available."}, recorded_at)
             ledger = _replay_ledger(events, draws)
-        package, trained_batch = _package_status(Path(batch_models) if batch_models is not None else None, draws,
+        phase7_enabled = (data / phase7.APPROVAL_FILE).exists() or any(lock.get("phase7Approval") for lock in ledger["locks"].values())
+        package, trained_batch = _package_status(
+            None if phase7_enabled or batch_models is None else Path(batch_models), draws,
             require_experiment=(data / experiment.POLICY_NAME).exists())
         control = experiment.build_control(data, ledger, package, current)
+        record = None
+        if phase7_enabled:
+            # Previous trial remains independently auditable; it does not
+            # authorize or override the separately approved mixed release.
+            try:
+                record = phase7.approval(data)
+                package, trained_batch = phase7.package_status(
+                    Path(batch_models) if batch_models is not None else None, draws, record)
+                control["phase7Release"] = {"status": "approved", **phase7.identity(record),
+                    "approvalDigest": protocol.digest(record), "approvalDate": record["approvalDate"],
+                    "checkpointCount": 100, "baseEngines": record["baseEngines"],
+                    "automaticPromotion": False, "scope": record["evaluationScope"]}
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                package, trained_batch = None, {"status": "invalid", "reason": str(error)}
+                control["phase7Release"] = {"status": "blocked", "reason": str(error)}
         active = ledger["active"]
         raw_archive = _read_json(data / "draws.json")
         sync_health = (raw_archive.get("meta") or {}).get("syncHealth") if isinstance(raw_archive, dict) else None
@@ -449,7 +474,7 @@ def run_live(data_dir: Path, batch_models: Path | None = None, now: datetime | N
                 gate.update(status="blocked", waitingForIssue=target_issue,
                             reason=f"The target draw's {deadline:%H:%M} Asia/Shanghai publication cutoff has passed; waiting for the actual result.")
             else:
-                lock = _new_lock(package, draws, recorded_at, control)
+                lock = phase7.create_lock(package, draws, recorded_at, record) if phase7_enabled else _new_lock(package, draws, recorded_at, control)
                 # Check the clock again after inference; an evaluation that crosses
                 # the deadline must not be backdated to the start of the process.
                 sealed_at = now or _utc_now()
