@@ -1,7 +1,7 @@
 {
   "modelVersion": "Joy v3.0-quantum-ensemble / Kane v2.0-quantum-chronological+v3.0-quantum-ensemble",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-12-19T15:40:45.929715+00:00",
+  "generatedAt": "2026-12-19T18:20:15.593482+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
@@ -13,8 +13,8 @@
     "publicationCutoff": "2026-12-21T21:00:00+08:00",
     "cutoffPolicy": "seal_before_draw_day_sales_close",
     "cutoffSource": "https://m.lottery.gov.cn/xxgk/tzggz/20221220/10027143.html",
-    "status": "prediction_locked",
-    "reason": "The previous results are recorded and the next Joy and Kane predictions are sealed."
+    "status": "awaiting_result",
+    "reason": "Waiting for the actual result before another prediction can be issued."
   },
   "trainedBatch": {
     "id": "50505423570-1",
@@ -68,7 +68,7 @@
       "latestDate": "2026-12-19",
       "expectedNextIssue": "26146",
       "expectedNextDate": "2026-12-21",
-      "checkedAt": "2026-12-19T23:40:16+08:00",
+      "checkedAt": "2026-12-20T02:19:48+08:00",
       "addedDraws": 0,
       "sourceErrors": [
         "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
@@ -343,13 +343,9 @@
   },
   "agents": {
     "joy": {
-      "name": "joy",
-      "modelVersion": "v3.0-quantum-ensemble",
-      "modelFamily": "quantum-circuit-born-machine",
       "backend": "classical_statevector",
-      "observations": 2963,
-      "baseVersion": "v2.0-quantum-chronological",
       "baseEngineDigest": "9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23",
+      "baseVersion": "v2.0-quantum-chronological",
       "checkpointCount": 100,
       "checkpointHashes": [
         "40836a88a1a852d286ad94639d480bad6acc75d3c1c55c111f0a482c262b5984",
@@ -453,6 +449,11 @@
         "920639c0b246d95394292633cec34fa4bbda1ad65108b24ac5af10888823e7d1",
         "f7d77e5152d5900be7817f754069f66c138603746970e79a497ada9a8a3b9ec7"
       ],
+      "modelFamily": "quantum-circuit-born-machine",
+      "modelVersion": "v3.0-quantum-ensemble",
+      "name": "joy",
+      "observations": 2963,
+      "probabilityDigest": "6528b16e0c0106f467f85f6d872a4e05ba3f5d188ad4f15ad3921f9d1c3e4355",
       "weights": [
         0.01016094614853489,
         0.010324515397015427,
@@ -555,7 +556,6 @@
         0.009899084425608424,
         0.010218429402737584
       ],
-      "probabilityDigest": "6528b16e0c0106f467f85f6d872a4e05ba3f5d188ad4f15ad3921f9d1c3e4355",
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 0,
@@ -564,13 +564,9 @@
       }
     },
     "kane": {
-      "name": "kane",
-      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
-      "modelFamily": "split-step-quantum-walk",
       "backend": "classical_statevector",
-      "observations": 2963,
-      "baseVersion": "v2.0-quantum-chronological",
       "baseEngineDigest": "7f5b4624cfeeceba53de16a9a02f64b924807e528007faf680c66346e02f71a5",
+      "baseVersion": "v2.0-quantum-chronological",
       "checkpointCount": 100,
       "checkpointHashes": [
         "f8d044eae33c8efddc046c2a2a2a36f8467ca0179e89513f887a25af0051bc2c",
@@ -674,6 +670,11 @@
         "caa4f76f9601227dbef29b7557e046f21af0372e313a34b55a5b89129aaa4225",
         "d404d4298ae4c1286f3b8d77297145e668e8b0d4204ad760b1001dd092b54e7e"
       ],
+      "modelFamily": "split-step-quantum-walk",
+      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
+      "name": "kane",
+      "observations": 2963,
+      "probabilityDigest": "087f93e367c00de48baa2a4238b64874593e14307eadfef35f6bc61795cc07e7",
       "weights": [
         0.009610105445956467,
         0.009635612028685344,
@@ -776,7 +777,6 @@
         0.00978545822035547,
         0.010365804265288662
       ],
-      "probabilityDigest": "087f93e367c00de48baa2a4238b64874593e14307eadfef35f6bc61795cc07e7",
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 7,
