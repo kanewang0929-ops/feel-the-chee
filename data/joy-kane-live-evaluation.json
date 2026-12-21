@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "scope": "sealed_live_predictions_only",
   "status": "available",
-  "generatedAt": "2026-12-21T07:17:08.031887+00:00",
+  "generatedAt": "2026-12-21T19:47:49.672438+00:00",
   "archive": {
-    "sha256": "53cdfa6c3e0e64284cfeb237bf68af50d031a39d5ed5b35f705aa729e46ea889",
-    "validDrawCount": 2963,
-    "lastIssue": "26145",
-    "lastDate": "2026-12-19"
+    "sha256": "121e3381b3bc476ec47470d7433a7e6d2e61a02b18d406703a19990c272ccb0a",
+    "validDrawCount": 2964,
+    "lastIssue": "26146",
+    "lastDate": "2026-12-21"
   },
   "source": {
-    "ledgerEventCount": 21,
-    "lastEventHash": "45c000dc9de77d6013f805f15717360490b206fe9f83532ce49e92661e32d713"
+    "ledgerEventCount": 22,
+    "lastEventHash": "86c343304e4f1c85fa14bff86d2cea6d03d38e1f016cc6e3d8e1d92184eaeea7"
   },
   "baseline": {
     "meanFrontHits": 0.7142857142857143,
@@ -19,16 +19,10 @@
     "meanTotalHits": 1.0476190476190477,
     "negativeLogLikelihood": 16.880102254101306
   },
-  "scoredDrawCount": 10,
+  "scoredDrawCount": 11,
   "missingDrawCount": 0,
   "missingPredictions": [],
-  "pending": {
-    "issue": "26146",
-    "date": "2026-12-21",
-    "predictionId": "b376729f152a9fb91db21ed7",
-    "cohortId": "4c4406a9bd00a67d88cffef9ee0535ea912cf8e6bab360036e33ca8bafe043c6",
-    "sealedAt": "2026-12-19T15:40:45.929715+00:00"
-  },
+  "pending": null,
   "currentCohortId": "4c4406a9bd00a67d88cffef9ee0535ea912cf8e6bab360036e33ca8bafe043c6",
   "cohorts": [
     {
@@ -107,32 +101,98 @@
               "parameterShiftRmsRadians": null
             }
           }
+        },
+        {
+          "issue": "26146",
+          "date": "2026-12-21",
+          "actual": {
+            "back": [
+              2,
+              12
+            ],
+            "date": "2026-12-21",
+            "front": [
+              2,
+              11,
+              15,
+              21,
+              25
+            ],
+            "issue": "26146"
+          },
+          "predictionId": "b376729f152a9fb91db21ed7",
+          "sealedAt": "2026-12-19T15:40:45.929715+00:00",
+          "resultRecordedAt": "2026-12-21T19:47:49.672438+00:00",
+          "batchId": "50505423570-1",
+          "winner": "joy",
+          "agents": {
+            "joy": {
+              "ticket": {
+                "front": [
+                  "01",
+                  "18",
+                  "19",
+                  "30",
+                  "31"
+                ],
+                "back": [
+                  "02",
+                  "12"
+                ]
+              },
+              "frontHits": 0,
+              "backHits": 2,
+              "totalHits": 2,
+              "negativeLogLikelihood": 16.64479477193312,
+              "parameterShiftRmsRadians": null
+            },
+            "kane": {
+              "ticket": {
+                "front": [
+                  "04",
+                  "19",
+                  "20",
+                  "26",
+                  "35"
+                ],
+                "back": [
+                  "09",
+                  "10"
+                ]
+              },
+              "frontHits": 0,
+              "backHits": 0,
+              "totalHits": 0,
+              "negativeLogLikelihood": 16.72001986195898,
+              "parameterShiftRmsRadians": null
+            }
+          }
         }
       ],
       "wins": {
-        "joy": 0,
+        "joy": 1,
         "kane": 0,
         "tie": 1
       },
-      "drawCount": 1,
+      "drawCount": 2,
       "agents": {
         "joy": {
-          "drawCount": 1,
-          "totalHits": 1,
-          "meanFrontHits": 1.0,
-          "meanBackHits": 0.0,
-          "meanTotalHits": 1.0,
-          "deltaVsRandom": -0.04761904761904767,
+          "drawCount": 2,
+          "totalHits": 3,
+          "meanFrontHits": 0.5,
+          "meanBackHits": 1.0,
+          "meanTotalHits": 1.5,
+          "deltaVsRandom": 0.45238095238095233,
           "chanceReference": {
-            "expectedTotalHits": 1.0476190476190477,
+            "expectedTotalHits": 2.0952380952380953,
             "meanReference95": [
               0.0,
-              3.0
+              2.5
             ],
-            "oneSidedTailAtLeastObserved": 0.7006974610692049
+            "oneSidedTailAtLeastObserved": 0.34984068208257696
           },
-          "nllDrawCount": 1,
-          "meanNegativeLogLikelihood": 16.990272102616025,
+          "nllDrawCount": 2,
+          "meanNegativeLogLikelihood": 16.817533437274573,
           "lastParameterShiftRmsRadians": null,
           "parameterComparisons": 0,
           "rolling": {
@@ -142,22 +202,22 @@
           }
         },
         "kane": {
-          "drawCount": 1,
+          "drawCount": 2,
           "totalHits": 1,
-          "meanFrontHits": 1.0,
+          "meanFrontHits": 0.5,
           "meanBackHits": 0.0,
-          "meanTotalHits": 1.0,
-          "deltaVsRandom": -0.04761904761904767,
+          "meanTotalHits": 0.5,
+          "deltaVsRandom": -0.5476190476190477,
           "chanceReference": {
-            "expectedTotalHits": 1.0476190476190477,
+            "expectedTotalHits": 2.0952380952380953,
             "meanReference95": [
               0.0,
-              3.0
+              2.5
             ],
-            "oneSidedTailAtLeastObserved": 0.7006974610692049
+            "oneSidedTailAtLeastObserved": 0.9104179901895803
           },
-          "nllDrawCount": 1,
-          "meanNegativeLogLikelihood": 16.99963486583083,
+          "nllDrawCount": 2,
+          "meanNegativeLogLikelihood": 16.859827363894908,
           "lastParameterShiftRmsRadians": null,
           "parameterComparisons": 0,
           "rolling": {
