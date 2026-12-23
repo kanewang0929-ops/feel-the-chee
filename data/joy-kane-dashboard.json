@@ -1,7 +1,7 @@
 {
   "modelVersion": "Joy v3.0-quantum-ensemble / Kane v2.0-quantum-chronological+v3.0-quantum-ensemble",
   "runtimeVersion": "v2.0-quantum-chronological",
-  "generatedAt": "2026-12-23T17:16:16.356781+00:00",
+  "generatedAt": "2026-12-23T19:55:23.413259+00:00",
   "walkForward": true,
   "futureLeakage": false,
   "predictionGate": {
@@ -13,8 +13,8 @@
     "publicationCutoff": "2026-12-26T21:00:00+08:00",
     "cutoffPolicy": "seal_before_draw_day_sales_close",
     "cutoffSource": "https://m.lottery.gov.cn/xxgk/tzggz/20221220/10027143.html",
-    "status": "prediction_locked",
-    "reason": "The previous results are recorded and the next Joy and Kane predictions are sealed."
+    "status": "awaiting_result",
+    "reason": "Waiting for the actual result before another prediction can be issued."
   },
   "trainedBatch": {
     "id": "51390629129-1",
@@ -68,7 +68,7 @@
       "latestDate": "2026-12-23",
       "expectedNextIssue": "26148",
       "expectedNextDate": "2026-12-26",
-      "checkedAt": "2026-12-24T01:15:46+08:00",
+      "checkedAt": "2026-12-24T03:54:55+08:00",
       "addedDraws": 0,
       "sourceErrors": [
         "中国体育彩票官方接口: Failed to fetch https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=100&isVerify=1&pageNo=1: HTTP Error 567: Unknown Status"
@@ -394,14 +394,15 @@
     "historyThroughIssue": "26147",
     "historyThroughDate": "2026-12-23",
     "joy": {
-      "modelVersion": "v3.0-quantum-ensemble",
-      "modelFamily": "quantum-circuit-born-machine",
       "backend": "classical_statevector",
-      "targetIssue": "26148",
-      "targetDate": "2026-12-26",
+      "modelFamily": "quantum-circuit-born-machine",
+      "modelVersion": "v3.0-quantum-ensemble",
       "results": [
         {
-          "rank": 1,
+          "back": [
+            "11",
+            "12"
+          ],
           "front": [
             "01",
             "02",
@@ -409,23 +410,23 @@
             "21",
             "23"
           ],
-          "back": [
-            "11",
-            "12"
-          ],
-          "label": "Joy Main"
+          "label": "Joy Main",
+          "rank": 1
         }
-      ]
+      ],
+      "targetDate": "2026-12-26",
+      "targetIssue": "26148"
     },
     "kane": {
-      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
-      "modelFamily": "split-step-quantum-walk",
       "backend": "classical_statevector",
-      "targetIssue": "26148",
-      "targetDate": "2026-12-26",
+      "modelFamily": "split-step-quantum-walk",
+      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
       "results": [
         {
-          "rank": 1,
+          "back": [
+            "05",
+            "12"
+          ],
           "front": [
             "14",
             "16",
@@ -433,24 +434,19 @@
             "33",
             "34"
           ],
-          "back": [
-            "05",
-            "12"
-          ],
-          "label": "Kane Main"
+          "label": "Kane Main",
+          "rank": 1
         }
-      ]
+      ],
+      "targetDate": "2026-12-26",
+      "targetIssue": "26148"
     }
   },
   "agentStates": {
     "joy": {
-      "name": "joy",
-      "modelVersion": "v3.0-quantum-ensemble",
-      "modelFamily": "quantum-circuit-born-machine",
       "backend": "classical_statevector",
-      "observations": 2965,
-      "baseVersion": "v2.0-quantum-chronological",
       "baseEngineDigest": "9b688fc6045a0b716ad540b981016da77f879307577b682c4d4194edca6f5f23",
+      "baseVersion": "v2.0-quantum-chronological",
       "checkpointCount": 100,
       "checkpointHashes": [
         "fbf008a2f17d337d1ec5905273c54f56a8dc15670140dca34f7a3498b9edece4",
@@ -554,6 +550,11 @@
         "ad5a71a9034b2c6e61f62ea476fb5c9b90104a0c2cb1d12c83cafb33af3ae8f7",
         "dde38913465c82d0316430df5be376ad021f43298c7cb06c8bceaa732471f663"
       ],
+      "modelFamily": "quantum-circuit-born-machine",
+      "modelVersion": "v3.0-quantum-ensemble",
+      "name": "joy",
+      "observations": 2965,
+      "probabilityDigest": "9edeeb2035546eebc3ba4e86d293db853a75431204693203c202827824b35fd6",
       "weights": [
         0.010366416037580112,
         0.010120147478296117,
@@ -656,7 +657,6 @@
         0.010095087542875721,
         0.010161607621165228
       ],
-      "probabilityDigest": "9edeeb2035546eebc3ba4e86d293db853a75431204693203c202827824b35fd6",
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 1,
@@ -665,13 +665,9 @@
       }
     },
     "kane": {
-      "name": "kane",
-      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
-      "modelFamily": "split-step-quantum-walk",
       "backend": "classical_statevector",
-      "observations": 2965,
-      "baseVersion": "v2.0-quantum-chronological",
       "baseEngineDigest": "7f5b4624cfeeceba53de16a9a02f64b924807e528007faf680c66346e02f71a5",
+      "baseVersion": "v2.0-quantum-chronological",
       "checkpointCount": 100,
       "checkpointHashes": [
         "1d8fab37b67b97ff53962d79a1fae950b0ca43dfe2e4ec86bd1aa47c9eb80d7d",
@@ -775,6 +771,11 @@
         "66007ba5f7957be8ade5b74c6324d8ec97ea7af2ace16756b95c65542b2e10a0",
         "6743530624cc77d67d78820de5b495269b89e7b2d82508e324d219bd68f03018"
       ],
+      "modelFamily": "split-step-quantum-walk",
+      "modelVersion": "v2.0-quantum-chronological+v3.0-quantum-ensemble",
+      "name": "kane",
+      "observations": 2965,
+      "probabilityDigest": "86356f43a38fc140e94243c2e1bf177a083ed9f76334fa83fb724b07b67dc3f0",
       "weights": [
         0.010513601195257499,
         0.009813419536602011,
@@ -877,7 +878,6 @@
         0.010330983821386282,
         0.009306455421739142
       ],
-      "probabilityDigest": "86356f43a38fc140e94243c2e1bf177a083ed9f76334fa83fb724b07b67dc3f0",
       "stateScope": "locked_prediction_snapshot",
       "duel": {
         "wins": 7,
